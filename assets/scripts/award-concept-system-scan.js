@@ -1,0 +1,514 @@
+/*
+ * award-concept — Diagnostics / System scan (mirror of staging /diagnostics/system-scan).
+ * Category accordion, scan flow (preconditions → preparing → per-system progress → engine
+ * mismatch → scan complete), ECU/DTC views, Group / Only errors filters, custom selection,
+ * clear DTCs, DTC detail sheet and the diagnostics search panel.
+ */
+(function () {
+  var AC = window.AC; if (!AC) return;
+  // No active vehicle → Quick Connect (staging /diagnostics redirects the same way).
+  if (AC.state.noVehicle) { location.replace(AC.base + 'quick-connect/'); return; }
+  var D = AC.data, esc = AC.esc, icon = AC.icon;
+  var root = document.getElementById('ac-system-scan');
+  var headerEl = root.querySelector('[data-ac-scan-header]');
+  var viewEl = root.querySelector('[data-ac-scan-view]');
+  var footerEl = root.querySelector('[data-ac-scan-footer]');
+  var tasksEl = document.getElementById('ac-vehicle-tasks');
+  var carEl = document.getElementById('ac-car');
+
+  var SCAN_ORDER = ['@engine', 'brake-dsc', 'brake-parking', 'airbag-acsm', 'gearbox-egs', 'gearbox-gws', 'gearbox-vtg',
+    'instrument-cluster', 'immobilizer-cas', 'airconditioning-ihka', 'tpms-bosch', 'multifunction-zgm', 'multifunction-icm', 'multifunction-lights'];
+  var STEP_MS = 650;
+
+  // UI-only state (not persisted): running scan + which group is open.
+  var run = null; // { phase: 'preparing'|'scanning', order: [], index, done: {}, timer }
+  var ui = {
+    view: AC.state.view || 'ecu',
+    group: AC.state.groupView !== false,
+    onlyErrors: !!AC.state.onlyErrors,
+    open: null,
+    sort: 'scan',
+    scanMode: AC.state.scanMode || 'all',
+    customSel: AC.state.customSel || [],
+  };
+  function persistUi() {
+    AC.setState({ view: ui.view, groupView: ui.group, onlyErrors: ui.onlyErrors, scanMode: ui.scanMode, customSel: ui.customSel });
+  }
+
+  function hasScan() { return !!(AC.state.scan && AC.state.scan.status === 'done'); }
+  function scanned() { return hasScan() || !!run; }
+  function scanOrderIds() {
+    var engineId = AC.currentEngine().id;
+    var ids = SCAN_ORDER.map(function (id) { return id === '@engine' ? engineId : id; });
+    if (ui.scanMode === 'custom') ids = ids.filter(function (id) { return ui.customSel.indexOf(id) !== -1; });
+    return ids;
+  }
+
+  /* ---------- Status of a system / group ---------- */
+  function systemStatus(s) {
+    if (run) {
+      if (run.order.indexOf(s.id) === -1) return { kind: 'skip' };
+      if (run.phase === 'preparing') return { kind: 'waiting' };
+      if (run.done[s.id]) return resultStatus(liveResult(s.id));
+      if (run.order[run.index] === s.id) return { kind: 'running' };
+      return { kind: 'waiting' };
+    }
+    var r = AC.resultFor(s.id);
+    return r ? resultStatus(r) : { kind: 'none' };
+  }
+  // Result while a scan runs. The vehicle reports the detected engine (B48B20A) even when
+  // another engine was selected — its codes show up under the engine group either way.
+  function liveResult(id) {
+    var sys = AC.systemsById[id];
+    if (sys && sys.engine) id = D.vehicle.engineDetected.id;
+    return D.scanResult[id] || { status: 'FINISHED', dtcs: [] };
+  }
+  function resultStatus(r) {
+    if (r.dtcs && r.dtcs.length) return { kind: 'dtc', counts: AC.dtcCounts(r.dtcs) };
+    if (r.status === 'FAILED') return { kind: 'failed' };
+    return { kind: 'ok' };
+  }
+  function groupStatus(g) {
+    var list = AC.systemsInGroup(g.id).map(systemStatus);
+    if (list.some(function (s) { return s.kind === 'running'; })) return { kind: 'running' };
+    if (list.some(function (s) { return s.kind === 'waiting'; })) return { kind: 'waiting' };
+    var counts = { ACTIVE: 0, PENDING: 0, STORED: 0 }, anyDtc = false;
+    list.forEach(function (s) { if (s.kind === 'dtc') { anyDtc = true; ['ACTIVE', 'PENDING', 'STORED'].forEach(function (k) { counts[k] += s.counts[k] || 0; }); } });
+    if (anyDtc) return { kind: 'dtc', counts: counts };
+    if (list.some(function (s) { return s.kind === 'failed'; })) return { kind: 'failed' };
+    if (list.some(function (s) { return s.kind === 'ok'; })) return { kind: 'ok' };
+    return { kind: 'none' };
+  }
+  function isError(st) { return st.kind === 'dtc' || st.kind === 'failed'; }
+  function statusHtml(st) {
+    if (st.kind === 'dtc') {
+      var out = '';
+      if (st.counts.ACTIVE) out += '<span class="ac-dtc-count ac-dtc-count--active">' + st.counts.ACTIVE + '</span>';
+      if (st.counts.PENDING) out += '<span class="ac-dtc-count ac-dtc-count--pending">' + st.counts.PENDING + '</span>';
+      if (st.counts.STORED) out += '<span class="ac-dtc-count ac-dtc-count--stored">' + st.counts.STORED + '</span>';
+      return '<span class="ac-status">' + out + '</span>';
+    }
+    if (st.kind === 'ok') return '<span class="ac-status ac-status--ok">' + icon('check-simple') + '</span>';
+    if (st.kind === 'failed') return '<span class="ac-status ac-status--failed">' + icon('close') + '</span>';
+    if (st.kind === 'waiting') return '<span class="ac-status ac-status--pending">' + icon('timer') + '</span>';
+    if (st.kind === 'running') return '<span class="ac-status ac-status--pending"><span class="ac-spinner" style="width:18px;height:18px"></span></span>';
+    return '';
+  }
+
+  /* ---------- Header ---------- */
+  // ≥ 1200px staging splits the scan pane: SYSTEMS (Group / Only errors) | DTC (sort), both always visible.
+  var splitMq = window.matchMedia('(min-width: 1200px)');
+  function isSplit() { return splitMq.matches; }
+  function chipsHtml(disabledAll) {
+    var dis = run || disabledAll ? ' disabled style="opacity:.45"' : '';
+    var disErr = run || !hasScan() ? ' disabled style="opacity:.45"' : '';
+    return '<button type="button" class="ac-chip' + (ui.group ? ' is-selected' : '') + '" data-toggle="group"' + dis + '>' + (ui.group ? icon('check-simple', 'w-4 h-4') : '') + 'Group</button>' +
+      '<button type="button" class="ac-chip' + (ui.onlyErrors ? ' is-selected' : '') + '" data-toggle="errors"' + disErr + '>' + (ui.onlyErrors ? icon('check-simple', 'w-4 h-4') : '') + 'Only errors</button>';
+  }
+  function sortHtml(disabled) {
+    return '<div class="ml-auto relative"><button type="button" class="ac-chip" style="padding:0 8px 0 12px' + (disabled ? ';opacity:.45' : '') + '" data-sort-trigger' + (disabled ? ' disabled' : '') + '>' +
+      (ui.sort === 'scan' ? 'Scan order' : 'Status') + '<span style="color:var(--ac-icon-subtle)">' + icon('chevron-down', 'w-3 h-3') + '</span></button>' +
+      '<div class="ac-menu right-0 top-[36px]" data-sort-menu hidden>' +
+        '<button type="button" class="ac-menu__item" data-sort="scan">Scan order' + (ui.sort === 'scan' ? icon('check-simple') : '') + '</button>' +
+        '<button type="button" class="ac-menu__item" data-sort="status">Status' + (ui.sort === 'status' ? icon('check-simple') : '') + '</button>' +
+      '</div></div>';
+  }
+  function renderHeader() {
+    if (isSplit()) {
+      headerEl.innerHTML = '<div class="ac-diag-split">' +
+        '<div class="flex items-center gap-4"><span class="ac-diag-split__title">Systems</span><div class="ml-auto flex gap-2">' + chipsHtml(false) + '</div></div>' +
+        '<div class="flex items-center gap-4"><span class="ac-diag-split__title">DTC' + (scanned() ? ' (' + liveDtcCount() + ')' : '') + '</span>' + sortHtml(!scanned()) + '</div></div>';
+      return;
+    }
+    if (!scanned()) {
+      headerEl.innerHTML = '<p class="ac-info-bar ac-body-m w-full">Tap on a category to view its sub systems</p>';
+      return;
+    }
+    var seg = '<div class="ac-segmented ac-segmented--caps">' +
+      ['ecu', 'dtc'].map(function (v) {
+        return '<button type="button" class="ac-segmented__opt' + (ui.view === v ? ' is-selected' : '') + '" data-view="' + v + '">' + v.toUpperCase() + '</button>';
+      }).join('') + '</div><span class="mx-2 self-stretch" style="border-left:1px solid var(--ac-border-default)"></span>';
+    var right;
+    if (ui.view === 'ecu') {
+      var dis = run ? ' disabled style="opacity:.45"' : '';
+      right = '<div class="ml-auto flex gap-2">' +
+        '<button type="button" class="ac-chip' + (ui.group ? ' is-selected' : '') + '" data-toggle="group"' + dis + '>' + (ui.group ? icon('check-simple', 'w-4 h-4') : '') + 'Group</button>' +
+        '<button type="button" class="ac-chip' + (ui.onlyErrors ? ' is-selected' : '') + '" data-toggle="errors"' + dis + '>' + (ui.onlyErrors ? icon('check-simple', 'w-4 h-4') : '') + 'Only errors</button></div>';
+    } else {
+      right = sortHtml(false);
+    }
+    headerEl.innerHTML = seg + right;
+  }
+
+  /* ---------- ECU view ---------- */
+  function rowHtml(s, opts) {
+    var st = systemStatus(s);
+    if (st.kind === 'skip' && run) st = { kind: 'none' };
+    var g = AC.groupsById[s.group];
+    var check = ui.scanMode === 'custom' && !run
+      ? '<input type="checkbox" class="ac-checkbox" data-sel-system="' + esc(s.id) + '"' + (ui.customSel.indexOf(s.id) !== -1 ? ' checked' : '') + '>' : '';
+    return '<a class="ac-list-row" href="' + AC.base + 'system-ecu/?id=' + encodeURIComponent(s.id) + '" data-system="' + esc(s.id) + '">' +
+      '<span class="ac-list-row__name">' + check + '<span class="ac-group-icon">' + icon(g.icon, 'w-6 h-6') + '</span><span class="ac-body-l">' + esc(s.name) + '</span></span>' +
+      statusHtml(st) + '</a>';
+  }
+  function renderEcuView() { viewEl.innerHTML = ecuHtml(); }
+  function ecuHtml() {
+    var groups = D.groups.filter(function (g) { return AC.systemsInGroup(g.id).length; });
+    if (ui.onlyErrors && hasScan() && !run) groups = groups.filter(function (g) { return isError(groupStatus(g)); });
+    var html = '';
+    if (!ui.group && scanned()) {
+      var systems = [];
+      groups.forEach(function (g) { systems = systems.concat(AC.systemsInGroup(g.id)); });
+      if (ui.onlyErrors && hasScan() && !run) systems = systems.filter(function (s) { return isError(systemStatus(s)); });
+      html = '<div class="flex flex-col gap-1">' + systems.map(function (s) { return rowHtml(s); }).join('') + '</div>';
+    } else {
+      html = '<div class="ac-accordion">' + groups.map(function (g) {
+        var st = groupStatus(g);
+        var systems = AC.systemsInGroup(g.id);
+        if (ui.onlyErrors && hasScan() && !run) systems = systems.filter(function (s) { return isError(systemStatus(s)); });
+        var open = ui.open === g.id;
+        var cls = 'ac-acc-item' + (open ? ' is-open' : '') + (st.kind === 'running' ? ' is-scanning' : '') + (run && run.phase === 'preparing' ? ' is-waiting' : '');
+        var title = esc(AC.groupName(g)), lead = '<span class="ac-group-icon">' + icon(g.icon, 'w-6 h-6') + '</span>';
+        if (st.kind === 'running') {
+          var inGroup = systems.filter(function (s) { return run.order.indexOf(s.id) !== -1; });
+          var pos = inGroup.filter(function (s) { return run.done[s.id]; }).length + 1;
+          title = 'Scanning ' + esc(AC.groupName(g)) + ' (' + pos + '/' + inGroup.length + ') ...';
+          lead = '<span class="ac-spinner" style="width:20px;height:20px;margin:2px"></span>';
+        }
+        var groupCheck = '';
+        if (ui.scanMode === 'custom' && !run) {
+          var ids = systems.map(function (s) { return s.id; });
+          var n = ids.filter(function (id) { return ui.customSel.indexOf(id) !== -1; }).length;
+          groupCheck = '<input type="checkbox" class="ac-checkbox" data-sel-group="' + g.id + '"' + (n && n === ids.length ? ' checked' : '') + '>';
+        }
+        var showStatus = run ? (st.kind === 'running' ? { kind: 'none' } : st) : (hasScan() ? st : { kind: 'none' });
+        return '<div class="' + cls + (groupCheck ? ' is-custom' : '') + '" data-group="' + g.id + '">' +
+          '<button type="button" class="ac-acc-head" data-acc="' + g.id + '" aria-expanded="' + open + '">' +
+            '<span class="ac-acc-head__content">' + groupCheck + lead + '<span class="ac-acc-head__title ac-body-l">' + title + '</span></span>' +
+            statusHtml(showStatus) + '<span class="ac-acc-head__chevron">' + icon('chevron-down', 'w-6 h-6') + '</span>' +
+          '</button>' +
+          '<div class="ac-acc-body"><div><div class="ac-subsystem-tree">' + systems.map(function (s) { return rowHtml(s); }).join('') + '</div></div></div>' +
+        '</div>';
+      }).join('') + '</div>';
+    }
+    if (hasScan() && !run) {
+      var total = AC.allDtcs().length;
+      var scannedCount = scanOrderIdsForLast().filter(function (id) { var r = AC.resultFor(id); return r && r.status !== 'FAILED'; }).length;
+      html += '<p class="ac-info-bar ac-body-m my-4">Last scan: ' + esc(D.lastScan.label) + ' (Systems: ' + scannedCount + ', DTCs: ' + total + ')</p>';
+    }
+    return html;
+  }
+  function scanOrderIdsForLast() {
+    var only = AC.state.scan && AC.state.scan.only;
+    var engineId = AC.currentEngine().id;
+    var ids = SCAN_ORDER.map(function (id) { return id === '@engine' ? engineId : id; });
+    return only ? ids.filter(function (id) { return only.indexOf(id) !== -1; }) : ids;
+  }
+
+  /* ---------- DTC view ---------- */
+  var STATUS_RANK = { ACTIVE: 0, PENDING: 1, STORED: 2 };
+  function renderDtcView() { viewEl.innerHTML = dtcHtml(); }
+  function liveDtcCount() {
+    if (!run) return AC.allDtcs().length;
+    var n = 0; Object.keys(run.done).forEach(function (id) { n += liveResult(id).dtcs.length; }); return n;
+  }
+  function dtcHtml() {
+    if (run && isSplit()) {
+      return '<div class="ac-diag-noscan"><span class="ac-spinner" style="width:32px;height:32px"></span>' +
+        '<p class="ac-body-m">' + (run.phase === 'preparing' ? 'Preparing scan' : 'Reading trouble codes') + '</p></div>';
+    }
+    if (!scanned()) {
+      return '<div class="ac-diag-noscan">' + '<span class="ac-diag-noscan__picto" aria-hidden="true">' + icon('picto-scan', 'w-20 h-20') + '</span>' +
+        '<div class="flex flex-col gap-1"><h3 class="ac-headline-s">No vehicle scan performed</h3>' +
+        '<p class="ac-body-m px-6">Run a scan to view trouble codes and installed control units.</p></div></div>';
+    }
+    var all = AC.allDtcs();
+    var list = all;
+    var g = ui.open ? AC.groupsById[ui.open] : null;
+    if (g) list = list.filter(function (e) { return e.system.group === g.id; });
+    if (ui.sort === 'status') list = list.slice().sort(function (a, b) { return STATUS_RANK[a.dtc.status] - STATUS_RANK[b.dtc.status]; });
+    var html = '<div class="flex flex-col gap-4 pb-2">';
+    if (g) {
+      html += '<div class="flex items-center gap-2"><span class="ac-body-s">Showing:</span>' +
+        '<button type="button" class="ac-chip is-selected" data-clear-highlight>' + icon('check-simple', 'w-4 h-4') + esc(g.short) + '</button>' +
+        '<span class="ml-auto ac-body-s ac-text-subtle">' + list.length + ' / ' + all.length + '</span></div>';
+    }
+    if (!list.length) {
+      html += '<div class="ac-empty py-16">' + icon('check-outline', 'w-14 h-14') + '<span class="ac-empty__title">No trouble codes</span><span class="ac-body-m">' + (run ? 'Trouble codes will appear here as systems are scanned.' : 'No trouble codes were found.') + '</span></div>';
+    } else {
+      html += '<div class="flex flex-col gap-2">' + list.map(function (e) {
+        return AC.dtcItemHtml(e, 'data-dtc="' + esc(e.dtc.code) + '" data-dtc-system="' + esc(e.system.id) + '"');
+      }).join('') + '</div>';
+    }
+    return html + '</div>';
+  }
+
+  /* ---------- Footer ---------- */
+  function renderFooter() {
+    if (run) {
+      var progress;
+      if (run.phase === 'preparing') {
+        progress = '<span class="flex items-center gap-2 ac-body-l"><span class="ac-spinner"></span>Preparing scan...</span>';
+      } else {
+        var doneCount = Object.keys(run.done).length;
+        var dtcs = 0;
+        Object.keys(run.done).forEach(function (id) { dtcs += liveResult(id).dtcs.length; });
+        progress = '<div class="flex flex-col gap-2 w-[200px]"><div class="ac-progress"><div class="ac-progress__bar" style="width:' + Math.round(doneCount / run.order.length * 100) + '%"></div></div>' +
+          '<span class="ac-body-l flex gap-4"><span>DTCs: ' + dtcs + '</span><span>Systems: ' + doneCount + '/' + run.order.length + '</span></span></div>';
+      }
+      footerEl.className = 'ac-scan-footer justify-start ac-divider-top';
+      footerEl.innerHTML = '<button type="button" class="ac-btn ac-btn--danger-filled w-[230px]" data-cancel-scan>Cancel</button>' + progress;
+      return;
+    }
+    footerEl.className = 'ac-scan-footer justify-end ac-divider-top';
+    var done = hasScan();
+    var n = ui.customSel.length;
+    var label = ui.scanMode === 'custom' ? 'Scan ' + n + ' system' + (n === 1 ? '' : 's') : 'Scan all systems';
+    footerEl.innerHTML =
+      '<button type="button" class="ac-btn ac-btn--danger mr-auto' + (isSplit() ? '' : ' ac-btn--icon') + '" aria-label="Clear DTCs" data-clear-dtcs' + (done && AC.allDtcs().length ? '' : ' disabled') + '>' + icon('erase-codes') + (isSplit() ? 'Clear DTCs' : '') + '</button>' +
+      '<span class="ac-scan-footer__controls relative">' +
+        '<button type="button" class="ac-btn ac-btn--icon" style="border-radius:6px 0 0 6px" aria-label="Scan selection" data-filter-trigger>' + icon('instant-mix') + '</button>' +
+        '<button type="button" class="ac-btn ac-btn--filled ac-scan-footer__start" style="border-radius:0 6px 6px 0" data-start-scan' + (ui.scanMode === 'custom' && !n ? ' disabled' : '') + '>' + esc(label) + '</button>' +
+        '<div class="ac-menu bottom-[50px] left-0" data-filter-menu hidden>' +
+          '<button type="button" class="ac-menu__item" data-mode="all">All systems' + (ui.scanMode === 'all' ? icon('check-simple') : '') + '</button>' +
+          '<button type="button" class="ac-menu__item" data-mode="custom">Custom' + (ui.scanMode === 'custom' ? icon('check-simple') : '') + '</button>' +
+        '</div>' +
+      '</span>' +
+      '<a class="ac-btn' + (isSplit() ? '' : ' ac-btn--icon') + '" aria-label="Report" href="' + AC.base + 'report-generation/"' + (done ? '' : ' aria-disabled="true" style="pointer-events:none;color:var(--ac-text-disabled);border-color:var(--ac-border-disabled)"') + '>' + icon('reports') + (isSplit() ? 'Report' : '') + '</a>';
+  }
+
+  /* ---------- Left panel ---------- */
+  function renderLeft() {
+    var session = scanned() || !!AC.state.session;
+    tasksEl.querySelector('[data-ac-last-seen]').classList.toggle('hidden', session);
+    var bar = tasksEl.querySelector('[data-ac-session-bar]');
+    bar.classList.toggle('hidden', !session); bar.classList.toggle('flex', session);
+    tasksEl.querySelector('[data-ac-last-seen-text]').textContent = 'Last seen: ' + AC.formatDate(new Date());
+    carEl.classList.toggle('is-scanning', !!run && run.phase === 'scanning');
+    var tiles = document.getElementById('ac-tiles');
+    tiles.style.pointerEvents = run ? 'none' : '';
+    tiles.querySelectorAll('.ac-tile').forEach(function (t) { t.style.opacity = run ? '.35' : ''; });
+  }
+
+  function render() {
+    renderHeader();
+    if (isSplit()) {
+      viewEl.innerHTML = '<div class="ac-diag-split ac-diag-split--view"><div class="ac-diag-split__col">' + ecuHtml() + '</div><div class="ac-diag-split__col">' + dtcHtml() + '</div></div>';
+    } else if (ui.view === 'dtc' && scanned()) renderDtcView(); else renderEcuView();
+    renderFooter();
+    renderLeft();
+    var sec = document.querySelector('[data-ac-vehicle-secondary]');
+    if (sec) sec.textContent = AC.vehicleSecondary();
+  }
+
+  /* ---------- Scan flow ---------- */
+  function preconditions() {
+    var rows = [
+      { ic: 'wifi', label: 'Internet Connection' },
+      { ic: 'signal', label: 'VCI Link' },
+      { ic: 'car', label: 'Vehicle selection' },
+      { ic: 'battery', label: 'Battery Voltage' },
+    ];
+    var body = '<div class="flex flex-col items-center gap-5 pt-2"><span class="ac-spinner ac-spinner--lg"></span><p class="ac-body-m">Preparing to start System Scan ...</p></div>' +
+      '<div class="flex flex-col">' + rows.map(function (r, i) {
+        return '<div class="ac-precondition" data-pre="' + i + '"><span>' + icon(r.ic) + '</span><span class="ac-body-m flex-1">' + r.label + '</span><span class="flex items-center gap-2" data-pre-status></span></div>';
+      }).join('') + '</div>';
+    var p = AC.dialog({ body: body, actions: [{ id: 'cancel', label: 'Cancel', variant: 'text' }], centerActions: true, dismissible: false });
+    var overlay = document.getElementById('ac-overlay');
+    var dlg = overlay.querySelector('.ac-dialog'); dlg.style.maxWidth = '366px'; dlg.style.paddingTop = '24px';
+    var timers = [], i = 0;
+    function tick() {
+      var row = overlay.querySelector('[data-pre="' + i + '"] [data-pre-status]');
+      if (!row) return;
+      row.innerHTML = '<span class="ac-spinner" style="width:14px;height:14px"></span>';
+      timers.push(setTimeout(function () {
+        row.innerHTML = (i === 0 ? '<span class="ac-body-s" style="color:var(--ac-text-success)">Online</span>' : '') + '<span style="color:var(--ac-icon-brand)">' + icon('check', 'w-5 h-5') + '</span>';
+        i++;
+        if (i < rows.length) tick(); else timers.push(setTimeout(function () { AC.closeOverlay('ok'); }, 350));
+      }, 450));
+    }
+    tick();
+    return p.then(function (v) { timers.forEach(clearTimeout); return v === 'ok'; });
+  }
+
+  function startScan() {
+    if (run) return;
+    preconditions().then(function (ok) {
+      if (!ok) return;
+      run = { phase: 'preparing', order: scanOrderIds(), index: 0, done: {} };
+      AC.setState({ session: true });
+      ui.view = 'ecu'; ui.open = null;
+      render();
+      run.timer = setTimeout(stepScan, 1500);
+    });
+  }
+  function stepScan() {
+    if (!run) return;
+    if (run.phase === 'preparing') { run.phase = 'scanning'; render(); run.timer = setTimeout(stepScan, STEP_MS); return; }
+    run.done[run.order[run.index]] = true;
+    run.index++;
+    render();
+    if (run.index >= run.order.length) { run.timer = setTimeout(finishScan, 500); return; }
+    run.timer = setTimeout(stepScan, STEP_MS);
+  }
+  function finishScan() {
+    var order = run.order;
+    var fullScan = ui.scanMode !== 'custom';
+    var current = AC.currentEngine().id;
+    var needsEngine = current !== D.vehicle.engineDetected.id && order.indexOf(current) !== -1;
+    run = null;
+    AC.setState({ scan: { status: 'done', only: fullScan ? null : order, cleared: false } });
+    ui.view = 'ecu';
+    render();
+    var next = needsEngine ? engineMismatch() : Promise.resolve();
+    next.then(scanComplete);
+  }
+  function engineMismatch() {
+    var e = D.vehicle.engineDetected;
+    return AC.dialog({
+      icon: 'warning', title: 'Vehicle selection mismatch', wide: true,
+      body: '<p class="ac-body-m">Detected engines do not match your vehicle selection. Confirm an engine to update it.</p>' +
+        '<label class="flex items-center gap-3 ac-body-l py-2"><input type="radio" class="ac-radio" name="ac-engine" checked> ' + esc(e.name) + ' (Petrol)</label>',
+      actions: [{ id: 'cancel', label: 'Cancel', variant: 'text' }, { id: 'confirm', label: 'Confirm', variant: 'filled' }],
+      dismissible: false,
+    }).then(function (v) {
+      if (v === 'confirm') {
+        // The detected engine replaces the selected one; its scan results move with it.
+        var only = AC.state.scan.only;
+        var prev = AC.currentEngine().id;
+        if (only) only = only.map(function (id) { return id === prev ? e.id : id; });
+        AC.setState({ engineConfirmed: true, scan: { status: 'done', only: only, cleared: false } });
+        render();
+      }
+    });
+  }
+  function scanComplete() {
+    var ids = scanOrderIdsForLast();
+    var failed = ids.filter(function (id) { var r = AC.resultFor(id); return r && r.status === 'FAILED'; }).length;
+    var all = AC.allDtcs();
+    var withCodes = {};
+    all.forEach(function (e) { withCodes[e.system.id] = true; });
+    var c = AC.dtcCounts(all.map(function (e) { return e.dtc; }));
+    var row = function (label, value) { return '<div class="ac-stat-row"><span class="ac-label-l">' + label + '</span>' + value + '</div>'; };
+    var body = '<p class="ac-body-m ac-text-subtle">The vehicle scan has finished.</p><div>' +
+      row('Scanned systems', '<span class="ac-text-subtle">' + (ids.length - failed) + ' / ' + ids.length + '</span>') +
+      row('Not responding', '<span class="flex items-center gap-2"><span class="ac-text-subtle">' + failed + '</span><span style="color:var(--ac-text-danger)">' + icon('close') + '</span></span>') +
+      row('Systems with trouble codes', '<span class="ac-text-subtle">' + Object.keys(withCodes).length + '</span>') +
+      row('Total trouble codes', '<span class="ac-text-subtle">' + all.length + '</span>') + '</div>' +
+      '<div class="grid grid-cols-3 gap-3">' +
+        '<div class="ac-dtc-box ac-dtc-box--active"><span class="ac-headline-s">' + c.ACTIVE + '</span><span class="ac-body-s">Active</span></div>' +
+        '<div class="ac-dtc-box ac-dtc-box--pending"><span class="ac-headline-s">' + c.PENDING + '</span><span class="ac-body-s">Pending</span></div>' +
+        '<div class="ac-dtc-box ac-dtc-box--stored"><span class="ac-headline-s">' + c.STORED + '</span><span class="ac-body-s">Stored</span></div>' +
+      '</div>' + (failed ? '<p class="ac-body-s ac-text-subtle">*Additional trouble codes may exist in unscanned systems</p>' : '');
+    return AC.dialog({ title: 'Scan complete', body: body, actions: [{ id: 'view', label: 'View result', variant: 'filled', block: true }], centerActions: true });
+  }
+  function cancelScan() {
+    if (!run) return;
+    clearTimeout(run.timer);
+    var done = Object.keys(run.done);
+    run = null;
+    if (done.length) AC.setState({ scan: { status: 'done', only: done, cleared: false } });
+    render();
+  }
+  function clearDtcs() {
+    AC.dialog({
+      title: 'Clear all trouble codes?', wide: true,
+      body: '<p class="ac-body-m">This will clear all stored and pending DTCs from the vehicle and re-scan the systems afterward.</p>',
+      actions: [{ id: 'cancel', label: 'Cancel', variant: 'text' }, { id: 'clear', label: 'Clear', variant: 'danger-filled' }],
+    }).then(function (v) {
+      if (v !== 'clear') return;
+      var only = AC.state.scan && AC.state.scan.only;
+      AC.dialog({ body: '<div class="flex flex-col items-center gap-5 py-4"><span class="ac-spinner ac-spinner--lg"></span><p class="ac-body-m">Clearing trouble codes ...</p></div>', dismissible: false });
+      setTimeout(function () {
+        AC.closeOverlay();
+        AC.setState({ scan: { status: 'done', only: only, cleared: true } });
+        render();
+      }, 1800);
+    });
+  }
+
+  /* ---------- Search panel ---------- */
+  var searchDefault = tasksEl.querySelector('[data-ac-tasks-default]');
+  var searchPanel = tasksEl.querySelector('[data-ac-tasks-search]');
+  var searchInput = tasksEl.querySelector('[data-ac-search-input]');
+  var searchResults = tasksEl.querySelector('[data-ac-search-results]');
+  var searchCats = [];
+  // Staging function list: all system groups, functions + live data (shared renderer in award-concept-app.js)
+  function renderSearch() {
+    searchResults.innerHTML = AC.functionSearchHtml(searchInput.value, searchCats);
+  }
+  function openSearch() {
+    searchDefault.classList.add('hidden');
+    searchPanel.classList.remove('hidden'); searchPanel.classList.add('flex');
+    renderSearch();
+    searchInput.focus();
+  }
+  function closeSearch() {
+    searchPanel.classList.add('hidden'); searchPanel.classList.remove('flex');
+    searchDefault.classList.remove('hidden');
+    searchInput.value = ''; searchCats = [];
+    searchPanel.querySelectorAll('[data-cat]').forEach(function (c) { c.classList.remove('is-selected'); });
+  }
+  tasksEl.addEventListener('click', function (e) {
+    if (e.target.closest('[data-ac-open-search]')) openSearch();
+    if (e.target.closest('[data-ac-close-search]')) closeSearch();
+    var cat = e.target.closest('[data-cat]');
+    if (cat) {
+      var c = cat.getAttribute('data-cat'), i = searchCats.indexOf(c);
+      if (i === -1) searchCats.push(c); else searchCats.splice(i, 1);
+      cat.classList.toggle('is-selected', i === -1);
+      renderSearch();
+    }
+  });
+  searchInput.addEventListener('input', renderSearch);
+
+  /* ---------- Events ---------- */
+  root.addEventListener('click', function (e) {
+    var t;
+    if ((t = e.target.closest('[data-view]'))) { ui.view = t.getAttribute('data-view'); persistUi(); render(); return; }
+    if ((t = e.target.closest('[data-toggle]'))) {
+      if (t.getAttribute('data-toggle') === 'group') ui.group = !ui.group; else ui.onlyErrors = !ui.onlyErrors;
+      persistUi(); render(); return;
+    }
+    if ((t = e.target.closest('[data-sel-group]'))) {
+      e.stopPropagation();
+      var ids = AC.systemsInGroup(t.getAttribute('data-sel-group')).map(function (s) { return s.id; });
+      var allOn = ids.every(function (id) { return ui.customSel.indexOf(id) !== -1; });
+      ui.customSel = ui.customSel.filter(function (id) { return ids.indexOf(id) === -1; });
+      if (!allOn) ui.customSel = ui.customSel.concat(ids);
+      persistUi(); render(); return;
+    }
+    if ((t = e.target.closest('[data-sel-system]'))) {
+      e.preventDefault(); e.stopPropagation();
+      var id = t.getAttribute('data-sel-system'), i = ui.customSel.indexOf(id);
+      if (i === -1) ui.customSel.push(id); else ui.customSel.splice(i, 1);
+      persistUi(); render(); return;
+    }
+    if ((t = e.target.closest('[data-acc]'))) {
+      var g = t.getAttribute('data-acc');
+      ui.open = ui.open === g ? null : g;
+      render(); return;
+    }
+    if (e.target.closest('[data-clear-highlight]')) { ui.open = null; render(); return; }
+    if ((t = e.target.closest('[data-dtc]'))) {
+      var sys = AC.systemsById[t.getAttribute('data-dtc-system')];
+      var r = AC.resultFor(sys.id);
+      var d = r.dtcs.filter(function (x) { return x.code === t.getAttribute('data-dtc'); })[0];
+      AC.dtcDetail({ dtc: d, system: sys }); return;
+    }
+    if (e.target.closest('[data-sort-trigger]')) { root.querySelector('[data-sort-menu]').hidden = !root.querySelector('[data-sort-menu]').hidden; return; }
+    if ((t = e.target.closest('[data-sort]'))) { ui.sort = t.getAttribute('data-sort'); render(); return; }
+    if (e.target.closest('[data-filter-trigger]')) { var m = root.querySelector('[data-filter-menu]'); m.hidden = !m.hidden; return; }
+    if ((t = e.target.closest('[data-mode]'))) { ui.scanMode = t.getAttribute('data-mode'); persistUi(); render(); return; }
+    if (e.target.closest('[data-start-scan]')) { startScan(); return; }
+    if (e.target.closest('[data-cancel-scan]')) { cancelScan(); return; }
+    if (e.target.closest('[data-clear-dtcs]')) { clearDtcs(); return; }
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-filter-trigger], [data-filter-menu]')) { var m = root.querySelector('[data-filter-menu]'); if (m) m.hidden = true; }
+    if (!e.target.closest('[data-sort-trigger], [data-sort-menu]')) { var s = root.querySelector('[data-sort-menu]'); if (s) s.hidden = true; }
+  });
+
+  if (splitMq.addEventListener) splitMq.addEventListener('change', render);
+  render();
+})();

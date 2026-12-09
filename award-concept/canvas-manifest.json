@@ -1,0 +1,160 @@
+{
+  "screens": [
+    {
+      "id": "battery-soh",
+      "label": "Battery State of Health",
+      "group": "Vehicle",
+      "route": "/award-concept/battery-soh/"
+    },
+    {
+      "id": "components",
+      "label": "Component library",
+      "group": "Start",
+      "route": "/award-concept/components/"
+    },
+    {
+      "id": "diagnostics-uplift",
+      "label": "Diagnostics (uplift)",
+      "group": "Diagnostics",
+      "route": "/award-concept/diagnostics-uplift/"
+    },
+    {
+      "id": "diagnostics-uplift-system-scan",
+      "label": "System scan (uplift)",
+      "group": "Diagnostics",
+      "route": "/award-concept/diagnostics-uplift/system-scan/"
+    },
+    {
+      "id": "diagnostics",
+      "label": "Diagnostics",
+      "group": "Diagnostics",
+      "route": "/award-concept/diagnostics/"
+    },
+    {
+      "id": "diagnostics-system-scan",
+      "label": "System scan",
+      "group": "Diagnostics",
+      "route": "/award-concept/diagnostics/system-scan/"
+    },
+    {
+      "id": "emission",
+      "label": "Emissions (EOBD)",
+      "group": "Vehicle",
+      "route": "/award-concept/emission/"
+    },
+    {
+      "id": "fraud-detection",
+      "label": "Fraud Detection",
+      "group": "Vehicle",
+      "route": "/award-concept/fraud-detection/"
+    },
+    {
+      "id": "garage",
+      "label": "Garage",
+      "group": "Start",
+      "route": "/award-concept/garage/"
+    },
+    {
+      "id": "hv-checklist",
+      "label": "High voltage checklist",
+      "group": "Vehicle",
+      "route": "/award-concept/hv-checklist/"
+    },
+    {
+      "id": "login",
+      "label": "Login",
+      "group": "Start",
+      "route": "/award-concept/login/"
+    },
+    {
+      "id": "obfcm",
+      "label": "OBFCM",
+      "group": "Vehicle",
+      "route": "/award-concept/obfcm/"
+    },
+    {
+      "id": "quick-connect",
+      "label": "Quick Connect",
+      "group": "Diagnostics",
+      "route": "/award-concept/quick-connect/"
+    },
+    {
+      "id": "report-generation",
+      "label": "Generate report",
+      "group": "Vehicle",
+      "route": "/award-concept/report-generation/"
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "group": "Settings",
+      "route": "/award-concept/settings/"
+    },
+    {
+      "id": "settings-appearance",
+      "label": "Appearance",
+      "group": "Settings",
+      "route": "/award-concept/settings/appearance/"
+    },
+    {
+      "id": "settings-company",
+      "label": "Company",
+      "group": "Settings",
+      "route": "/award-concept/settings/company/"
+    },
+    {
+      "id": "settings-language",
+      "label": "Language",
+      "group": "Settings",
+      "route": "/award-concept/settings/language/"
+    },
+    {
+      "id": "settings-userProfile",
+      "label": "User profile",
+      "group": "Settings",
+      "route": "/award-concept/settings/userProfile/"
+    },
+    {
+      "id": "settings-vcis",
+      "label": "VCIs",
+      "group": "Settings",
+      "route": "/award-concept/settings/vcis/"
+    },
+    {
+      "id": "settings-vcis-123456",
+      "label": "VCI details",
+      "group": "Settings",
+      "route": "/award-concept/settings/vcis/123456/"
+    },
+    {
+      "id": "settings-vcis-123456-certificate",
+      "label": "VCI certificate",
+      "group": "Settings",
+      "route": "/award-concept/settings/vcis/123456/certificate/"
+    },
+    {
+      "id": "system-ecu",
+      "label": "System / ECU",
+      "group": "Diagnostics",
+      "route": "/award-concept/system-ecu/"
+    },
+    {
+      "id": "system-ecu-function",
+      "label": "Function dialog",
+      "group": "Diagnostics",
+      "route": "/award-concept/system-ecu/function/"
+    },
+    {
+      "id": "tech-data",
+      "label": "Technical data",
+      "group": "Vehicle",
+      "route": "/award-concept/tech-data/"
+    },
+    {
+      "id": "vehicle-selection",
+      "label": "Vehicle selection",
+      "group": "Start",
+      "route": "/award-concept/vehicle-selection/"
+    }
+  ]
+}
