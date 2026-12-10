@@ -38,6 +38,13 @@
       ' aria-label="' + esc(o.label || 'Select') + '"' + attrs(o.attrs) + '>';
   }
 
+  // Toggle (switch). o: { checked, disabled, label (aria-label), attrs }
+  function toggle(o) {
+    o = o || {};
+    return '<label class="acu-toggle"><input type="checkbox" role="switch"' + (o.checked ? ' checked' : '') + (o.disabled ? ' disabled' : '') +
+      ' aria-label="' + esc(o.label || 'Toggle') + '"' + attrs(o.attrs) + '><span class="acu-toggle__track"><span class="acu-toggle__knob"></span></span></label>';
+  }
+
   function spinner() { return '<span class="acu-spinner" aria-label="Scanning"></span>'; }
 
   // System row. o: { tag:'button'|'div', href (→ a), label (html), icon, iconHtml, checkbox (html), status (html), chevron, scanning, attrs }
@@ -89,7 +96,7 @@
   }
 
   window.ACU = {
-    btn: btn, chip: chip, selectChip: selectChip, checkbox: checkbox, spinner: spinner, systemRow: systemRow,
+    btn: btn, chip: chip, selectChip: selectChip, checkbox: checkbox, toggle: toggle, spinner: spinner, systemRow: systemRow,
     picto: picto, banner: banner, dtcEmpty: dtcEmpty, skeletons: skeletons, progress: progress,
   };
 })();

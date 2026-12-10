@@ -21,6 +21,9 @@
     ['--acu-picto-to', '--ac-border-brand', 'light: --ac-border-success'],
     ['--acu-spinner-ring', '--ac-border-default', ''],
     ['--acu-spinner-arc', '--ac-icon-subtle', ''],
+    ['--acu-toggle-off', '--ac-elevation-sunken', 'Figma color/elevation/sunken'],
+    ['--acu-toggle-on', '--ac-bg-success-bold', 'Figma color/background/success-bold'],
+    ['--acu-toggle-knob', '--ac-elevation-overlay', 'Figma color/elevation/overlay'],
     ['--acu-banner-icon', '--ac-icon-information', 'light: --ac-bg-information-bold'],
     ['--ac-bg-information', '', 'banner (text: --ac-text-information)'],
     ['--ac-elevation-raised', '', 'cards, rows, tiles'],
@@ -66,6 +69,14 @@
     item(ACU.checkbox({ checked: true }), 'checkbox · checked'),
     item(ACU.checkbox({ checked: true, disabled: true }), 'checked · disabled (scanning)'),
     item(ACU.spinner(), 'spinner 24'),
+  ].join('');
+
+  /* Toggle */
+  slot('toggle').innerHTML = [
+    item(ACU.toggle({ label: 'Demo mode' }), 'off'),
+    item(ACU.toggle({ label: 'Demo mode', checked: true }), 'on'),
+    item(ACU.toggle({ label: 'Demo mode', disabled: true }), 'off · disabled'),
+    item(ACU.toggle({ label: 'Demo mode', checked: true, disabled: true }), 'on · disabled'),
   ].join('');
 
   /* System rows */
