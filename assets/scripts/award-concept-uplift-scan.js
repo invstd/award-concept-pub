@@ -132,9 +132,9 @@
     // < 1200: prototype header (hint before a scan, then ECU | DTC + filters or sort)
     if (isSplit()) { headEl.innerHTML = ''; return; }
     if (!scanned()) { headEl.innerHTML = '<p class="ac-info-bar ac-body-m w-full">Tap on a category to view its sub systems</p>'; return; }
-    var seg = '<div class="ac-segmented ac-segmented--caps">' + ['ecu', 'dtc'].map(function (v) {
+    var seg = '<div class="ac-segmented">' + ['ecu', 'dtc'].map(function (v) {
       return '<button type="button" class="ac-segmented__opt' + (ui.view === v ? ' is-selected' : '') + '" data-view="' + v + '">' + v.toUpperCase() + '</button>';
-    }).join('') + '</div><span class="mx-2 self-stretch" style="border-left:1px solid var(--ac-border-default)"></span>';
+    }).join('') + '</div>'; // sentence case (D-26); no divider after the tabs
     headEl.innerHTML = seg + (ui.view === 'ecu' ? '<div class="ml-auto">' + filterChips() + '</div>' : sortHtml(!!run));
   }
 
