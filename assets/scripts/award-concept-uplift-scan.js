@@ -222,7 +222,7 @@
       var n = Math.max(2, SKELETON_SLOTS - live.length);
       var sk = '';
       for (var i = 0; i < n; i++) sk += '<div class="acu-skeleton" style="' + phaseDelay(i * SKELETON_STAGGER) + '" aria-hidden="true"></div>';
-      // one wrapper: 12px between the last DTC card and the first skeleton (same as skeleton to skeleton)
+      // one wrapper: 8px between the last DTC card and the first skeleton (same as card to card)
       return '<div class="acu-dtc-live">' + cards + '<div class="acu-skeleton-list" aria-busy="true" aria-label="Loading trouble codes">' + sk + '</div></div>';
     }
     var all = AC.allDtcs(), list = all;
@@ -255,7 +255,7 @@
         pct = doneCount / run.order.length * 100;
         meta = '<span>DTCs: ' + liveDtcCount() + '</span><span>Systems: ' + doneCount + '/' + run.order.length + '</span>';
       }
-      footerEl.innerHTML = ACU.btn({ label: 'Cancel', icon: 'x', variant: 'danger', cls: 'acu-btn--primary', attrs: 'data-cancel-scan' }) + ACU.progress(pct, meta);
+      footerEl.innerHTML = ACU.btn({ label: 'Cancel', icon: 'x', cls: 'acu-btn--primary acu-btn--danger-text', attrs: 'data-cancel-scan' }) + ACU.progress(pct, meta);
       return;
     }
     var done = hasScan(), split = isSplit();
@@ -289,7 +289,7 @@
     seen.classList.toggle('hidden', session);
     bar.classList.toggle('hidden', !session);
     tasksEl.querySelector('[data-ac-last-seen-text]').textContent = 'Last seen: ' + AC.formatDate(new Date());
-    carEl.classList.toggle('is-scanning', !!run && run.phase === 'scanning');
+    carEl.classList.toggle('is-scanning', !!run); // sweep runs while preparing and scanning
     var tiles = document.getElementById('ac-tiles');
     tiles.classList.toggle('is-disabled', !!run);
     tiles.setAttribute('aria-disabled', run ? 'true' : 'false');

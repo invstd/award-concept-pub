@@ -13860,6 +13860,7 @@
   }
 }
 .ac-app, .ac-overlay {
+  --ac-glow: 1;
   --ac-backdrop: rgba(0, 23, 50, 0.9);
   --ac-bg-danger: rgba(255, 89, 108, 0.12);
   --ac-bg-danger-bold: #FF596C;
@@ -13900,6 +13901,7 @@
   --ac-text-warning-inverse: #001732;
 }
 html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay {
+  --ac-glow: 0;
   --ac-backdrop: rgba(9, 33, 66, 0.49);
   --ac-bg-brand: #001A3F;
   --ac-bg-brand-hovered: #013878;
@@ -14354,14 +14356,37 @@ html[data-ac-theme="light"] .ac-dark-only {
     align-items: center;
     justify-content: center;
     color: var(--ac-icon-default);
-    border: 4px solid var(--ac-bg-pressed);
-    background: radial-gradient(circle, var(--ac-icon-accent), transparent 75%);
+    position: relative;
+    border: 4px solid var(--ac-border-disabled);
+    background: radial-gradient(circle, var(--ac-icon-accent), transparent calc(75% * var(--ac-glow)));
     @supports (color: color-mix(in lab, red, red)) {
-      background: radial-gradient(circle, color-mix(in srgb, var(--ac-icon-accent) 14%, transparent), transparent 75%);
+      background: radial-gradient(circle, color-mix(in srgb, var(--ac-icon-accent) 14%, transparent), transparent calc(75% * var(--ac-glow)));
     }
-    box-shadow: 0 0 9px 1px var(--ac-icon-accent), inset 0 0 9px 1px var(--ac-icon-accent);
+    box-shadow: 0 0 calc(9px * var(--ac-glow)) calc(1px * var(--ac-glow)) var(--ac-icon-accent), inset 0 0 calc(9px * var(--ac-glow)) calc(1px * var(--ac-glow)) var(--ac-icon-accent);
     @supports (color: color-mix(in lab, red, red)) {
-      box-shadow: 0 0 9px 1px color-mix(in srgb, var(--ac-icon-accent) 45%, transparent), inset 0 0 9px 1px color-mix(in srgb, var(--ac-icon-accent) 34%, transparent);
+      box-shadow: 0 0 calc(9px * var(--ac-glow)) calc(1px * var(--ac-glow)) color-mix(in srgb, var(--ac-icon-accent) 45%, transparent), inset 0 0 calc(9px * var(--ac-glow)) calc(1px * var(--ac-glow)) color-mix(in srgb, var(--ac-icon-accent) 34%, transparent);
+    }
+  }
+  .ac-vci-indicator::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 4px solid var(--ac-border-information);
+    pointer-events: none;
+    animation: ac-vci-connected 1.5s ease both;
+  }
+  @keyframes ac-vci-connected {
+    from {
+      border-color: var(--ac-border-disabled);
+    }
+    to {
+      border-color: var(--ac-border-information);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ac-vci-indicator::after {
+      animation: none;
     }
   }
   .ac-main {
@@ -14536,25 +14561,25 @@ html[data-ac-theme="light"] .ac-dark-only {
   .ac-dtc-count--active {
     border-color: var(--ac-border-danger);
     color: var(--ac-text-danger);
-    box-shadow: 0 0 5px 1px var(--ac-border-danger);
+    box-shadow: 0 0 calc(5px * var(--ac-glow)) calc(1px * var(--ac-glow)) var(--ac-border-danger);
     @supports (color: color-mix(in lab, red, red)) {
-      box-shadow: 0 0 5px 1px color-mix(in srgb, var(--ac-border-danger) 30%, transparent);
+      box-shadow: 0 0 calc(5px * var(--ac-glow)) calc(1px * var(--ac-glow)) color-mix(in srgb, var(--ac-border-danger) 30%, transparent);
     }
   }
   .ac-dtc-count--pending {
     border-color: var(--ac-border-warning);
     color: var(--ac-text-warning);
-    box-shadow: 0 0 5px 1px var(--ac-border-warning);
+    box-shadow: 0 0 calc(5px * var(--ac-glow)) calc(1px * var(--ac-glow)) var(--ac-border-warning);
     @supports (color: color-mix(in lab, red, red)) {
-      box-shadow: 0 0 5px 1px color-mix(in srgb, var(--ac-border-warning) 30%, transparent);
+      box-shadow: 0 0 calc(5px * var(--ac-glow)) calc(1px * var(--ac-glow)) color-mix(in srgb, var(--ac-border-warning) 30%, transparent);
     }
   }
   .ac-dtc-count--stored {
     border-color: var(--ac-border-bold);
     color: var(--ac-text-default);
-    box-shadow: 0 0 5px 1px var(--ac-text-default);
+    box-shadow: 0 0 calc(5px * var(--ac-glow)) calc(1px * var(--ac-glow)) var(--ac-text-default);
     @supports (color: color-mix(in lab, red, red)) {
-      box-shadow: 0 0 5px 1px color-mix(in srgb, var(--ac-text-default) 30%, transparent);
+      box-shadow: 0 0 calc(5px * var(--ac-glow)) calc(1px * var(--ac-glow)) color-mix(in srgb, var(--ac-text-default) 30%, transparent);
     }
   }
   .ac-search {
@@ -15131,25 +15156,25 @@ html[data-ac-theme="light"] .ac-dark-only {
   .ac-dtc-box--active {
     color: var(--ac-text-danger);
     border-color: var(--ac-border-danger);
-    box-shadow: 0 0 8px 1px var(--ac-border-danger);
+    box-shadow: 0 0 calc(8px * var(--ac-glow)) calc(1px * var(--ac-glow)) var(--ac-border-danger);
     @supports (color: color-mix(in lab, red, red)) {
-      box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ac-border-danger) 28%, transparent);
+      box-shadow: 0 0 calc(8px * var(--ac-glow)) calc(1px * var(--ac-glow)) color-mix(in srgb, var(--ac-border-danger) 28%, transparent);
     }
   }
   .ac-dtc-box--pending {
     color: var(--ac-text-warning);
     border-color: var(--ac-border-warning);
-    box-shadow: 0 0 8px 1px var(--ac-border-warning);
+    box-shadow: 0 0 calc(8px * var(--ac-glow)) calc(1px * var(--ac-glow)) var(--ac-border-warning);
     @supports (color: color-mix(in lab, red, red)) {
-      box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ac-border-warning) 28%, transparent);
+      box-shadow: 0 0 calc(8px * var(--ac-glow)) calc(1px * var(--ac-glow)) color-mix(in srgb, var(--ac-border-warning) 28%, transparent);
     }
   }
   .ac-dtc-box--stored {
     color: var(--ac-text-subtle);
     border-color: var(--ac-border-bold);
-    box-shadow: 0 0 8px 1px var(--ac-border-bold);
+    box-shadow: 0 0 calc(8px * var(--ac-glow)) calc(1px * var(--ac-glow)) var(--ac-border-bold);
     @supports (color: color-mix(in lab, red, red)) {
-      box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ac-border-bold) 28%, transparent);
+      box-shadow: 0 0 calc(8px * var(--ac-glow)) calc(1px * var(--ac-glow)) color-mix(in srgb, var(--ac-border-bold) 28%, transparent);
     }
   }
   .ac-precondition {
@@ -18433,14 +18458,18 @@ html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
+    grid-auto-rows: minmax(calc((100cqw - 16px) / 3), auto);
+    align-items: stretch;
+  }
+  .acu-tile-wrap {
+    container-type: inline-size;
   }
   .acu-tile {
-    aspect-ratio: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 9px;
-    padding: 18.182% 6px 0;
+    padding: 18.182% 6px 12px;
     background: var(--ac-elevation-raised);
     border-radius: 12px;
     color: var(--ac-text-default);
@@ -18524,9 +18553,9 @@ html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay {
     width: 100%;
     height: 100%;
     overflow: visible;
-    filter: drop-shadow(0 0 2px var(--acu-picto-from));
+    filter: drop-shadow(0 0 calc(2px * var(--ac-glow)) var(--acu-picto-from));
     @supports (color: color-mix(in lab, red, red)) {
-      filter: drop-shadow(0 0 2px color-mix(in srgb, var(--acu-picto-from) 80%, transparent));
+      filter: drop-shadow(0 0 calc(2px * var(--ac-glow)) color-mix(in srgb, var(--acu-picto-from) 80%, transparent));
     }
   }
   .acu-dtc-list {
@@ -18537,12 +18566,12 @@ html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay {
   .acu-skeleton-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
   }
   .acu-dtc-live {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
   }
   .acu-skeleton {
     position: relative;

@@ -24,7 +24,7 @@
     ['--acu-banner-icon', '--ac-icon-information', 'light: --ac-bg-information-bold'],
     ['--ac-bg-information', '', 'banner (text: --ac-text-information)'],
     ['--ac-elevation-raised', '', 'cards, rows, tiles'],
-    ['--ac-bg-danger-bold', '', 'Cancel'],
+    ['--ac-text-danger', '', 'Cancel, Clear DTCs (secondary, danger text)'],
     ['--ac-text-subtlest', '', 'placeholder, disabled tile label'],
   ];
   slot('tokens').innerHTML = tokens.map(function (t) {
@@ -36,7 +36,7 @@
   slot('buttons').innerHTML = [
     item(ACU.btn({ label: 'Scan all systems', variant: 'filled', cls: 'acu-btn--primary-width' }), 'filled · primary (240)'),
     item(ACU.btn({ label: 'Scan 3 systems', variant: 'filled', cls: 'acu-btn--primary-width', disabled: true }), 'filled · disabled'),
-    item(ACU.btn({ label: 'Cancel', icon: 'x', variant: 'danger', cls: 'acu-btn--primary-width' }), 'danger · Cancel scan'),
+    item(ACU.btn({ label: 'Cancel', icon: 'x', cls: 'acu-btn--primary-width acu-btn--danger-text' }), 'secondary · danger text · Cancel scan'),
     item('<span class="acu-scan-control">' + ACU.btn({ label: 'Scan all systems', variant: 'filled', cls: 'acu-btn--primary-width' }) + ACU.btn({ label: 'Scan selection', icon: 'instant-mix', iconOnly: true, cls: 'acu-btn--icon' }) + '</span>', 'scan control · primary + scan selection'),
     item(ACU.btn({ label: 'Generate report', icon: 'reports' }), 'secondary'),
     item(ACU.btn({ label: 'Generate report', icon: 'reports', disabled: true }), 'secondary · disabled'),
@@ -98,7 +98,7 @@
       ACU.btn({ label: 'Generate report', icon: 'reports', disabled: true }) + ACU.btn({ label: 'Clear DTCs', icon: 'erase-codes', disabled: true, cls: 'acu-btn--danger-text' }) + '</span></div>', 'action bar · idle (01)'),
     item('<div class="acu-action-bar acu-lib__bar"><span class="acu-scan-control">' + ACU.btn({ label: 'Scan 3 systems', variant: 'filled', cls: 'acu-btn--primary-width' }) + ACU.btn({ label: 'Scan selection', icon: 'instant-mix', iconOnly: true, cls: 'acu-btn--icon' }) + '</span><span class="acu-action-bar__spacer"></span><span class="acu-action-bar__group">' +
       ACU.btn({ label: 'Generate report', icon: 'reports', disabled: true }) + ACU.btn({ label: 'Clear DTCs', icon: 'erase-codes', disabled: true, cls: 'acu-btn--danger-text' }) + '</span></div>', 'action bar · selection (02)'),
-    item('<div class="acu-action-bar acu-lib__bar is-running" style="padding-bottom:24px">' + ACU.btn({ label: 'Cancel', icon: 'x', variant: 'danger', cls: 'acu-btn--primary-width' }) +
+    item('<div class="acu-action-bar acu-lib__bar is-running" style="padding-bottom:24px">' + ACU.btn({ label: 'Cancel', icon: 'x', cls: 'acu-btn--primary-width acu-btn--danger-text' }) +
       ACU.progress(28, '<span>DTCs: 3</span><span>Systems: 4/14</span>') + '</div>', 'action bar · scanning (03) · progress + counters'),
   ].join('');
 
@@ -125,7 +125,7 @@
   /* Figma vs prototype, decided (D-05, 2026-12-08) */
   var decisions = [
     ['Section titles', 'SYSTEMS / DTC / VEHICLE TASKS, Fabrikat Regular, uppercase, text-title colour', 'Systems / DTCs / Vehicle Tasks + new Overview, Fabrikat Bold 20/26, text-default', 'As Figma; rule for all future pages'],
-    ['Button text', 'uppercase, Fabrikat Bold 16', 'no caps, Fabrikat Bold 18/20 (filled and Cancel: Black)', 'As Figma'],
+    ['Button text', 'uppercase, Fabrikat Bold 16', 'no caps, Fabrikat Bold 18/20 (filled: Black)', 'As Figma'],
     ['Labels', 'Report, DTC', 'Generate report, DTCs', 'As Figma; naming rule: actions are named as actions (verbs)'],
     ['Vehicle task tile', 'content centred, 13–15px label', 'content from the top (24px at 132px), 29px icon, 15/20 label', 'As Figma'],
     ['System row', '4px 12px 4px 16px padding', '48px, 0 12px 0 16px, 12px gap, 4px between rows', 'Prototype padding kept (4 12 4 16; subsystems 11 16 12)'],
