@@ -15,7 +15,7 @@
     ['--acu-checkbox-check', '--ac-text-warning-inverse', 'Figma #001732'],
     ['--acu-progress-track', '--ac-elevation-overlay', 'Figma raw #102F5E → token #102E5E'],
     ['--acu-progress-bar', '--ac-bg-brand', ''],
-    ['--acu-skeleton-highlight', '#2662B0', 'Figma autocom/blue/700 (new primitive) · light: --ac-icon-subtlest 60% + --ac-elevation-sunken-hovered (neutral grey)'],
+    ['--acu-skeleton-highlight', '#2662B0', 'Figma autocom/blue/700 (new primitive) · light: --ac-elevation-sunken-hovered (soft neutral)'],
     ['--acu-scan-stripe', '--ac-text-success', 'light: --ac-bg-success-bold'],
     ['--acu-picto-from', '--ac-border-information', ''],
     ['--acu-picto-to', '--ac-border-brand', 'light: --ac-border-success'],
