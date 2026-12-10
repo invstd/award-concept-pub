@@ -13859,7 +13859,7 @@
     }
   }
 }
-.ac-app, .ac-overlay {
+.ac-app, .ac-overlay, .ac-bottom-nav {
   --ac-glow: 1;
   --ac-backdrop: rgba(0, 23, 50, 0.9);
   --ac-bg-danger: rgba(255, 89, 108, 0.12);
@@ -13900,7 +13900,7 @@
   --ac-text-warning: #FFE885;
   --ac-text-warning-inverse: #001732;
 }
-html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay {
+html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay, html[data-ac-theme="light"] .ac-bottom-nav {
   --ac-glow: 0;
   --ac-backdrop: rgba(9, 33, 66, 0.49);
   --ac-bg-brand: #001A3F;
@@ -13984,7 +13984,7 @@ html[data-ac-theme="light"] .ac-light-only {
 html[data-ac-theme="light"] .ac-dark-only {
   display: none;
 }
-.ac-app, .ac-overlay {
+.ac-app, .ac-overlay, .ac-bottom-nav {
   --ac-space-2xs: clamp(2px, 1vw, 4px);
   --ac-space-xs: clamp(4px, 2vw, 8px);
   --ac-space-s: clamp(8px, 3vw, 12px);
@@ -17814,7 +17814,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     color: var(--ac-text-subtle);
   }
 }
-.ac-app, .ac-overlay {
+.ac-app, .ac-overlay, .ac-bottom-nav {
   --acu-checkbox-border: var(--ac-icon-subtle);
   --acu-checkbox-fill: var(--ac-border-brand);
   --acu-checkbox-check: var(--ac-text-warning-inverse);
@@ -17828,7 +17828,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   --acu-spinner-arc: var(--ac-icon-subtle);
   --acu-banner-icon: var(--ac-icon-information);
 }
-html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay {
+html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay, html[data-ac-theme="light"] .ac-bottom-nav {
   --acu-scan-stripe: var(--ac-bg-success-bold);
   --acu-picto-from: var(--ac-border-information);
   --acu-picto-to: var(--ac-border-success);
