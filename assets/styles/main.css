@@ -17833,6 +17833,10 @@ html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay, ht
   --acu-picto-from: var(--ac-border-information);
   --acu-picto-to: var(--ac-border-success);
   --acu-banner-icon: var(--ac-bg-information-bold);
+  --acu-skeleton-highlight: var(--ac-icon-subtlest);
+  @supports (color: color-mix(in lab, red, red)) {
+    --acu-skeleton-highlight: color-mix(in srgb, var(--ac-icon-subtlest) 60%, var(--ac-elevation-sunken-hovered));
+  }
 }
 @layer components {
   .acu-title {
