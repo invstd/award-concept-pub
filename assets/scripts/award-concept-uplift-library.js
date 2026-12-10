@@ -55,6 +55,8 @@
     item(ACU.selectChip({ label: 'Scan order' }), 'select'),
     item(ACU.selectChip({ label: 'Scan order', disabled: true }), 'select · disabled'),
     item('<span class="acu-badge">In progress</span>', 'badge'),
+    item('<div class="ac-segmented acu-tabs"><button type="button" class="ac-segmented__opt is-selected">ECU</button><button type="button" class="ac-segmented__opt">DTC</button></div>', 'tabs · .acu-tabs (Work Sans 15/20, medium)'),
+    item('<div class="ac-segmented acu-tabs"><a class="ac-segmented__opt" href="#chips">Vehicle tasks</a><a class="ac-segmented__opt is-selected" href="#chips">Systems</a></div>', 'tabs · page'),
   ].join('');
 
   /* Inputs */

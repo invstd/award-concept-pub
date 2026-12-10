@@ -17970,6 +17970,14 @@ html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay, ht
   .acu-chip--lead {
     padding: 0 12px 0 10px;
   }
+  .acu-tabs .ac-segmented__opt {
+    font-family: "Work Sans";
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
   .acu-chip.is-selected {
     gap: 5px;
     padding: 0 13px 0 10px;

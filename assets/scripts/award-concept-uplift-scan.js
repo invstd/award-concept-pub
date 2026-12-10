@@ -132,7 +132,7 @@
     // < 1200: prototype header (hint before a scan, then ECU | DTC + filters or sort)
     if (isSplit()) { headEl.innerHTML = ''; return; }
     if (!scanned()) { headEl.innerHTML = '<p class="ac-info-bar ac-body-m w-full">Tap on a category to view its sub systems</p>'; return; }
-    var seg = '<div class="ac-segmented">' + ['ecu', 'dtc'].map(function (v) {
+    var seg = '<div class="ac-segmented acu-tabs">' + ['ecu', 'dtc'].map(function (v) {
       return '<button type="button" class="ac-segmented__opt' + (ui.view === v ? ' is-selected' : '') + '" data-view="' + v + '">' + v.toUpperCase() + '</button>';
     }).join('') + '</div>'; // sentence case (D-26); no divider after the tabs
     headEl.innerHTML = seg + (ui.view === 'ecu' ? '<div class="ml-auto">' + filterChips() + '</div>' : sortHtml(!!run));
@@ -346,7 +346,7 @@
       if (!ok) return;
       run = { phase: 'preparing', order: scanOrderIds(), index: 0, done: {}, t0: Date.now(), last: null };
       AC.setState({ session: true });
-      ui.view = 'ecu'; ui.open = null;
+      ui.view = 'dtc'; ui.open = null; // below 1200px the DTC tab opens as the scan starts (cards arrive there); split view ignores it
       render();
       run.timer = setTimeout(stepScan, 1500);
     });
@@ -368,7 +368,7 @@
     var needsEngine = current !== D.vehicle.engineDetected.id && order.indexOf(current) !== -1;
     run = null;
     AC.setState({ scan: { status: 'done', only: fullScan ? null : order, cleared: false } });
-    ui.view = 'ecu';
+    persistUi(); // keep the tab in use (DTC since the scan started, unless switched); was reset to ECU
     render();
     var next = needsEngine ? engineMismatch() : Promise.resolve();
     next.then(scanComplete);
@@ -557,6 +557,7 @@
     order.slice(0, doneCount).forEach(function (id) { done[id] = true; });
     AC.setState({ session: true });
     run = { phase: frozen, order: order, index: doneCount, done: done, t0: Date.now(), last: doneCount ? order[doneCount - 1] : null };
+    ui.view = 'dtc'; // same as a live scan: phones open on the DTC tab
   } else if (frozen === 'done') {
     AC.setState({ session: true, scan: { status: 'done', only: null, cleared: false } });
   }
