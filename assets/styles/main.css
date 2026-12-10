@@ -18306,12 +18306,14 @@ html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay, ht
   }
   .acu-vehicle-card__status {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
   .acu-vehicle-card__chips {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     min-width: 0;
   }
