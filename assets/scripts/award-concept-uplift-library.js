@@ -55,6 +55,7 @@
     item(ACU.selectChip({ label: 'Scan order' }), 'select'),
     item(ACU.selectChip({ label: 'Scan order', disabled: true }), 'select · disabled'),
     item('<span class="acu-badge">In progress</span>', 'badge'),
+    item('<span class="ac-status"><span class="ac-dtc-count acu-count ac-dtc-count--active">2</span><span class="ac-dtc-count acu-count ac-dtc-count--pending">12</span><span class="ac-dtc-count acu-count ac-dtc-count--stored">128</span></span>', 'number badge · .acu-count (1 digit 24×24, more digits hug)'),
     item('<div class="ac-segmented acu-tabs"><button type="button" class="ac-segmented__opt is-selected">ECU</button><button type="button" class="ac-segmented__opt">DTC</button></div>', 'tabs · .acu-tabs (Work Sans 15/20, medium)'),
     item('<div class="ac-segmented acu-tabs"><a class="ac-segmented__opt" href="#chips">Vehicle tasks</a><a class="ac-segmented__opt is-selected" href="#chips">Systems</a></div>', 'tabs · page'),
   ].join('');
@@ -78,7 +79,7 @@
     item(wrap('', ACU.systemRow(chev({ icon: g.icon, label: 'Engine (Petrol)', checkbox: ACU.checkbox({ checked: true }) }))), 'selection · checked (02)'),
     item(wrap('is-scanning', ACU.systemRow(chev({ icon: g.icon, label: 'Engine (Petrol)', scanning: true, checkbox: ACU.checkbox({ checked: true, disabled: true }) }))), 'scanning (03)'),
     item(wrap('is-waiting', ACU.systemRow(chev({ icon: g.icon, label: 'Engine (Petrol)', status: '<span class="ac-status ac-status--pending">' + icon('timer') + '</span>' }))), 'waiting (preparing)'),
-    item(wrap('', ACU.systemRow(chev({ icon: g.icon, label: 'Engine (Petrol)', status: '<span class="ac-status"><span class="ac-dtc-count ac-dtc-count--active">2</span><span class="ac-dtc-count ac-dtc-count--stored">1</span></span>' }))), 'result · trouble codes'),
+    item(wrap('', ACU.systemRow(chev({ icon: g.icon, label: 'Engine (Petrol)', status: '<span class="ac-status"><span class="ac-dtc-count acu-count ac-dtc-count--active">2</span><span class="ac-dtc-count acu-count ac-dtc-count--stored">1</span></span>' }))), 'result · trouble codes'),
     item(wrap('', ACU.systemRow(chev({ icon: g.icon, label: 'Security', status: '<span class="ac-status ac-status--ok">' + icon('check-simple') + '</span>' }))), 'result · ok'),
     item('<div class="acu-subsystems">' + ACU.systemRow({ href: '#system-row', icon: g.icon, label: 'B58B30M0', checkbox: ACU.checkbox({ checked: true }) }) + '</div>', 'subsystem (open category)'),
   ].join('');

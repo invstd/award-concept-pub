@@ -93,9 +93,9 @@
   function statusHtml(st) {
     if (st.kind === 'dtc') {
       var out = '';
-      if (st.counts.ACTIVE) out += '<span class="ac-dtc-count ac-dtc-count--active">' + st.counts.ACTIVE + '</span>';
-      if (st.counts.PENDING) out += '<span class="ac-dtc-count ac-dtc-count--pending">' + st.counts.PENDING + '</span>';
-      if (st.counts.STORED) out += '<span class="ac-dtc-count ac-dtc-count--stored">' + st.counts.STORED + '</span>';
+      if (st.counts.ACTIVE) out += '<span class="ac-dtc-count acu-count ac-dtc-count--active">' + st.counts.ACTIVE + '</span>';
+      if (st.counts.PENDING) out += '<span class="ac-dtc-count acu-count ac-dtc-count--pending">' + st.counts.PENDING + '</span>';
+      if (st.counts.STORED) out += '<span class="ac-dtc-count acu-count ac-dtc-count--stored">' + st.counts.STORED + '</span>';
       return '<span class="ac-status">' + out + '</span>';
     }
     if (st.kind === 'ok') return '<span class="ac-status ac-status--ok">' + icon('check-simple') + '</span>';
