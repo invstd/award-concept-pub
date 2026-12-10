@@ -18887,6 +18887,19 @@ html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay, ht
   .acu-action-bar {
     padding-top: var(--ac-space-m);
   }
+  .acu-action-bar {
+    border-top-color: transparent;
+  }
+  .acu-action-bar::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: calc(-1 * var(--ac-space-major));
+    right: calc(-1 * var(--ac-space-major));
+    height: 1px;
+    background: var(--ac-border-default);
+    pointer-events: none;
+  }
   .acu-action-bar .acu-btn--primary {
     flex: 1;
     min-width: 0;
@@ -18911,18 +18924,8 @@ html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay, ht
     .acu-diag .ac-diag__scan-all, .acu-diag .ac-diag__system-tile {
       display: none;
     }
-    .acu-action-bar {
-      border-top-color: transparent;
-    }
     .acu-action-bar::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: calc(-1 * var(--ac-space-major));
       right: -100vw;
-      height: 1px;
-      background: var(--ac-border-default);
-      pointer-events: none;
     }
   }
   @media (min-width: 600px) {
