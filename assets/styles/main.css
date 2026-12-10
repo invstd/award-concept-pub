@@ -18816,8 +18816,18 @@ html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay, ht
   .acu-search-panel {
     gap: 16px;
   }
+  @media (max-width: 599px) {
+    .ac-bottom-nav--uplift {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+    }
+    body:has(.ac-bottom-nav--uplift) .acu-diag .ac-diag__scan {
+      padding-bottom: 86px;
+    }
+  }
   .acu-diag {
-    --acu-tasks-pb: 110px;
+    --acu-tasks-pb: 98px;
   }
   .acu-diag .ac-diag__tasks:has(> [data-ac-tasks-search].flex) {
     padding-bottom: 0;
