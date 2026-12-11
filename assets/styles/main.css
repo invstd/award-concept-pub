@@ -16537,7 +16537,7 @@ html[data-ac-theme="light"] .ac-dark-only {
     }
   }
   @media (min-width: 1200px) {
-    .ac-diag {
+    .ac-diag, .acu-ds {
       --ac-diag-fixed: clamp(320px, (100vw - var(--ac-rail) - 586px) / 2, 412px);
     }
     .ac-diag__tasks {
@@ -17122,7 +17122,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   grid-column: 2;
 }
 @layer components {
-  .ac-appbar, .ac-diag, .ac-garage, .ac-settings, #ac-ecu {
+  .ac-appbar, .ac-diag, .ac-garage, .ac-settings, #ac-ecu, .acu-ds {
     width: 100%;
     max-width: 1480px;
     margin-inline: auto;
@@ -19087,6 +19087,9 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
       left: 0;
     }
   }
+  .ac-appbar--uplift {
+    min-height: 69px;
+  }
   .ac-nav--top .ac-nav__panel {
     justify-content: flex-start;
     padding-top: 133px;
@@ -19300,8 +19303,12 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     .acu-ds__nav, .acu-ds[data-view="nav"] .acu-ds__nav {
       display: flex;
       flex: none;
-      width: clamp(var(--ac-pane-fixed-min), 26vw, var(--ac-pane-fixed-max));
+      width: calc(var(--ac-diag-fixed) + 2 * var(--ac-space-major) + 1px);
+      padding-top: 19px;
       border-right: 1px solid var(--ac-border-default);
+    }
+    .acu-ds__doc {
+      padding-top: 19px;
     }
     .acu-ds[data-view="nav"] .acu-ds__doc {
       display: flex;
@@ -19309,8 +19316,11 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     .acu-ds__nav-close, .acu-ds__doc-head {
       display: none;
     }
-    .acu-ds__nav-head .acu-title {
-      line-height: 32px;
+    .acu-ds__nav-head {
+      min-height: 26px;
+    }
+    .acu-ds__nav-head + .acu-search {
+      margin-top: 4px;
     }
   }
   .acu-ds__view {
