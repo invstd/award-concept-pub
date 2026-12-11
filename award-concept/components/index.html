@@ -164,7 +164,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="/award-concept-pub/assets/styles/main.css?v=1796989181508">
+    <link rel="stylesheet" href="/award-concept-pub/assets/styles/main.css?v=1796989608267">
 
 </head>
 <body class="bg-base-100 text-base-content">
@@ -310,7 +310,6 @@
     
     <main class="ac-main">
       
-
 
 
 
@@ -567,10 +566,10 @@
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-01</span><span>Every colour is a token, in three layers: primitives (raw values), semantic tokens (<code>--ac-*</code>, a role with a dark and a light value) and component tokens (<code>--acu-*</code>). Components use the semantic tokens. A component token exists only where a component needs a different role in light than in dark (now 4: skeleton highlight, scan stripe, pictogram end, banner icon). No raw hex in components; a Figma hex is bound to the closest semantic token first.</span></li><li><span class="acu-ds__id">C-01</span><span>Light and dark are both supported; every token has a checked light value. Images that carry meaning have one asset per theme.</span></li><li><span class="acu-ds__id">C-01</span><span>Each text and icon token reads as strongly in light as in dark (same contrast against its surface); subtlest is at least 3.4:1 in both. Disabled stays faint in both. Overlays set their own text colour from tokens.</span></li><li><span class="acu-ds__id">C-01</span><span>Glows are dark-only (as on staging): every glow&#39;s size (blur, spread, gradient radius) is multiplied by <code>--ac-glow</code> (1 dark, 0 light); never its colour, since calc() inside color-mix() fails in some browsers.</span></li><li><span class="acu-ds__id">C-01</span><span>A new primitive only when nothing fits, listed in the library (now: <code>#2662B0</code>, skeleton highlight).</span></li><li><span class="acu-ds__id">C-01</span><span>Staging token values for now. All uplift colour tokens, dark and light, live in one file, <code>foundry/tokens.css</code>, shared by the prototype and the Foundry: edit them there, by hand or in the Foundry.</span></li>
             </ul>
             
@@ -625,10 +624,10 @@ Overview</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-02</span><span>Title Fabrikat Bold 20/26, sentence case, text-default (<code>.acu-title</code>) for every section title on new pages.</span></li><li><span class="acu-ds__id">C-02</span><span>Headline S Fabrikat Bold 24/32; Body Work Sans 16/23, 14/21, 12/16; Label M Work Sans Medium 15/20; button Fabrikat Bold 18/20, no capitals.</span></li>
             </ul>
             
@@ -707,10 +706,10 @@ Colour and themes</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-14</span><span>Column: title row (min 32px, <code>.acu-title</code>), 16px to a scrolling area; 24px between blocks, 8px between cards, 4px between rows; the area scrolls to the pane&#39;s bottom edge.</span></li>
             </ul>
             
@@ -757,10 +756,10 @@ Typography</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-04</span><span>Hover, pressed, focus and disabled colours are the prototype&#39;s for each variant (filled hover <code>--ac-bg-brand-hovered</code>, danger hover <code>--ac-bg-danger-bold-hovered</code>).</span></li><li><span class="acu-ds__id">C-04</span><span>A variant&#39;s state rule carries at least the selector weight of the base state rule; every variant is hover-tested in the library.</span></li><li><span class="acu-ds__id">C-04</span><span>Disabled uses disabled tokens (border-disabled, text-disabled), not opacity.</span></li>
             </ul>
             <p class="acu-ds__open"><span class="acu-ds__open-tag">Open</span><span>pressed and focus: the uplift buttons and chips define hover and disabled only; no pressed colour or focus ring yet</span></p>
@@ -803,13 +802,15 @@ Spacing and radius</span></a>
   </div>
 
 
-          <div class="acu-ds__principles">
-<div class="acu-ds__principle">
-  <p class="acu-ds__principle-title"><span class="acu-ds__id is-p">P-06</span><span>Product words; actions named with a verb</span></p>
-  <p class="ac-body-m">Messages, errors and empty states use the product&#39;s own wording. Buttons say what they do (&quot;Generate report&quot;, not &quot;Report&quot;). New wording is introduced by decision, not ad hoc.</p>
-  <dl class="acu-ds__meta"><dt>Applies to</dt><dd>messages, dialogs, empty states, buttons</dd><dt>Check</dt><dd>every button label starts with a verb or names what it opens.</dd></dl>
-</div>
-</div>
+          
+          <div class="acu-ds__block">
+            <h2 class="acu-title">Rules</h2>
+            <ul class="acu-ds__rules">
+              <li><span class="acu-ds__id is-p">P-06</span><span><strong>Product words; actions named with a verb.</strong> Messages, errors and empty states use the product&#39;s own wording. Buttons say what they do (&quot;Generate report&quot;, not &quot;Report&quot;). New wording is introduced by decision, not ad hoc. <span class="ac-text-subtle">Check: every button label starts with a verb or names what it opens.</span></span></li>
+              
+            </ul>
+            
+          </div>
           
           <p class="ac-body-s ac-text-subtle acu-ds__backed">Decisions: D-02</p>
           
@@ -850,10 +851,10 @@ Interaction states</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-05</span><span>Variants: filled (primary, 240px), secondary with danger text (Cancel scan, Clear DTCs), secondary, icon only (below 1200px), outlined icon to close a mode (32px in a title row, 42px beside a field).</span></li><li><span class="acu-ds__id">C-05</span><span>Labels are verbs (D-02), Fabrikat Bold 18/20 without capitals.</span></li>
             </ul>
             
@@ -895,10 +896,10 @@ Wording</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-12</span><span>Systems side: Scan (240px) + 42px instant-mix icon button, 8px gap; its menu (All systems / Custom) opens upward and marks the current choice, and always stays on screen (on phones it opens leftwards, right edges aligned with the button); the Scan label follows the selection. DTC side: Generate report + Clear DTCs.</span></li>
             </ul>
             
@@ -958,10 +959,10 @@ Buttons</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-06</span><span>Filter chip (default, selected, disabled), select chip (opens a menu), lead chips with an icon (Info; brand variant for Secure access), status badge.</span></li><li><span class="acu-ds__id">C-06</span><span>A selected chip keeps its selected look while disabled.</span></li><li><span class="acu-ds__id">C-06</span><span>Number badge (<code>.acu-count</code>, DTC counts on system rows): no glow in either theme; one digit is a 24×24 square, two or more digits hug their content (6px side padding); tabular figures.</span></li><li><span class="acu-ds__id">C-06</span><span>Count card (<code>.acu-count-box</code> on <code>.ac-dtc-box</code>, Active / Pending / Stored in the Scan complete summary): status border and text colours, no glow in either theme.</span></li><li><span class="acu-ds__id">C-06</span><span>Tabs (<code>.acu-tabs</code> on the segmented control, below 1200px) use the UI font like the chips beside them: Work Sans 15/20 medium, sentence case, acronyms in capitals.</span></li>
             </ul>
             
@@ -1038,10 +1039,10 @@ Scan selection menu</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-07</span><span>Every input and search field: 42px, bg-input, border-default, radius 6, Body L text, text-subtlest placeholder; search adds a 24px icon and an 18px clear (×) shown only while something is typed (<code>acu-input</code>, <code>acu-search</code>).</span></li><li><span class="acu-ds__id">C-07</span><span>Checkbox 20px in a 22px slot, radius 6, colours on tokens; checked and disabled while a scan runs.</span></li><li><span class="acu-ds__id">C-07</span><span>A 24px spinner replaces a row&#39;s icon while that system is scanned.</span></li>
             </ul>
             
@@ -1080,10 +1081,10 @@ Chips, badges and tabs</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-15</span><span>Switch for on / off settings on new screens: 48×24 track (3px padding, radius 12), 18px round knob; off = <code>--ac-elevation-sunken</code>, on = <code>--ac-bg-brand</code> (green in dark, navy in light, like the checked checkbox), knob = <code>--ac-elevation-overlay</code>. The whole control is the click target; the knob slides 24px in 0.15s (none with reduced motion).</span></li><li><span class="acu-ds__id">C-15</span><span>Built on a native checkbox with <code>role=&quot;switch&quot;</code> and an aria-label; focus ring <code>--ac-border-focus</code>; disabled uses <code>--ac-bg-disabled</code> on the track, never opacity.</span></li><li><span class="acu-ds__id">C-15</span><span>New screens only (<code>ACU.toggle()</code> / <code>.acu-toggle</code>); existing screens keep the prototype toggle (<code>.ac-toggle</code>) until they are redesigned.</span></li>
             </ul>
             
@@ -1128,10 +1129,10 @@ Inputs, checkbox and spinner</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-08</span><span>States: category default, open, selection (unchecked / checked), scanning, waiting, result (trouble codes / OK), subsystem.</span></li><li><span class="acu-ds__id">C-08</span><span>Prototype padding (categories 4px 12px 4px 16px, subsystems 11px 16px 12px), 48px min height, 12px gap, 4px between rows. The scanning row keeps its plain name.</span></li>
             </ul>
             
@@ -1287,10 +1288,10 @@ Toggle</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-09</span><span>Idle with &quot;Last seen&quot;; preparing and scanning with the car sweep and a Session row.</span></li><li><span class="acu-ds__id">C-09</span><span>One car render per theme from the car visuals delivery; the sweep is masked by the silhouette (dark) or the render&#39;s alpha (light).</span></li><li><span class="acu-ds__id">C-09</span><span>Status row: chips on the left, battery voltage on the right; when the card is too narrow for both (e.g. 1200–1439px), the battery moves to its own row on the left, 8px below.</span></li>
             </ul>
             
@@ -1492,10 +1493,10 @@ System row</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-10</span><span>Enabled, and disabled in place while a scan runs.</span></li><li><span class="acu-ds__id">C-10</span><span>Content from the top, 29px icon, Label 15/20.</span></li><li><span class="acu-ds__id">C-10</span><span>Tiles are square while their labels fit; when a label wraps to three lines the whole row grows to that tile&#39;s height, so every tile in a row has the same height (12px bottom padding).</span></li>
             </ul>
             
@@ -1534,10 +1535,10 @@ Vehicle card</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-11</span><span>Empty: raised card, info banner, 96px gradient pictogram, &quot;Run a scan to view trouble codes&quot;.</span></li><li><span class="acu-ds__id">C-11</span><span>Scanning: skeleton cards, each replaced by real DTC cards as soon as a system reports; skeletons are spaced like the cards (8px apart, 8px under the last card).</span></li>
             </ul>
             
@@ -1576,10 +1577,10 @@ Vehicle task tile</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-13</span><span>One shared renderer (<code>AC.functionSearchHtml</code>) for mirror and uplift: system groups A–Z (&quot;Engine&quot; for the engine group), each ECU&#39;s functions and live data A–Z by name then ECU; raised 12px card, 60px rows, 24px icons; empty state &quot;No matching functions&quot;.</span></li><li><span class="acu-ds__id">C-13</span><span>Uplift: list as wide as the vehicle card; group titles in the section title style with default-colour icons; the list scrolls to the pane&#39;s bottom edge. The mirror keeps staging&#39;s look.</span></li>
             </ul>
             
@@ -1622,10 +1623,10 @@ DTC pane</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-12</span><span>59px tall (from 600px); its top line is a frame line at every width, past the pane padding: below 840px it spans the full content width (window edge to window edge on phones, rail to window edge from 600px), from 840px it runs from the pane divider to the window edge, past the content cap, in every drawer state.</span></li><li><span class="acu-ds__id">C-12</span><span>Scanning: Cancel + an 8px progress bar across the bar + one counters line (&quot;DTCs: n · Systems: n/n&quot;).</span></li><li><span class="acu-ds__id">C-14</span><span>The action bar is pinned under the pane it acts on: 59px (16px padding, 1px line, 42px controls); its line starts at that pane&#39;s edge and never stops at the pane padding, phones included.</span></li>
             </ul>
             
@@ -1669,10 +1670,10 @@ Search results</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-03</span><span>Drawer 256px open; overlays below 1200px, pushes from 1200px. Uplift pages set <code>navTop: true</code> (toggle and items under the logo; the menu block starts at 133px, level with the top of the content cards). Items keep a 12px radius in every state.</span></li><li><span class="acu-ds__id">C-03</span><span>Phone tab bar (&lt; 600px) on uplift pages: floats 12px from the sides and the bottom, on every top-level tab including Systems; an action bar sits 12px above it.</span></li>
             </ul>
             
@@ -1748,17 +1749,11 @@ Action bar</span></a>
   </div>
 
 
-          <div class="acu-ds__principles">
-<div class="acu-ds__principle">
-  <p class="acu-ds__principle-title"><span class="acu-ds__id is-p">P-01</span><span>Adaptive layout, one pane at a time on small screens</span></p>
-  <p class="ac-body-m">Each width class (phone, small tablet, tablet, desktop) gets a layout of its own rather than one layout scaled down. On phones and small tablets one pane shows at a time, with tabs or a back arrow between them; panes are added side by side as width allows.</p>
-  <dl class="acu-ds__meta"><dt>Applies to</dt><dd>every screen</dd><dt>Check</dt><dd>every new screen at 375, 700, 1024, 1440 and 1728px.</dd></dl>
-</div>
-</div>
           
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              <li><span class="acu-ds__id is-p">P-01</span><span><strong>Adaptive layout, one pane at a time on small screens.</strong> Each width class (phone, small tablet, tablet, desktop) gets a layout of its own rather than one layout scaled down. On phones and small tablets one pane shows at a time, with tabs or a back arrow between them; panes are added side by side as width allows. <span class="ac-text-subtle">Check: every new screen at 375, 700, 1024, 1440 and 1728px.</span></span></li>
               <li><span class="acu-ds__id">C-03</span><span>Breakpoints 600 / 840 / 1200px (Garage details from 1600px); content capped at 1480px; fluid <code>--ac-space-*</code> spacing.</span></li>
             </ul>
             
@@ -1802,17 +1797,11 @@ Navigation drawer and tab bar</span></a>
   </figure>
 
 
-          <div class="acu-ds__principles">
-<div class="acu-ds__principle">
-  <p class="acu-ds__principle-title"><span class="acu-ds__id is-p">P-08</span><span>Fixed context, fluid workspace</span></p>
-  <p class="ac-body-m">The pane that gives context (vehicle, Garage list, vehicle details) has a fixed width; the pane where the work happens takes the remaining width. A fixed column inside the work pane uses the same width as the context pane, so their edges line up.</p>
-  <dl class="acu-ds__meta"><dt>Applies to</dt><dd>every multi-pane screen</dd><dt>Check</dt><dd>at 1200, 1440 and 1728px only the work pane changes width.</dd></dl>
-</div>
-</div>
           
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              <li><span class="acu-ds__id is-p">P-08</span><span><strong>Fixed context, fluid workspace.</strong> The pane that gives context (vehicle, Garage list, vehicle details) has a fixed width; the pane where the work happens takes the remaining width. A fixed column inside the work pane uses the same width as the context pane, so their edges line up. <span class="ac-text-subtle">Check: at 1200, 1440 and 1728px only the work pane changes width.</span></span></li>
               <li><span class="acu-ds__id">C-14</span><span>Pane widths: the context pane uses the fixed pane tokens (<code>--ac-pane-fixed-*</code>, <code>--ac-diag-fixed</code>: 360px below 1200px, 320–412px fluid from 1200px, 412px from 1600px); the work pane is <code>flex: 1; min-width: 0</code>; a fixed column inside it reuses the same token.</span></li><li><span class="acu-ds__id">C-14</span><span>Side padding (24px, <code>--ac-space-major</code>) sits on the column, not on the pane around it, so the pane&#39;s lines can reach its edges.</span></li>
             </ul>
             
@@ -1864,17 +1853,11 @@ Width classes</span></a>
   </figure>
 
 
-          <div class="acu-ds__principles">
-<div class="acu-ds__principle">
-  <p class="acu-ds__principle-title"><span class="acu-ds__id is-p">P-07</span><span>Space groups, lines separate</span></p>
-  <p class="ac-body-m">Parts of one task sit side by side, separated by space (Systems and DTCs: a 24px gap, no line). A line marks a boundary between different tasks or contexts (app bar, action bar at every width, the vehicle pane beside the scan pane) and then runs the full height or width of that boundary. No pane gets a divider by position alone: a left pane has one only when it holds another context than the pane beside it.</p>
-  <dl class="acu-ds__meta"><dt>Applies to</dt><dd>every multi-pane screen, action bars, app bars</dd><dt>Check</dt><dd>every line on a screen marks a change of task or context; a line that separates nothing is removed.</dd></dl>
-</div>
-</div>
           
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              <li><span class="acu-ds__id is-p">P-07</span><span><strong>Space groups, lines separate.</strong> Parts of one task sit side by side, separated by space (Systems and DTCs: a 24px gap, no line). A line marks a boundary between different tasks or contexts (app bar, action bar at every width, the vehicle pane beside the scan pane) and then runs the full height or width of that boundary. No pane gets a divider by position alone: a left pane has one only when it holds another context than the pane beside it. <span class="ac-text-subtle">Check: every line on a screen marks a change of task or context; a line that separates nothing is removed.</span></span></li>
               <li><span class="acu-ds__id">C-14</span><span>Three divider types, all 1px <code>border-default</code>: frame lines (horizontal: app bar bottom, action bar top) run edge to edge, drawn past the cap; pane dividers (vertical, between panes with different tasks or contexts) run the full pane height; row dividers sit between rows of a list or card, never before the first or after the last. Columns of one task get a gap, not a line.</span></li>
             </ul>
             <p class="acu-ds__open"><span class="acu-ds__open-tag">Open</span><span>Garage list divider: whether it stays and runs full height</span></p>
@@ -1911,10 +1894,10 @@ Panes and columns</span></a>
 
 
           
-          
           <div class="acu-ds__block">
             <h2 class="acu-title">Rules</h2>
             <ul class="acu-ds__rules">
+              
               <li><span class="acu-ds__id">C-03</span><span>Dividers and bands that are edge to edge with the drawer open stay edge to edge with it collapsed: drawn with a pseudo-element that runs past the cap. Every new screen is checked at 1728px with the drawer open and collapsed: frame lines end at the window edge, not at the 1480px cap.</span></li><li><span class="acu-ds__id">C-03</span><span>Scroll fade: none at rest; 24px at the top once scrolled and at the bottom while more content follows.</span></li>
             </ul>
             
@@ -1950,19 +1933,15 @@ Space and lines</span></a>
           
 
 
-          <div class="acu-ds__principles">
-<div class="acu-ds__principle">
-  <p class="acu-ds__principle-title"><span class="acu-ds__id is-p">P-02</span><span>Stable layout: controls stay where they are</span></p>
-  <p class="ac-body-m">When the state or mode of a screen changes, the controls people were using stay in place. Controls that can&#39;t be used during a task stay visible and disabled, keeping any selected look; a control that opens a mode (search) keeps its position and size, and the mode&#39;s title takes the place of the pane title. Nothing jumps, narrows or disappears.</p>
-  <dl class="acu-ds__meta"><dt>Applies to</dt><dd>scans and other long tasks, search, any mode switch</dd><dt>Check</dt><dd>start a scan and open search; nothing on screen moves.</dd></dl>
-</div>
-
-<div class="acu-ds__principle">
-  <p class="acu-ds__principle-title"><span class="acu-ds__id is-p">P-03</span><span>A mode is left in one step, from where it was entered</span></p>
-  <p class="ac-body-m">Selection, search and similar modes are entered and left from the same control, in one step, without losing unrelated state. Selection works at every level of a nested list (category and subsystem).</p>
-  <dl class="acu-ds__meta"><dt>Applies to</dt><dd>selection, search, filters, edit modes</dd><dt>Check</dt><dd>every mode closes from its own control in one step.</dd></dl>
-</div>
-</div>
+          
+          <div class="acu-ds__block">
+            <h2 class="acu-title">Rules</h2>
+            <ul class="acu-ds__rules">
+              <li><span class="acu-ds__id is-p">P-02</span><span><strong>Stable layout: controls stay where they are.</strong> When the state or mode of a screen changes, the controls people were using stay in place. Controls that can&#39;t be used during a task stay visible and disabled, keeping any selected look; a control that opens a mode (search) keeps its position and size, and the mode&#39;s title takes the place of the pane title. Nothing jumps, narrows or disappears. <span class="ac-text-subtle">Check: start a scan and open search; nothing on screen moves.</span></span></li><li><span class="acu-ds__id is-p">P-03</span><span><strong>A mode is left in one step, from where it was entered.</strong> Selection, search and similar modes are entered and left from the same control, in one step, without losing unrelated state. Selection works at every level of a nested list (category and subsystem). <span class="ac-text-subtle">Check: every mode closes from its own control in one step.</span></span></li>
+              
+            </ul>
+            
+          </div>
           
           <p class="ac-body-s ac-text-subtle acu-ds__backed">Decisions: D-07 · D-08</p>
           
@@ -1994,13 +1973,15 @@ App frame</span></a>
           
 
 
-          <div class="acu-ds__principles">
-<div class="acu-ds__principle">
-  <p class="acu-ds__principle-title"><span class="acu-ds__id is-p">P-04</span><span>Options beside their action, actions under their pane</span></p>
-  <p class="ac-body-m">A choice that changes what an action does sits next to that action (scan selection beside Scan), not elsewhere on the screen. Actions sit under the pane they act on.</p>
-  <dl class="acu-ds__meta"><dt>Applies to</dt><dd>action bars, toolbars</dd><dt>Check</dt><dd>no option is more than one step from the action it changes.</dd></dl>
-</div>
-</div>
+          
+          <div class="acu-ds__block">
+            <h2 class="acu-title">Rules</h2>
+            <ul class="acu-ds__rules">
+              <li><span class="acu-ds__id is-p">P-04</span><span><strong>Options beside their action, actions under their pane.</strong> A choice that changes what an action does sits next to that action (scan selection beside Scan), not elsewhere on the screen. Actions sit under the pane they act on. <span class="ac-text-subtle">Check: no option is more than one step from the action it changes.</span></span></li>
+              
+            </ul>
+            
+          </div>
           
           <p class="ac-body-s ac-text-subtle acu-ds__backed">Decisions: D-07</p>
           
@@ -2032,13 +2013,15 @@ Modes and stable controls</span></a>
           
 
 
-          <div class="acu-ds__principles">
-<div class="acu-ds__principle">
-  <p class="acu-ds__principle-title"><span class="acu-ds__id is-p">P-05</span><span>Results as they arrive, progress told once</span></p>
-  <p class="ac-body-m">A long task shows real results as soon as they exist; placeholders only stand in for what hasn&#39;t arrived yet. Progress is told in one place (one bar and one counters line), not repeated on every row.</p>
-  <dl class="acu-ds__meta"><dt>Applies to</dt><dd>system scan, report generation, any task longer than a few seconds</dd><dt>Check</dt><dd>during a scan, a system with codes shows its cards before the scan ends.</dd></dl>
-</div>
-</div>
+          
+          <div class="acu-ds__block">
+            <h2 class="acu-title">Rules</h2>
+            <ul class="acu-ds__rules">
+              <li><span class="acu-ds__id is-p">P-05</span><span><strong>Results as they arrive, progress told once.</strong> A long task shows real results as soon as they exist; placeholders only stand in for what hasn&#39;t arrived yet. Progress is told in one place (one bar and one counters line), not repeated on every row. <span class="ac-text-subtle">Check: during a scan, a system with codes shows its cards before the scan ends.</span></span></li>
+              
+            </ul>
+            
+          </div>
           
           <p class="ac-body-s ac-text-subtle acu-ds__backed">Decisions: D-07</p>
           
@@ -2098,11 +2081,11 @@ Long tasks and progress</span></a>
 
 <script type="application/json" id="ac-demo-data">{"company":"Demo Company","user":{"name":"Demo Demosson","initial":"D","email":"demo-user@example.com","phone":"+4612345678","role":"Employee"},"settings":{"version":"308278 / staging","helpUrl":"https://autocom.se/en/help","companyInfo":[["Company","Demo Company"],["Company identification","Identified"],["Street","User Demo Street"],["City","Trollhattan"],["Postal Code","123 45"],["Telephone","+4612345678"],["E-mail","demo-user@example.com"]],"vci":{"name":"Demo VCI","serial":"123456","status":"Ready","voltage":"11.80V","firmware":"5.2.3","lastConnected":"13 February 2026","certValidUntil":"2027-02-13"},"languages":["čeština","Dansk","Deutsch","English","Español","Français","Hrvatski","Italiano","Magyar","Nederlands","Norsk","Polski","Português","Suomi","Svenska","Türkçe","Ελληνικά","български","Русский"]},"vehicle":{"brand":"BMW (Demo)","model":"3 Series","year":2020,"title":"BMW (Demo) 3 Series (2020)","vin":"WVGZZZCT5SW415379","engineSelected":{"id":"vd:car:bmw:3_series:2002-engine:petrol:B58B30M0","name":"B58B30M0","size":"3L","sizeLong":"3.0L"},"engineDetected":{"id":"vd:car:bmw:3_series:2002-engine:petrol:B48B20A","name":"B48B20A","size":"2L","sizeLong":"2.0L"},"voltage":"11.80V"},"vci":{"status":"Ready"},"groups":[{"id":"safety_systems","name":"Safety Systems","short":"Safety","icon":"restrains"},{"id":"drive_train","name":"Drive Train","short":"Drive Train","icon":"drivetrain"},{"id":"engine","name":"Engine (Petrol)","short":"Engine","icon":"engine"},{"id":"chassis","name":"Chassis","short":"Chassis","icon":"suspension"},{"id":"security","name":"Security","short":"Security","icon":"immobiliser"},{"id":"brakes","name":"Brakes","short":"Brakes","icon":"brakes"},{"id":"multifunction","name":"Multifunction","short":"Multifunction","icon":"multifunctions"},{"id":"climate_control","name":"Climate Control","short":"Climate","icon":"climat"},{"id":"dashboard","name":"Dashboard","short":"Dashboard","icon":"instruments"}],"systems":[{"id":"airbag-acsm","group":"safety_systems","name":"ACSM (Crash safety module)","type":"Airbag"},{"id":"gearbox-egs","group":"drive_train","name":"Automatic transmission","type":"EGS"},{"id":"gearbox-gws","group":"drive_train","name":"Selector lever switch","type":"GWS"},{"id":"gearbox-vtg","group":"drive_train","name":"Transfer case","type":"VTG"},{"id":"vd:car:bmw:3_series:2002-engine:petrol:B48B20A","group":"engine","name":"B48B20A","type":"Petrol","engine":true,"detected":true},{"id":"vd:car:bmw:3_series:2002-engine:petrol:B58B30M0","group":"engine","name":"B58B30M0","type":"Petrol","engine":true},{"id":"tpms-bosch","group":"chassis","name":"Bosch 8.0","type":"Tire pressure monitoring"},{"id":"immobilizer-cas","group":"security","name":"CAS (Car Access system)","type":"Immobiliser"},{"id":"brake-dsc","group":"brakes","name":"Dynamic stability control - Bosch 8.0","type":"DSC/DXC"},{"id":"brake-parking","group":"brakes","name":"EMF (Electric parking brake)","type":"Parking brake"},{"id":"multifunction-lights","group":"multifunction","name":"Headlight drive module","type":"Lights center"},{"id":"multifunction-icm","group":"multifunction","name":"ICM (Integrated motor assist control)","type":"Chassis"},{"id":"multifunction-zgm","group":"multifunction","name":"ZGM (Central gateway control module)","type":"Central Body"},{"id":"airconditioning-ihka","group":"climate_control","name":"IHKA/IHKR: Climate control","type":"Climate control"},{"id":"instrument-cluster","group":"dashboard","name":"Instrument cluster","type":"Instrument"}],"scanResult":{"vd:car:bmw:3_series:2002-engine:petrol:B48B20A":{"status":"FINISHED","dtcs":[{"code":"P1101","status":"ACTIVE","description":"Mass Air Flow (MAF) Sensor Circuit Range/Performance","freezeFrames":[{"name":"Engine RPM","value":"2200","unit":"rpm"},{"name":"Vehicle Speed","value":"80","unit":"km/h"},{"name":"Engine Temperature","value":"93","unit":"°C"}]},{"code":"P0171","status":"STORED","description":"System Too Lean (Bank 1)","freezeFrames":[{"name":"Fuel Pressure","value":"500","unit":"kPa"},{"name":"Throttle Position","value":"15","unit":"%"}]},{"code":"P0300","status":"ACTIVE","description":"Random/Multiple Cylinder Misfire Detected","freezeFrames":[{"name":"Engine Load","value":"55","unit":"%"}]}]},"brake-dsc":{"status":"FINISHED","dtcs":[]},"brake-parking":{"status":"FINISHED","dtcs":[]},"airbag-acsm":{"status":"FINISHED","dtcs":[]},"gearbox-egs":{"status":"FINISHED","dtcs":[]},"gearbox-gws":{"status":"FINISHED","dtcs":[]},"gearbox-vtg":{"status":"FINISHED","dtcs":[]},"instrument-cluster":{"status":"FINISHED","dtcs":[]},"immobilizer-cas":{"status":"FINISHED","dtcs":[]},"airconditioning-ihka":{"status":"FINISHED","dtcs":[]},"tpms-bosch":{"status":"FAILED","dtcs":[]},"multifunction-zgm":{"status":"FINISHED","dtcs":[{"code":"U0100","status":"ACTIVE","description":"Lost Communication With ECM/PCM 'A'","freezeFrames":[]},{"code":"U0155","status":"PENDING","description":"Lost Communication With Instrument Panel Cluster (IPC)","freezeFrames":[]}]},"multifunction-icm":{"status":"FINISHED","dtcs":[]},"multifunction-lights":{"status":"FAILED","dtcs":[]}},"lastScan":{"label":"10 Feb, 11:00"},"functions":[{"id":"brake-dsc-function:brakes-to-service-position","name":"Move brakes to service position","category":"ADJUSTMENT","security_method":"SECURE_GATEWAY","identified":true},{"id":"brake-dsc-function:activate-brake-pump","name":"Activate brake pump","category":"ACTIVATION","security_method":"SECURITY_ALGORITHM","identified":true},{"id":"brake-dsc-function:run-brake-system-test","name":"Run brake system test","category":"TEST","security_method":"NONE","identified":true}],"flows":{"brake-dsc-function:brakes-to-service-position":{"steps":[{"dialog":{"title":"Move brakes to service position","dialog_type":"INFORMATION","content":[{"type":"PARAGRAPH","text":"This function fully retracts the electric parking brake pistons on the rear axle so the brake pads and discs can be replaced.\n\nBefore continuing, make sure that:\n• the ignition is ON and the engine is OFF\n• the vehicle is on level ground and secured against rolling away\n• the battery voltage is above 12.0 V"},{"type":"BUTTON","id":"continue","text":"Continue","is_enabled":true,"is_highlighted":true}]}},{"dialog":{"title":"Secure the vehicle","dialog_type":"WARNING","content":[{"type":"PARAGRAPH","text":"The parking brake will be released while the pistons retract. Chock the wheels before you continue.\n\nDo not press the brake pedal or operate the parking brake switch until the function has finished."},{"type":"BUTTON","id":"confirm","text":"Wheels are chocked","is_enabled":true,"is_highlighted":true},{"type":"BUTTON","id":"__sim_prev","text":"Back","is_enabled":true,"is_highlighted":false}]}},{"dialog":{"title":"Retracting brake pistons","dialog_type":"INFORMATION","content":[{"type":"PARAGRAPH","text":"The left and right parking brake actuators are moving to the service position.\n\nPlease wait..."},{"type":"PROGRESS","value":0,"min":0,"max":100}]},"autoAdvanceMs":5000},{"dialog":{"title":"Brakes are in service position","dialog_type":"INFORMATION","content":[{"type":"PARAGRAPH","text":"The rear brake pistons are fully retracted. You can now replace the brake pads and discs.\n\nAfter the repair, run this function again to move the brakes back to the operating position."},{"type":"PARAMETER_LIST","header":"Actuator status","rows":[{"name":"Left actuator position","value":"0.2","unit":"mm","reference_value":"< 0.5 mm"},{"name":"Right actuator position","value":"0.3","unit":"mm","reference_value":"< 0.5 mm"},{"name":"Actuator current (peak)","value":"11.8","unit":"A","reference_value":"< 15 A"},{"name":"Supply voltage","value":"12.6","unit":"V","reference_value":"> 12.0 V"}]},{"type":"BUTTON","id":"finish","text":"Finish","is_enabled":true,"is_highlighted":true}]}}]},"brake-dsc-function:activate-brake-pump":{"steps":[{"dialog":{"title":"Activate brake pump","dialog_type":"NONE","content":[{"type":"PARAGRAPH","text":"This function runs the hydraulic return pump of the ABS/DSC unit, for example to bleed the brake system after a repair.\n\nSelect how long the pump should run."},{"type":"SINGLE_SELECT","id":"pump_duration","header":"Run time","selected_item":"5","items":[{"id":"2","text":"2 seconds"},{"id":"5","text":"5 seconds"},{"id":"10","text":"10 seconds"}]},{"type":"BUTTON","id":"start","text":"Start pump","is_enabled":true,"is_highlighted":true}]}},{"dialog":{"title":"Brake pump running","dialog_type":"INFORMATION","content":[{"type":"PARAGRAPH","text":"The return pump is running. You may hear the pump motor operating.\n\nKeep the brake fluid reservoir topped up while the pump runs."},{"type":"PROGRESS","value":0,"min":0,"max":100},{"type":"BUTTON","id":"stop","text":"Stop","is_enabled":true,"is_highlighted":false}]},"autoAdvanceFrom":"pump_duration","next":{"stop":3}},{"dialog":{"title":"Brake pump activation completed","dialog_type":"INFORMATION","content":[{"type":"PARAGRAPH","text":"The brake pump was activated successfully. Check the brake fluid level and the pedal feel before driving the vehicle."},{"type":"PARAMETER_LIST","header":"Pump data","rows":[{"name":"Pump motor current","value":"18.4","unit":"A","reference_value":"< 25 A"},{"name":"Supply voltage","value":"12.4","unit":"V","reference_value":"> 11.5 V"}]},{"type":"BUTTON","id":"__sim_restart","text":"Run again","is_enabled":true,"is_highlighted":false},{"type":"BUTTON","id":"finish","text":"Finish","is_enabled":true,"is_highlighted":true}]},"final":true},{"dialog":{"title":"Brake pump stopped","dialog_type":"WARNING","content":[{"type":"PARAGRAPH","text":"The brake pump was stopped before the selected run time ended. Check the brake fluid level and the pedal feel before driving the vehicle."},{"type":"BUTTON","id":"__sim_restart","text":"Run again","is_enabled":true,"is_highlighted":false},{"type":"BUTTON","id":"finish","text":"Finish","is_enabled":true,"is_highlighted":true}]}}]},"brake-dsc-function:run-brake-system-test":{"steps":[{"dialog":{"title":"Run brake system test","dialog_type":"INFORMATION","content":[{"type":"PARAGRAPH","text":"This test checks the ABS/DSC hydraulic unit, the wheel speed sensors and the brake pressure sensor.\n\nThe vehicle must be stationary with the ignition ON. Do not press the brake pedal during the test."},{"type":"BUTTON","id":"start","text":"Start test","is_enabled":true,"is_highlighted":true}]}},{"dialog":{"title":"Testing brake system","dialog_type":"INFORMATION","content":[{"type":"PARAGRAPH","text":"Checking the hydraulic valves, the return pump and all sensors.\n\nPlease wait..."},{"type":"PROGRESS","value":0,"min":0,"max":100}]},"autoAdvanceMs":6000},{"dialog":{"title":"Brake system test result","dialog_type":"INFORMATION","content":[{"type":"PARAGRAPH","text":"The brake system test completed. One wheel speed sensor is outside the expected range.\n\nSwitch tabs to see the details for each component."},{"type":"TABLE_GROUP","active_table_id":"summary","tables":[{"id":"summary","name":"Summary"},{"id":"wheel-speed","name":"Wheel speed sensors"},{"id":"hydraulics","name":"Hydraulics"}],"active_table":{"header":"Test summary","column_headers":["Component","Result"],"rows":[{"cell_values":["Hydraulic unit","OK"]},{"cell_values":["Return pump","OK"]},{"cell_values":["Brake pressure sensor","OK"]},{"cell_values":["Wheel speed sensors","Check rear left"]}]}},{"type":"BUTTON","id":"__sim_restart","text":"Repeat test","is_enabled":true,"is_highlighted":false},{"type":"BUTTON","id":"finish","text":"Finish","is_enabled":true,"is_highlighted":true}]}}],"tables":{"summary":{"header":"Test summary","column_headers":["Component","Result"],"rows":[{"cell_values":["Hydraulic unit","OK"]},{"cell_values":["Return pump","OK"]},{"cell_values":["Brake pressure sensor","OK"]},{"cell_values":["Wheel speed sensors","Check rear left"]}]},"wheel-speed":{"header":"Wheel speed sensors","column_headers":["Sensor","Signal","Air gap","Result"],"rows":[{"cell_values":["Front left","OK","0.6 mm","OK"]},{"cell_values":["Front right","OK","0.7 mm","OK"]},{"cell_values":["Rear left","Intermittent","1.4 mm","Check sensor"]},{"cell_values":["Rear right","OK","0.6 mm","OK"]}]},"hydraulics":{"header":"Hydraulics","column_headers":["Check","Measured","Reference","Result"],"rows":[{"cell_values":["Inlet valves","4 / 4 switched","4 / 4","OK"]},{"cell_values":["Outlet valves","4 / 4 switched","4 / 4","OK"]},{"cell_values":["Return pump current","19.2 A","< 25 A","OK"]},{"cell_values":["Brake pressure (idle)","0.1 bar","< 0.5 bar","OK"]}]}}}},"liveParams":[{"slug":"accelerator-pedal-position","name":"Accelerator pedal position (via CAN)","unit":"%","decimals":1,"generator":{"kind":"sine","min":4,"max":62,"periodMs":55000,"jitter":0.02}},{"slug":"brake-pedal-position","name":"Brake pedal position (via CAN)","unit":"%","decimals":1,"generator":{"kind":"square","min":0,"max":38,"periodMs":22000,"duty":0.25,"phase":0.6,"jitter":0.03}},{"slug":"control-unit-power-supply","name":"Control unit power supply","unit":"V","decimals":2,"generator":{"kind":"noise","min":13.6,"max":14.4,"periodMs":8000}},{"slug":"diagnostic-version","name":"Diagnostic version","unit":null,"generator":{"kind":"static","value":"3"}},{"slug":"engine-speed","name":"Engine Speed","unit":"rpm","decimals":0,"generator":{"kind":"sine","min":780,"max":3400,"periodMs":55000,"jitter":0.01}},{"slug":"engine-temperature","name":"Engine temperature","unit":"°C","decimals":1,"generator":{"kind":"noise","min":86,"max":94,"periodMs":12000}},{"slug":"engine-torque","name":"Engine torque","unit":"Nm","decimals":0,"generator":{"kind":"sine","min":35,"max":320,"periodMs":55000,"jitter":0.03}},{"slug":"fault-requesting-mil","name":"Fault requesting MIL","unit":null,"generator":{"kind":"toggle","periodMs":90000,"duty":0.05,"phase":0.3}},{"slug":"gear-lever-p-position","name":"Gear lever in P-position","unit":null,"generator":{"kind":"toggle","periodMs":80000,"duty":0.2}},{"slug":"shift-time","name":"Shift time","unit":"ms","decimals":0,"generator":{"kind":"noise","min":240,"max":420,"periodMs":8000}},{"slug":"throttle-position-sensor","name":"Throttle Position Sensor","unit":"%","decimals":1,"generator":{"kind":"sine","min":5,"max":64,"periodMs":55000,"jitter":0.015}},{"slug":"geartronic-gear-up","name":"Geartronic gear up (+)","unit":null,"generator":{"kind":"toggle","periodMs":18000,"duty":0.1,"phase":0.2}},{"slug":"geartronic-gear-down","name":"Geartronic gear down (-)","unit":null,"generator":{"kind":"toggle","periodMs":26000,"duty":0.08,"phase":0.7}},{"slug":"geartronic-gear-lever-position","name":"Geartronic gear lever position","unit":null,"generator":{"kind":"enum","periodMs":80000,"values":["P","R","N","D","M"]}},{"slug":"geartronic-gear-lever-position-requested","name":"Geartronic gear lever position requested","unit":null,"generator":{"kind":"enum","periodMs":80000,"values":["P","R","N","D","M"],"phase":0.05}}],"tiles":[{"id":"hv-checklist","label":"High voltage checklist","icon":"high_voltage_checklist","route":"hv-checklist/"},{"id":"emission","label":"Emissions (EOBD)","icon":"emissions","route":"emission/","pre":["internet","vci","battery"]},{"id":"obfcm","label":"OBFCM","icon":"obfcm","route":"obfcm/","pre":["internet","vci","battery"]},{"id":"fraud-detection","label":"Identification","icon":"identification","route":"fraud-detection/","pre":["internet","vci","vehicle","battery"]},{"id":"battery-soh","label":"Battery state of health","icon":"batterycheck","route":"battery-soh/","pre":["internet","vci","vehicle","battery"]}],"taskSteps":{"emission":["Preparing to start Emissions ...","Connecting to vehicle ...","Reading out emission data ..."],"obfcm":["Connecting to vehicle ...","Reading OBFCM data ..."],"fraud-detection":["Reading vehicle systems ...","Analyzing deviations ..."],"battery-soh":["Preparing the battery check ...","Preparing the battery control units ...","Reading battery capacity and cell data ..."]},"exitSessionTitle":"BMW (Demo) 3 Series GT [F34] (2020)","recentVehicles":[{"title":"Audi A4 (2015)","subtitle":"ABC123 · 2.0 TDI","when":"Yesterday"},{"title":"Volkswagen Golf (2017)","subtitle":"Vehicle ID missing · 1.6 TDI","when":"23 Nov"},{"title":"Volkswagen Golf (2019)","subtitle":"***3456 · 1.5 TSI","when":"22 Nov"}],"recentSession":{"title":"BMW (Demo) 3 Series GT [F34] (2020) · ABC123","when":"yesterday at 11:55","technician":"Demo Technician","events":[{"name":"Battery SOH","time":"11:53"},{"name":"Fraud Detection","time":"11:49"},{"name":"Emission Test","time":"11:45"},{"name":"Trouble Codes","time":"11:41"},{"name":"System Scan","time":"11:37"}]},"selection":{"types":[{"id":"car","name":"Car","icon":"vehicle-car"}],"brands":[{"id":"bmw","name":"BMW (Demo)","models":[{"id":"3_series","name":"3 Series","range":"2013 - 2020"}]},{"id":"volkswagen","name":"Volkswagen","models":[{"id":"golf","name":"Golf","range":"2017 - 2017"}]}],"years":[{"year":2020,"code":"G"},{"year":2019,"code":"F"},{"year":2018,"code":"E"},{"year":2017,"code":"D"},{"year":2016,"code":"C"},{"year":2015,"code":"B"},{"year":2014,"code":"A"},{"year":2013,"code":"9"}],"fuels":["Diesel","Petrol"],"engines":[{"id":"B48B20A","name":"B48B20A","size":"2-2 L"},{"id":"B58B30M0","name":"B58B30M0","size":"3-3 L"}]},"garage":{"vehicles":[{"id":"222757bd-1e41-4e68-a176-60e7188c4d08","title":"Audi A4 (2015)","vin":"WVGZZZCT5SW415379","vrm":"ABC123","engine":"2.0 TDI","make":"Audi","model":"A4","year":2015,"daysAgo":1},{"id":"a1d4c0de-1111-4b2a-8c3d-0a1b2c3d4e5f","title":"Volkswagen Golf (2017)","vin":null,"vrm":"NOVIN01","engine":"1.6 TDI","make":"Volkswagen","model":"Golf","year":2017,"daysAgo":11},{"id":"3b1c9e2a-9d3d-4a1a-9c7a-1a2b3c4d5e6f","title":"Volkswagen Golf (2019)","vin":"WVWZZZ1KZKW123456","vrm":"","engine":"1.5 TSI","make":"Volkswagen","model":"Golf","year":2019,"daysAgo":12},{"id":"a1d4c0de-2222-4b2a-8c3d-0a1b2c3d4e5f","title":"Volkswagen Golf (2017)","vin":null,"vrm":"NOVIN01","engine":"1.6 TDI","make":"Volkswagen","model":"Golf","year":2017,"daysAgo":13},{"id":"5f6e7d8c-9b0a-4c1d-8e2f-3a4b5c6d7e8f","title":"BMW 3 Series (2021)","vin":"WBA3B1C50FK123456","vrm":"","engine":"2.0 Petrol","make":"BMW","model":"3 Series","year":2021,"daysAgo":14},{"id":"7a8b9c0d-1e2f-4a3b-9c4d-5e6f7a8b9c0d","title":"Mercedes-Benz C-Class (2018)","vin":"WDD2050441F123456","vrm":"GHI012","engine":"1.6 Diesel","make":"Mercedes-Benz","model":"C-Class","year":2018,"daysAgo":15}],"firstDetail":{"title":"BMW (Demo) 3 Series GT [F34] (2020)","meta":["ABC123","B58B30M0","3L"]},"mileage":"101,010 km","technician":"Demo Technician","events":[{"name":"Battery SOH","icon":"batterycheck","offset":16},{"name":"Fraud Detection","icon":"fraud","offset":12},{"name":"Emission Test","icon":"emissions","offset":8},{"name":"Trouble Codes","icon":"search","offset":4},{"name":"System Scan","icon":"search","offset":0}],"documents":[{"name":"UNKNOWN","date":"Sep 24, 2026"},{"name":"UNKNOWN","date":"Sep 24, 2026"},{"name":"UNKNOWN","date":"Sep 24, 2026"}]},"report":{"pages":8,"vehicle":{"vin":"WVGZZZCT5SW415379","model":"A4","brand":"Audi","year":2015,"registration":"ABC123"},"events":[{"name":"System Scan","result":"5 DTCs","checked":true},{"name":"Trouble Codes","result":"5 DTCs","checked":true},{"name":"Emission Test","result":"Unsupported","checked":false,"disabled":true},{"name":"Fraud Detection","result":"Deviation","checked":true,"warning":true},{"name":"Battery SOH","result":"92% SOH","checked":true}]},"eobd":{"id":"2808acc8-76df-45e5-90d4-2aaf520d6f6b","status":"FINISHED","create_time":"2026-02-18T15:27:34.021317Z","start_time":"2026-02-18T15:27:34.55105Z","finish_time":"2026-02-18T15:27:34.683453Z","error":null,"operation_mode":"J1979","protocol":"ISO 15765-4 (CAN 11-500)","vin":"WVGZZZCT5SW415379","fuel_type":"Petrol","engine_rpm":948,"coolant_temperature":81,"distance_traveled_while_mil_is_activated_km":0,"distance_since_diagnostic_trouble_codes_cleared_km":36016,"number_of_warm_ups_since_dtcs_cleared":255,"ecus":[{"id":"$E8","name":"Manufacturer specific","mil_active":false,"awl_active":false,"dtcs":[{"service":"$07","id":"P0300","description":"Random/Multiple Cylinder Misfire Detected","occurrence_count":3,"statuses":["PENDING"],"freeze_frames":[{"service":"$02","frame_number":0,"parameters":[{"name":"Engine speed","unit":"rpm","value":"2150"},{"name":"Coolant temperature","unit":"°C","value":"84"},{"name":"Vehicle speed","unit":"km/h","value":"62"}]}]},{"service":"$08","id":"P0301","description":"Random/Multiple Cylinder Misfire Detected","occurrence_count":3,"statuses":["PERMANENT"],"freeze_frames":[{"service":"$02","frame_number":0,"parameters":[{"name":"Engine speed","unit":"rpm","value":"2150"},{"name":"Coolant temperature","unit":"°C","value":"84"},{"name":"Vehicle speed","unit":"km/h","value":"62"}]}]}],"vehicle_info":{"calibration_ids":["04C026Q 3581BAAJ"],"calibration_verification_numbers":["$1086dc1e"],"service":"$09"},"system_info":{"readiness_monitors":[{"name":"EGR and/or VVT system Ready","complete":true,"status":"COMPLETED","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Oxygen sensor heater Ready","complete":true,"status":"COMPLETED","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Oxygen sensor Ready","complete":false,"status":"NOT_COMPLETED","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"A/C system refrigerant Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Secondary air system Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Evaporative system  Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Heated catalyst  Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Catalyst  Ready","complete":false,"status":"NOT_COMPLETED","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Comprehensive component  Ready","complete":true,"status":"COMPLETED","monitoring":"PERMANENTLY_MONITORED","service":"$01"},{"name":"Fuel system  Ready","complete":true,"status":"COMPLETED","monitoring":"PERMANENTLY_MONITORED","service":"$01"},{"name":"Misfire Ready","complete":true,"status":"COMPLETED","monitoring":"PERMANENTLY_MONITORED","service":"$01"}]},"tests":[{"id":"$0A","value":"0.030","result":"PASSED","service":"$06","name":"Sensor period ","minimum":"0.000","maximum":"1.000","unit":"s"},{"id":"$05","value":"0.100","result":"PASSED","service":"$06","name":"Rich to lean sensor switch time ","minimum":"0.000","maximum":"0.800","unit":"s"},{"id":"$95","value":"0.7759","result":"PASSED","service":"$06","name":"Manufacturer Defined - TID $95","minimum":"0.7710","maximum":"7.9953","unit":"V"},{"id":"$96","value":"0.0390","result":"PASSED","service":"$06","name":"Manufacturer Defined - TID $96","minimum":"0.0000","maximum":"0.1513","unit":"V"},{"id":"$84","value":"200.68","result":"PASSED","service":"$06","name":"Manufacturer Defined - TID $84","minimum":"100.00","maximum":"655.35","unit":"%"},{"id":"$80","value":"22.98","result":"PASSED","service":"$06","name":"Manufacturer Defined - TID $80","minimum":"11.95","maximum":"25.00","unit":"°"},{"id":"$81","value":"26.40","result":"FAILED","service":"$06","name":"Manufacturer Defined - TID $81","minimum":"11.95","maximum":"25.00","unit":"°"},{"id":"$82","value":"-25.00","result":"PASSED","service":"$06","name":"Manufacturer Defined - TID $82","minimum":"-25.00","maximum":"-15.00","unit":"°"},{"id":"$83","value":"-25.00","result":"NOT_COMPLETED","service":"$06","name":"Manufacturer Defined - TID $83","minimum":"-25.00","maximum":"-15.00","unit":"°"},{"id":"$8B","value":"1.13","result":"NOT_COMPLETED","service":"$06","name":"Manufacturer Defined - TID $8B","minimum":"0.10","maximum":"655.35","unit":""},{"id":"$90","value":"0.134","result":"UNKNOWN","service":"$06","name":"Manufacturer Defined - TID $90","minimum":"0.000","maximum":"7.548","unit":"kOhm"},{"id":"$90","value":"0.158","result":"PASSED","service":"$06","name":"Manufacturer Defined - TID $90","minimum":"0.000","maximum":"35.842","unit":"kOhm"},{"id":"$0B","value":"3","result":"PASSED","service":"$06","name":"EWMA misfire counts for previous driving cycles","minimum":"0","maximum":"65535","unit":"Counts"},{"id":"$0C","value":"0","result":"PASSED","service":"$06","name":"Misfire counts for last/current driving cycles","minimum":"0","maximum":"65535","unit":"Counts"},{"id":"$0B","value":"3","result":"PASSED","service":"$06","name":"EWMA misfire counts for previous driving cycles","minimum":"0","maximum":"65535","unit":"Counts"},{"id":"$0C","value":"0","result":"PASSED","service":"$06","name":"Misfire counts for last/current driving cycles","minimum":"0","maximum":"65535","unit":"Counts"},{"id":"$0B","value":"3","result":"PASSED","service":"$06","name":"EWMA misfire counts for previous driving cycles","minimum":"0","maximum":"65535","unit":"Counts"},{"id":"$0C","value":"0","result":"PASSED","service":"$06","name":"Misfire counts for last/current driving cycles","minimum":"0","maximum":"65535","unit":"Counts"}]},{"id":"$E9","name":"Manufacturer specific","mil_active":false,"awl_active":false,"dtcs":[],"vehicle_info":{"calibration_ids":["0CW300042C  1602"],"calibration_verification_numbers":["$c5f535eb"],"service":"$09"},"system_info":{"readiness_monitors":[{"name":"EGR and/or VVT system Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Oxygen sensor heater Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Oxygen sensor Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"A/C system refrigerant Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Secondary air system Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Evaporative system  Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Heated catalyst  Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Catalyst  Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01"},{"name":"Comprehensive component  Ready","complete":true,"status":"COMPLETED","monitoring":"PERMANENTLY_MONITORED","service":"$01"},{"name":"Fuel system  Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"PERMANENTLY_MONITORED","service":"$01"},{"name":"Misfire Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"PERMANENTLY_MONITORED","service":"$01"}]},"tests":[]}],"milOn":false,"readinessComplete":false,"calibrationIds":"04C026Q 3581BAAJ, 0CW300042C  1602","calibrationVerification":"$1086dc1e, $c5f535eb","continuous":{"list":[{"name":"Comprehensive component  Ready","complete":true,"status":"COMPLETED","monitoring":"PERMANENTLY_MONITORED","service":"$01","ecu":"$E8"},{"name":"Fuel system  Ready","complete":true,"status":"COMPLETED","monitoring":"PERMANENTLY_MONITORED","service":"$01","ecu":"$E8"},{"name":"Misfire Ready","complete":true,"status":"COMPLETED","monitoring":"PERMANENTLY_MONITORED","service":"$01","ecu":"$E8"},{"name":"Comprehensive component  Ready","complete":true,"status":"COMPLETED","monitoring":"PERMANENTLY_MONITORED","service":"$01","ecu":"$E9"},{"name":"Fuel system  Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"PERMANENTLY_MONITORED","service":"$01","ecu":"$E9"},{"name":"Misfire Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"PERMANENTLY_MONITORED","service":"$01","ecu":"$E9"}],"ready":4,"total":6},"nonContinuous":{"list":[{"name":"EGR and/or VVT system Ready","complete":true,"status":"COMPLETED","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E8"},{"name":"Oxygen sensor heater Ready","complete":true,"status":"COMPLETED","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E8"},{"name":"Oxygen sensor Ready","complete":false,"status":"NOT_COMPLETED","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E8"},{"name":"A/C system refrigerant Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E8"},{"name":"Secondary air system Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E8"},{"name":"Evaporative system  Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E8"},{"name":"Heated catalyst  Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E8"},{"name":"Catalyst  Ready","complete":false,"status":"NOT_COMPLETED","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E8"},{"name":"EGR and/or VVT system Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E9"},{"name":"Oxygen sensor heater Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E9"},{"name":"Oxygen sensor Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E9"},{"name":"A/C system refrigerant Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E9"},{"name":"Secondary air system Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E9"},{"name":"Evaporative system  Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E9"},{"name":"Heated catalyst  Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E9"},{"name":"Catalyst  Ready","complete":false,"status":"NOT_AVAILABLE","monitoring":"NON_PERMANENTLY_MONITORED","service":"$01","ecu":"$E9"}],"ready":2,"total":16},"dtcs":[{"service":"$07","id":"P0300","description":"Random/Multiple Cylinder Misfire Detected","occurrence_count":3,"statuses":["PENDING"],"freeze_frames":[{"service":"$02","frame_number":0,"parameters":[{"name":"Engine speed","unit":"rpm","value":"2150"},{"name":"Coolant temperature","unit":"°C","value":"84"},{"name":"Vehicle speed","unit":"km/h","value":"62"}]}],"ecu":"$E8","ecuName":"Manufacturer specific"},{"service":"$08","id":"P0301","description":"Random/Multiple Cylinder Misfire Detected","occurrence_count":3,"statuses":["PERMANENT"],"freeze_frames":[{"service":"$02","frame_number":0,"parameters":[{"name":"Engine speed","unit":"rpm","value":"2150"},{"name":"Coolant temperature","unit":"°C","value":"84"},{"name":"Vehicle speed","unit":"km/h","value":"62"}]}],"ecu":"$E8","ecuName":"Manufacturer specific"}],"testGroups":[{"ecu":"$E8","name":"Manufacturer specific","tests":[{"id":"$0A","value":"0.030","result":"PASSED","service":"$06","name":"Sensor period ","minimum":"0.000","maximum":"1.000","unit":"s"},{"id":"$05","value":"0.100","result":"PASSED","service":"$06","name":"Rich to lean sensor switch time ","minimum":"0.000","maximum":"0.800","unit":"s"},{"id":"$95","value":"0.7759","result":"PASSED","service":"$06","name":"Manufacturer Defined - TID $95","minimum":"0.7710","maximum":"7.9953","unit":"V"},{"id":"$96","value":"0.0390","result":"PASSED","service":"$06","name":"Manufacturer Defined - TID $96","minimum":"0.0000","maximum":"0.1513","unit":"V"},{"id":"$84","value":"200.68","result":"PASSED","service":"$06","name":"Manufacturer Defined - TID $84","minimum":"100.00","maximum":"655.35","unit":"%"},{"id":"$80","value":"22.98","result":"PASSED","service":"$06","name":"Manufacturer Defined - TID $80","minimum":"11.95","maximum":"25.00","unit":"°"},{"id":"$81","value":"26.40","result":"FAILED","service":"$06","name":"Manufacturer Defined - TID $81","minimum":"11.95","maximum":"25.00","unit":"°"},{"id":"$82","value":"-25.00","result":"PASSED","service":"$06","name":"Manufacturer Defined - TID $82","minimum":"-25.00","maximum":"-15.00","unit":"°"},{"id":"$83","value":"-25.00","result":"NOT_COMPLETED","service":"$06","name":"Manufacturer Defined - TID $83","minimum":"-25.00","maximum":"-15.00","unit":"°"},{"id":"$8B","value":"1.13","result":"NOT_COMPLETED","service":"$06","name":"Manufacturer Defined - TID $8B","minimum":"0.10","maximum":"655.35","unit":""},{"id":"$90","value":"0.134","result":"UNKNOWN","service":"$06","name":"Manufacturer Defined - TID $90","minimum":"0.000","maximum":"7.548","unit":"kOhm"},{"id":"$90","value":"0.158","result":"PASSED","service":"$06","name":"Manufacturer Defined - TID $90","minimum":"0.000","maximum":"35.842","unit":"kOhm"},{"id":"$0B","value":"3","result":"PASSED","service":"$06","name":"EWMA misfire counts for previous driving cycles","minimum":"0","maximum":"65535","unit":"Counts"},{"id":"$0C","value":"0","result":"PASSED","service":"$06","name":"Misfire counts for last/current driving cycles","minimum":"0","maximum":"65535","unit":"Counts"},{"id":"$0B","value":"3","result":"PASSED","service":"$06","name":"EWMA misfire counts for previous driving cycles","minimum":"0","maximum":"65535","unit":"Counts"},{"id":"$0C","value":"0","result":"PASSED","service":"$06","name":"Misfire counts for last/current driving cycles","minimum":"0","maximum":"65535","unit":"Counts"},{"id":"$0B","value":"3","result":"PASSED","service":"$06","name":"EWMA misfire counts for previous driving cycles","minimum":"0","maximum":"65535","unit":"Counts"},{"id":"$0C","value":"0","result":"PASSED","service":"$06","name":"Misfire counts for last/current driving cycles","minimum":"0","maximum":"65535","unit":"Counts"}]}],"testCounts":{"PASSED":14,"FAILED":1,"NOT_COMPLETED":2,"UNKNOWN":1}},"batterySoh":{"vin":"WAUZZZ8V4HA123456","mileageKm":153262,"state_of_health":{"value":"92","unit":"PERCENT"},"capacity":{"initial":{"value":"77","unit":"kWh"},"current":{"value":"71","unit":"kWh"},"loss":{"value":"8","unit":"PERCENT"}},"cell_imbalance":{"min":{"value":"3.82","unit":"V"},"max":{"value":"3.84","unit":"V"},"delta":{"value":"0.02","unit":"V"}},"temperature":{"min":{"value":"22","unit":"CELSIUS"},"max":{"value":"24","unit":"CELSIUS"},"spread":{"value":"2","unit":"CELSIUS"}},"systems":[{"id":"hv-battery-management","variant_id":"hv-battery-management","group_id":"High-voltage battery","type_id":"Battery management system","diagnostic_trouble_codes":[{"code":"P0A80","description":"Replace Hybrid/EV Battery Pack","status":"ACTIVE","freeze_frames":[],"extended_information":[]}]}]},"obfcm":{"ecus":[{"id":"$01","name":"Manufacturer specific","vin":"WVGZZZCT5SW415379","mil_status":false,"mil_distance_km":0,"obfcm_values":[{"name":"VSS","value":"0","unit":"km/h","description":"Vehicle speed sensor","tags":[]},{"name":"GE_L","value":"315.20","unit":"kWh","description":"Total grid energy into the battery (Lifetime)","tags":["LIFETIME"]},{"name":"GE_R","value":"-2.00","unit":"kWh","description":"Total grid energy into the battery (Recent)","tags":["RECENT"]},{"name":"CDERGE_L","value":"23.70","unit":"kWh","description":"Total grid energy consumed in charge depleting operation with engine running (Lifetime)","tags":["LIFETIME"]},{"name":"CDERGE_R","value":"-2.00","unit":"kWh","description":"Total grid energy consumed in charge depleting operation with engine running (Recent)","tags":["RECENT"]},{"name":"CDEOGE_L","value":"547.30","unit":"kWh","description":"Total grid energy consumed in charge depleting operation with engine off (Lifetime)","tags":["LIFETIME"]},{"name":"CDEOGE_R","value":"-2.00","unit":"kWh","description":"Total grid energy consumed in charge depleting operation with engine off (Recent)","tags":["RECENT"]},{"name":"CIFC_L","value":"10.16","unit":"L","description":"Total fuel consumed in driver-selectable charge increasing operation (Lifetime)","tags":["LIFETIME"]},{"name":"CIFC_R","value":"-2.00","unit":"L","description":"Total fuel consumed in driver-selectable charge increasing operation (Recent)","tags":["RECENT"]},{"name":"CDFC_L","value":"27.95","unit":"L","description":"Total fuel consumed in charge depleting operation (Lifetime)","tags":["LIFETIME"]},{"name":"CDFC_R","value":"-2.00","unit":"L","description":"Total fuel consumed in charge depleting operation (Recent)","tags":["RECENT"]},{"name":"CIDT_L","value":"108.60","unit":"km","description":"Total distance traveled in driver-selectable charge increasing operation (Lifetime)","tags":["LIFETIME"]},{"name":"CIDT_R","value":"-2.00","unit":"km","description":"Total distance traveled in driver-selectable charge increasing operation (Recent)","tags":["RECENT"]},{"name":"CDERDT_L","value":"304.60","unit":"km","description":"Total distance traveled in charge depleting operation with engine running (Lifetime)","tags":["LIFETIME"]},{"name":"CDERDT_R","value":"-2.00","unit":"km","description":"Total distance traveled in charge depleting operation with engine running (Recent)","tags":["RECENT"]},{"name":"CDEODT_L","value":"2505.00","unit":"km","description":"Total distance traveled in charge depleting operation with engine off (Lifetime)","tags":["LIFETIME"]},{"name":"CDEODT_R","value":"-2.00","unit":"km","description":"Total distance traveled in charge depleting operation with engine off (Recent)","tags":["RECENT"]},{"name":"DT_L","value":"9732.50","unit":"km","description":"Total distance traveled (Lifetime)","tags":["LIFETIME"]},{"name":"DT_R","value":"-2.00","unit":"km","description":"Total distance traveled (Recent)","tags":["RECENT"]},{"name":"FC_L","value":"496.98","unit":"L","description":"Total fuel consumed (Lifetime)","tags":["LIFETIME"]},{"name":"FC_R","value":"-2.00","unit":"L","description":"Total fuel consumed (Recent)","tags":["RECENT"]},{"name":"VIN","value":"WVGZZZCT5SW415379","unit":"","description":"Vehicle Identification Number","tags":[]}]}]},"fraudDetection":{"mileage":[{"system":"Z18XE - 1.8i","value":"87432","unit":"km","deviation":false},{"system":"Gearbox","value":"87432","unit":"km","deviation":false},{"system":"Immobiliser","value":"57891","unit":"km","deviation":true}],"vin":[{"system":"Immobiliser","value":"YS3FB45F881123990","unit":"","deviation":false},{"system":"Z18XE - 1.8i","value":"YS3FB45F881109874","unit":"","deviation":true},{"system":"Airbag","value":"YS3FB45F881123990","unit":"","deviation":false},{"system":"ABS / ESP","value":"YS3FB45F881123990","unit":"","deviation":false}]},"connectionGuide":{"images":["connector_01.jpg","connector_02.jpg","connector_03.jpg"],"ignition":["Turn ignition on or start the engine","Start measuring","Choose the test or tests you want to perform","Exit measuring","Turn ignition off"],"note":"The OBD-II connector (16 pin J1962) is located under the dashboard on the driver's side. Ensure the ignition is turned to the ON position before connecting the diagnostic tool."},"secureAccess":{"protected":["Clear trouble codes","Tests","Activations","Adjustments","Parameters"],"unprotected":["Read trouble codes"]}}</script>
 <script>window.AC_BASE = "/award-concept-pub/award-concept/"; window.AC_ASSETS = "/award-concept-pub/assets/";</script>
-<script src="/award-concept-pub/assets/scripts/award-concept-app.js?v=1796989181508"></script>
+<script src="/award-concept-pub/assets/scripts/award-concept-app.js?v=1796989608267"></script>
 
-<script src="/award-concept-pub/assets/scripts/award-concept-uplift-ui.js?v=1796989181508"></script>
+<script src="/award-concept-pub/assets/scripts/award-concept-uplift-ui.js?v=1796989608267"></script>
 
-<script src="/award-concept-pub/assets/scripts/award-concept-uplift-library.js?v=1796989181508"></script>
+<script src="/award-concept-pub/assets/scripts/award-concept-uplift-library.js?v=1796989608267"></script>
 
 
     

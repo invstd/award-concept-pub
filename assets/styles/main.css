@@ -19421,7 +19421,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    max-width: 80ch;
   }
   .acu-ds__rules li {
     display: flex;
@@ -19731,7 +19730,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     background: var(--ac-elevation-raised);
   }
   .acu-ds__banner {
-    max-width: 72ch;
+    width: 100%;
   }
   .acu-ds__dos {
     display: grid;
@@ -19765,31 +19764,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     line-height: 20px;
     color: var(--ac-text-default);
   }
-  .acu-ds__principles {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .acu-ds__principle {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 16px;
-    border-radius: 12px;
-    background: var(--ac-elevation-raised);
-    max-width: 80ch;
-  }
-  .acu-ds__principle p {
-    margin: 0;
-  }
-  .acu-ds__principle-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
-    font: 500 15px/20px "Work Sans";
-    color: var(--ac-text-default);
-  }
   .acu-ds__meta {
     display: grid;
     grid-template-columns: 7.5em minmax(0, 1fr);
@@ -19807,7 +19781,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   }
   .acu-ds__legend {
     margin-top: 16px;
-    max-width: 80ch;
   }
   .acu-ds__cards {
     display: grid;
@@ -19873,10 +19846,10 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     padding-right: 22px;
   }
   .acu-ds__diagrams {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 0.55fr 0.85fr 1.25fr 1.9fr;
     gap: 24px;
-    align-items: flex-end;
+    align-items: start;
   }
   .acu-ds__fig {
     margin: 0;
@@ -19888,13 +19861,12 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    max-width: 280px;
   }
   .acu-ds__fig--wide {
     width: 100%;
   }
-  .acu-ds__fig--wide figcaption {
-    max-width: none;
+  .acu-ds__diagrams .acu-ds__screen {
+    width: 100%;
   }
   .acu-ds__screen {
     position: relative;
@@ -19904,18 +19876,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     border-radius: 12px;
     background: var(--ac-elevation-surface);
     overflow: hidden;
-  }
-  .acu-ds__fig--s .acu-ds__screen {
-    width: 72px;
-  }
-  .acu-ds__fig--m .acu-ds__screen {
-    width: 112px;
-  }
-  .acu-ds__fig--l .acu-ds__screen {
-    width: 172px;
-  }
-  .acu-ds__fig--xl .acu-ds__screen {
-    width: 260px;
   }
   .acu-ds__rail {
     flex: none;
@@ -20085,6 +20045,9 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     }
   }
   @media (max-width: 839px) {
+    .acu-ds__diagrams {
+      grid-template-columns: 1fr 1fr;
+    }
     .acu-ds__layers {
       flex-direction: column;
     }
