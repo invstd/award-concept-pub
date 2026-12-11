@@ -8,7 +8,7 @@
     },
     {
       "id": "components",
-      "label": "Component library",
+      "label": "Design system",
       "group": "Start",
       "route": "/award-concept/components/"
     },

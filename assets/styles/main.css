@@ -19149,14 +19149,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   }
 }
 @layer components {
-  .acu-lib__inner {
-    max-width: 1480px;
-    margin: 0 auto;
-    padding: var(--ac-space-major);
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-  }
   .acu-lib__intro code, .acu-lib code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
@@ -19304,6 +19296,663 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     .acu-lib__trow {
       grid-template-columns: 1fr;
       gap: 4px;
+    }
+  }
+  .acu-ds {
+    height: 100%;
+    display: flex;
+    min-height: 0;
+  }
+  .acu-ds__nav {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+    padding: var(--ac-space-major) var(--ac-space-major) 0;
+  }
+  .acu-ds__nav-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 32px;
+  }
+  .acu-ds__nav .acu-search {
+    flex: none;
+  }
+  .acu-ds__nav-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ac-border-bold) transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: var(--ac-space-major);
+  }
+  .acu-ds__nav-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .acu-ds__nav-title {
+    padding: 0 12px;
+    font-family: "Work Sans";
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--ac-text-subtle);
+    text-decoration: none;
+  }
+  a.acu-ds__nav-title:hover {
+    color: var(--ac-text-default);
+  }
+  .acu-ds__nav-group {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .acu-ds__link {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    color: var(--ac-text-default);
+    text-decoration: none;
+    font-family: "Work Sans";
+    font-size: 16px;
+    line-height: 23px;
+  }
+  .acu-ds__link:hover {
+    background: var(--ac-bg-hovered);
+  }
+  .acu-ds__link[aria-current="true"] {
+    background: var(--ac-bg-selected);
+    color: var(--ac-link-default);
+  }
+  .acu-ds__link:focus-visible, .acu-ds__nav-title:focus-visible, .acu-ds__card:focus-visible {
+    outline: 2px solid var(--ac-border-focus);
+    outline-offset: -2px;
+  }
+  .acu-ds__nav-empty {
+    padding: 0 12px;
+  }
+  .acu-ds [hidden] {
+    display: none !important;
+  }
+  .acu-ds__doc {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: var(--ac-space-major);
+  }
+  .acu-ds__doc-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 var(--ac-space-major);
+  }
+  .acu-ds__scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ac-border-bold) transparent;
+  }
+  .acu-ds__inner {
+    max-width: 1040px;
+    padding: 0 var(--ac-space-major) 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+  .acu-ds[data-view="nav"] .acu-ds__nav {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+  }
+  .acu-ds[data-view="nav"] .acu-ds__doc {
+    display: none;
+  }
+  @media (min-width: 1200px) {
+    .acu-ds__nav, .acu-ds[data-view="nav"] .acu-ds__nav {
+      display: flex;
+      flex: none;
+      width: clamp(var(--ac-pane-fixed-min), 26vw, var(--ac-pane-fixed-max));
+      border-right: 1px solid var(--ac-border-default);
+    }
+    .acu-ds[data-view="nav"] .acu-ds__doc {
+      display: flex;
+    }
+    .acu-ds__nav-close, .acu-ds__doc-head {
+      display: none;
+    }
+    .acu-ds__nav-head .acu-title {
+      line-height: 32px;
+    }
+  }
+  .acu-ds__group {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    scroll-margin-top: 8px;
+  }
+  .acu-ds__group-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .acu-ds__lede {
+    max-width: 72ch;
+  }
+  .acu-ds__entry {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-margin-top: 8px;
+  }
+  .acu-ds__entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .acu-ds__ids {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .acu-ds__id {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--ac-bg-information);
+    color: var(--ac-text-information);
+    font: 500 12px/16px ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: nowrap;
+    flex: none;
+  }
+  .acu-ds__id.is-p {
+    background: var(--ac-bg-success);
+    color: var(--ac-text-success);
+  }
+  .acu-ds__purpose {
+    max-width: 72ch;
+    color: var(--ac-text-default);
+  }
+  .acu-ds code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: var(--ac-text-subtle);
+    overflow-wrap: anywhere;
+  }
+  .acu-ds__rules {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 80ch;
+  }
+  .acu-ds__rules li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--ac-text-default);
+  }
+  .acu-ds__backed {
+    margin: 0;
+  }
+  .acu-ds__open {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    margin: 0;
+    font-size: 14px;
+    line-height: 21px;
+  }
+  .acu-ds__open-tag {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--ac-bg-warning);
+    color: var(--ac-text-warning);
+    font: 500 12px/16px "Work Sans";
+  }
+  .acu-ds__stage {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+    border: 1px solid var(--ac-border-default);
+    border-radius: 12px;
+    background: var(--ac-elevation-surface);
+    overflow-x: auto;
+  }
+  .acu-ds__stage--flush {
+    padding: 0 24px 24px;
+    overflow: hidden;
+  }
+  .acu-ds__bars {
+    max-width: none;
+  }
+  .acu-ds__bars .acu-action-bar::before {
+    left: -24px;
+    right: -24px;
+  }
+  .acu-ds__w412 {
+    width: 412px;
+    max-width: 100%;
+  }
+  .acu-ds__block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .acu-ds__label {
+    margin: 0;
+    font-family: "Work Sans";
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--ac-text-default);
+  }
+  .acu-ds__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 24px 48px;
+    align-items: start;
+  }
+  .acu-ds__swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px 16px;
+  }
+  .acu-ds__swatch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .acu-ds__table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .acu-ds__trow {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .acu-ds__bar {
+    display: block;
+    height: 16px;
+    border-radius: 2px;
+    background: var(--ac-bg-information-bold);
+  }
+  .acu-ds__radii {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .acu-ds__radius {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+    width: 152px;
+    height: 96px;
+    padding: 12px;
+    border: 1px solid var(--ac-border-bold);
+    background: var(--ac-elevation-raised);
+  }
+  .acu-ds__banner {
+    max-width: 72ch;
+  }
+  .acu-ds__dos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .acu-ds__do {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--ac-elevation-raised);
+    border: 1px solid var(--ac-border-default);
+  }
+  .acu-ds__do p {
+    margin: 0;
+  }
+  .acu-ds__verdict {
+    font: 500 12px/16px "Work Sans";
+  }
+  .acu-ds__verdict.is-do {
+    color: var(--ac-text-success);
+  }
+  .acu-ds__verdict.is-dont {
+    color: var(--ac-text-danger);
+  }
+  .acu-ds__say {
+    font-family: "Fabrikat";
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 20px;
+    color: var(--ac-text-default);
+  }
+  .acu-ds__principles {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .acu-ds__principle {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--ac-elevation-raised);
+    max-width: 80ch;
+  }
+  .acu-ds__principle p {
+    margin: 0;
+  }
+  .acu-ds__principle-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    font: 500 15px/20px "Work Sans";
+    color: var(--ac-text-default);
+  }
+  .acu-ds__meta {
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    gap: 4px 16px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 21px;
+  }
+  .acu-ds__meta dt {
+    color: var(--ac-text-subtle);
+  }
+  .acu-ds__meta dd {
+    margin: 0;
+    color: var(--ac-text-default);
+  }
+  .acu-ds__legend {
+    margin-top: 16px;
+    max-width: 80ch;
+  }
+  .acu-ds__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+  }
+  .acu-ds__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    border-radius: 12px;
+    background: var(--ac-elevation-raised);
+    border: 1px solid var(--ac-border-default);
+    text-decoration: none;
+    color: inherit;
+    transition: background-color .15s ease;
+  }
+  .acu-ds__card:hover {
+    background: var(--ac-elevation-raised-hovered);
+  }
+  .acu-ds__diagrams {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-end;
+  }
+  .acu-ds__fig {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .acu-ds__fig figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 280px;
+  }
+  .acu-ds__fig--wide {
+    width: 100%;
+  }
+  .acu-ds__fig--wide figcaption {
+    max-width: none;
+  }
+  .acu-ds__screen {
+    position: relative;
+    display: flex;
+    height: 132px;
+    border: 1px solid var(--ac-border-bold);
+    border-radius: 12px;
+    background: var(--ac-elevation-surface);
+    overflow: hidden;
+  }
+  .acu-ds__fig--s .acu-ds__screen {
+    width: 72px;
+  }
+  .acu-ds__fig--m .acu-ds__screen {
+    width: 112px;
+  }
+  .acu-ds__fig--l .acu-ds__screen {
+    width: 172px;
+  }
+  .acu-ds__fig--xl .acu-ds__screen {
+    width: 260px;
+  }
+  .acu-ds__rail {
+    flex: none;
+    width: 12px;
+    border-right: 1px solid var(--ac-border-default);
+    background: var(--ac-elevation-sunken);
+  }
+  .acu-ds__rail.is-open {
+    width: 40px;
+  }
+  .acu-ds__panes {
+    flex: 1;
+    display: flex;
+    min-width: 0;
+  }
+  .acu-ds__pane {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px;
+    color: var(--ac-text-subtle);
+    font: 500 11px/14px "Work Sans";
+    text-align: center;
+  }
+  .acu-ds__pane.is-context {
+    flex: 0 0 36%;
+    border-right: 1px solid var(--ac-border-bold);
+    background: var(--ac-elevation-raised);
+  }
+  .acu-ds__fig--xl .acu-ds__pane.is-context {
+    flex-basis: 30%;
+  }
+  .acu-ds__fig--xl .acu-ds__pane:last-child {
+    flex: 0 0 30%;
+  }
+  .acu-ds__tabbar {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    height: 12px;
+    border-radius: 6px;
+    background: var(--ac-elevation-overlay);
+  }
+  .acu-ds__screen--tall {
+    height: 240px;
+  }
+  .acu-ds__screen--tall .acu-ds__pane {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .acu-ds__screen--tall .acu-ds__pane.is-context {
+    flex: 0 0 clamp(120px, 28%, 220px);
+  }
+  .acu-ds__screen b {
+    font-weight: 600;
+    color: var(--ac-text-default);
+  }
+  .acu-ds__screen small {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ac-text-subtle);
+  }
+  .acu-ds__screen--tall .acu-ds__pane.is-work {
+    padding: 0;
+    align-items: stretch;
+    justify-content: stretch;
+  }
+  .acu-ds__work-cols {
+    flex: 1;
+    display: flex;
+    gap: 12px;
+    padding: 12px 12px 0;
+    min-height: 0;
+  }
+  .acu-ds__col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 6px;
+    border: 1px dashed var(--ac-border-default);
+  }
+  .acu-ds__col.is-fixed {
+    flex: 0 0 clamp(100px, 30%, 200px);
+  }
+  .acu-ds__abar {
+    flex: none;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    border-top: 1px solid var(--ac-border-bold);
+  }
+  .acu-ds__screen--lines {
+    padding-top: 28px;
+  }
+  .acu-ds__appbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--ac-border-bold);
+  }
+  .acu-ds__screen--lines .acu-ds__col {
+    border: 0;
+    justify-content: flex-start;
+    padding-top: 8px;
+  }
+  .acu-ds__gap {
+    flex: none;
+    width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: repeating-linear-gradient(135deg, transparent 0 4px, var(--ac-bg-information) 4px 6px);
+    border-radius: 4px;
+  }
+  .acu-ds__rows {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .acu-ds__rows i {
+    display: block;
+    height: 18px;
+    border-radius: 4px;
+    background: var(--ac-elevation-raised);
+  }
+  .acu-ds__rows.is-divided {
+    gap: 0;
+    border-radius: 6px;
+    background: var(--ac-elevation-raised);
+  }
+  .acu-ds__rows.is-divided i {
+    background: none;
+    border-radius: 0;
+    height: 22px;
+  }
+  .acu-ds__rows.is-divided i + i {
+    border-top: 1px solid var(--ac-border-bold);
+  }
+  @media (max-width: 599px) {
+    .acu-ds__stage {
+      padding: 16px;
+    }
+    .acu-ds__stage--flush {
+      padding: 0 16px 16px;
+    }
+    .acu-ds__bars .acu-action-bar::before {
+      left: -16px;
+      right: -16px;
+    }
+    .acu-ds__meta {
+      grid-template-columns: 1fr;
+    }
+    .acu-ds__meta dd + dt {
+      margin-top: 8px;
+    }
+    .acu-ds__screen--tall .acu-ds__pane.is-context {
+      flex-basis: 96px;
+    }
+    .acu-ds__work-cols {
+      gap: 8px;
+      padding: 8px 8px 0;
+    }
+    .acu-ds__gap {
+      width: 32px;
     }
   }
 }

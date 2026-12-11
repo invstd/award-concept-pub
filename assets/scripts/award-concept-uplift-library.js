@@ -157,4 +157,86 @@
   ];
   slot('decisions').innerHTML = '<div class="acu-lib__trow acu-lib__thead"><span>Change</span><span>Prototype</span><span>Figma</span><span>Decision</span></div>' +
     decisions.map(function (d) { return '<div class="acu-lib__trow"><span class="ac-label-m">' + esc(d[0]) + '</span><span class="ac-body-s ac-text-subtle">' + esc(d[1]) + '</span><span class="ac-body-s">' + esc(d[2]) + '</span><span class="ac-body-s" style="color:var(--ac-text-success)">' + esc(d[3]) + '</span></div>'; }).join('');
+  /* Interaction states (C-04): every variant keeps its own hover; disabled uses disabled tokens */
+  var states = slot('states');
+  if (states) states.innerHTML = [
+    item(ACU.btn({ label: 'Scan all systems', variant: 'filled', cls: 'acu-btn--primary-width' }), 'filled · hover bg-brand-hovered'),
+    item(ACU.btn({ label: 'Generate report', icon: 'reports' }), 'secondary · hover raised-hovered'),
+    item(ACU.btn({ label: 'Clear DTCs', icon: 'erase-codes', cls: 'acu-btn--danger-text' }), 'danger text · same hover'),
+    item(ACU.btn({ label: 'Generate report', icon: 'reports', disabled: true }), 'disabled · disabled tokens, no opacity'),
+    item(ACU.chip({ label: 'Group', selected: true }), 'chip · selected'),
+    item(ACU.chip({ label: 'Group', selected: true, disabled: true }), 'chip · selected while disabled'),
+  ].join('');
+
+  /* Document navigation: contents pane, current section, filter, contents mode below 1200px */
+  var ds = document.querySelector('[data-acu-ds]');
+  if (!ds) return;
+  var scroller = ds.querySelector('[data-acu-ds-scroll]');
+  var links = [].slice.call(ds.querySelectorAll('.acu-ds__nav [data-acu-ds-link]'));
+  var targets = [].slice.call(ds.querySelectorAll('[data-acu-ds-target]'));
+  var currentLabel = ds.querySelector('[data-acu-ds-current]');
+  var wide = window.matchMedia('(min-width: 1200px)');
+  function setView(v) { ds.setAttribute('data-view', v); }
+  function titleOf(id) { var a = links.filter(function (l) { return l.getAttribute('href') === '#' + id; })[0]; return a ? a.textContent.trim() : ''; }
+  var current = null;
+  function mark(id) {
+    if (id === current) return; current = id;
+    links.forEach(function (l) { if (l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    if (currentLabel) currentLabel.textContent = titleOf(id) || 'Overview';
+    var opener = ds.querySelector('[data-acu-ds-open]'); if (opener) opener.setAttribute('aria-label', 'Contents, current section: ' + (titleOf(id) || 'Overview'));
+    var on = links.filter(function (l) { return l.getAttribute('aria-current'); })[0];
+    if (on && on.scrollIntoView && !on.closest('[hidden]')) {
+      var list = on.closest('.acu-ds__nav-list'), r = on.getBoundingClientRect(), lr = list.getBoundingClientRect();
+      if (r.top < lr.top || r.bottom > lr.bottom) list.scrollTop += r.top - lr.top - lr.height / 3;
+    }
+  }
+  // The current section is the last one whose top has passed the top of the document pane
+  function spy() {
+    var top = scroller.getBoundingClientRect().top + 24, id = targets[0].id;
+    targets.forEach(function (t) { if (t.getBoundingClientRect().top <= top) id = t.id; });
+    if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) {
+      var last = targets[targets.length - 1]; if (last.getBoundingClientRect().top < scroller.getBoundingClientRect().bottom) id = last.id;
+    }
+    mark(id);
+  }
+  var ticking = false;
+  scroller.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; spy(); }); } }, { passive: true });
+  function go(id) {
+    var t = document.getElementById(id); if (!t) return;
+    setView('doc');
+    var y = t.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 8;
+    scroller.scrollTop = Math.max(0, y); // instant: a jump never animates across the document
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    mark(id);
+  }
+  ds.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-acu-ds-link]');
+    if (a) { e.preventDefault(); go(a.getAttribute('href').slice(1)); return; }
+    if (e.target.closest('[data-acu-ds-open]')) { setView('nav'); var f = ds.querySelector('[data-acu-ds-filter]'); if (f && wide.matches) f.focus(); return; }
+    if (e.target.closest('[data-acu-ds-close]')) setView('doc');
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ds.getAttribute('data-view') === 'nav') setView('doc'); });
+  // Filter the contents
+  var filter = ds.querySelector('[data-acu-ds-filter]'), empty = ds.querySelector('[data-acu-ds-empty]');
+  if (filter) filter.addEventListener('input', function () {
+    var q = filter.value.trim().toLowerCase(), any = false;
+    ds.querySelectorAll('.acu-ds__nav [data-acu-ds-section], .acu-ds__nav > .acu-ds__nav-list > .acu-ds__nav-group').forEach(function (sec) {
+      var shown = 0;
+      sec.querySelectorAll('.acu-ds__link').forEach(function (l) {
+        var hit = !q || (l.getAttribute('data-terms') || l.textContent).toLowerCase().indexOf(q) >= 0 || l.textContent.toLowerCase().indexOf(q) >= 0;
+        l.parentNode.hidden = !hit; if (hit) shown++;
+      });
+      sec.hidden = !shown; if (shown) any = true;
+    });
+    if (empty) empty.hidden = any;
+  });
+  var start = decodeURIComponent(location.hash.slice(1));
+  if (start && document.getElementById(start)) {
+    requestAnimationFrame(function () { go(start); });
+    // images and fonts change heights while loading: land on the section again once they are in, unless the reader has scrolled
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown'].forEach(function (t) { scroller.addEventListener(t, function () { moved = true; }, { once: true, passive: true }); });
+    window.addEventListener('load', function () { if (!moved) go(start); });
+  } else spy();
+  window.addEventListener('hashchange', function () { var id = decodeURIComponent(location.hash.slice(1)); if (document.getElementById(id)) go(id); });
 })();
