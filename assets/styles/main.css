@@ -19149,52 +19149,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   }
 }
 @layer components {
-  .acu-lib__intro code, .acu-lib code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px;
-    color: var(--ac-text-subtle);
-  }
-  .acu-lib__section {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .acu-lib__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-  }
-  .acu-lib__row, .acu-lib__cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    align-items: flex-start;
-  }
-  .acu-lib__column {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    max-width: 560px;
-  }
-  .acu-lib__stack {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .acu-lib__spec {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--ac-border-default);
-  }
-  .acu-lib__item {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 0;
-  }
   .acu-lib__card-frame {
     width: 412px;
     max-width: 100%;
@@ -19214,35 +19168,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     display: flex;
     align-items: center;
     gap: 12px;
-  }
-  .acu-lib__rules {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 12px;
-    margin: 0;
-    max-width: 960px;
-    font-size: 14px;
-    line-height: 21px;
-    color: var(--ac-text-default);
-  }
-  .acu-lib__ref {
-    flex: none;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px;
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: var(--ac-bg-information);
-    color: var(--ac-text-information);
-  }
-  .acu-lib__rules > span:nth-child(2) {
-    flex: 1 1 320px;
-    min-width: 0;
-  }
-  .acu-lib__ids {
-    flex: none;
-    font-size: 12px;
-    color: var(--ac-text-subtle);
   }
   .acu-lib__menu-frame {
     padding-top: 112px;
@@ -19265,22 +19190,19 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-lib__table {
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--ac-border-default);
-    border-radius: 6px;
-    overflow: hidden;
   }
   .acu-lib__trow {
     display: grid;
     grid-template-columns: 160px 1fr 1fr 1fr;
     gap: 16px;
-    padding: 10px 16px;
+    padding: 12px 0;
     border-top: 1px solid var(--ac-border-default);
   }
   .acu-lib__trow:first-child {
     border-top: 0;
   }
   .acu-lib__thead {
-    background: var(--ac-elevation-raised);
+    padding-top: 0;
     color: var(--ac-text-subtle);
     font-size: 12px;
   }
@@ -19344,10 +19266,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     font-weight: 500;
     line-height: 20px;
     color: var(--ac-text-subtle);
-    text-decoration: none;
-  }
-  a.acu-ds__nav-title:hover {
-    color: var(--ac-text-default);
   }
   .acu-ds__nav-group {
     list-style: none;
@@ -19372,11 +19290,11 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-ds__link:hover {
     background: var(--ac-bg-hovered);
   }
-  .acu-ds__link[aria-current="true"] {
+  .acu-ds__link[aria-current="page"] {
     background: var(--ac-bg-selected);
     color: var(--ac-link-default);
   }
-  .acu-ds__link:focus-visible, .acu-ds__nav-title:focus-visible, .acu-ds__card:focus-visible {
+  .acu-ds__link:focus-visible, .acu-ds__card:focus-visible, .acu-ds__page-link:focus-visible {
     outline: 2px solid var(--ac-border-focus);
     outline-offset: -2px;
   }
@@ -19410,11 +19328,8 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     scrollbar-color: var(--ac-border-bold) transparent;
   }
   .acu-ds__inner {
-    max-width: 1040px;
+    max-width: 1080px;
     padding: 0 var(--ac-space-major) 48px;
-    display: flex;
-    flex-direction: column;
-    gap: 64px;
   }
   .acu-ds[data-view="nav"] .acu-ds__nav {
     display: flex;
@@ -19441,31 +19356,35 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
       line-height: 32px;
     }
   }
-  .acu-ds__group {
+  .acu-ds__view {
     display: flex;
     flex-direction: column;
-    gap: 48px;
-    scroll-margin-top: 8px;
+    gap: 32px;
   }
-  .acu-ds__group-head {
+  .acu-ds__view-head {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 4px;
   }
-  .acu-ds__lede {
-    max-width: 72ch;
+  .acu-ds__view-head + .acu-ds__purpose {
+    margin-top: -24px;
   }
-  .acu-ds__entry {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    scroll-margin-top: 8px;
+  .acu-ds__eyebrow {
+    margin: 0;
+    font-family: "Work Sans";
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--ac-text-subtle);
   }
-  .acu-ds__entry-head {
+  .acu-ds__view-title {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 12px;
+  }
+  .acu-ds__view-title h1 {
+    margin: 0;
   }
   .acu-ds__ids {
     display: flex;
@@ -19490,13 +19409,28 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   }
   .acu-ds__purpose {
     max-width: 72ch;
-    color: var(--ac-text-default);
+    margin: 0;
+    color: var(--ac-text-subtle);
   }
   .acu-ds code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
     color: var(--ac-text-subtle);
     overflow-wrap: anywhere;
+  }
+  .acu-ds__block {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+  .acu-ds__label {
+    margin: 0;
+    font-family: "Work Sans";
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--ac-text-default);
   }
   .acu-ds__rules {
     list-style: none;
@@ -19537,50 +19471,165 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     color: var(--ac-text-warning);
     font: 500 12px/16px "Work Sans";
   }
-  .acu-ds__stage {
+  .acu-ds__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 24px 48px;
+    align-items: start;
+  }
+  .acu-ds__spec {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    padding: 24px;
-    border: 1px solid var(--ac-border-default);
-    border-radius: 12px;
-    background: var(--ac-elevation-surface);
-    overflow-x: auto;
   }
-  .acu-ds__stage--flush {
-    padding: 0 24px 24px;
-    overflow: hidden;
+  .acu-ds__srow {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 8px 24px;
+    padding: 24px 0;
   }
-  .acu-ds__bars {
-    max-width: none;
+  .acu-ds__srow:first-child {
+    padding-top: 0;
   }
-  .acu-ds__bars .acu-action-bar::before {
-    left: -24px;
-    right: -24px;
+  .acu-ds__srow:last-child {
+    padding-bottom: 0;
   }
-  .acu-ds__w412 {
-    width: 412px;
-    max-width: 100%;
+  .acu-ds__srow + .acu-ds__srow {
+    border-top: 1px solid var(--ac-border-default);
   }
-  .acu-ds__block {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-width: 0;
-  }
-  .acu-ds__label {
+  .acu-ds__slabel {
     margin: 0;
+    padding-top: 10px;
     font-family: "Work Sans";
     font-size: 15px;
     font-weight: 500;
     line-height: 20px;
     color: var(--ac-text-default);
   }
-  .acu-ds__cols {
+  .acu-ds__scells {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px 32px;
+    min-width: 0;
+  }
+  .acu-ds__cell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .acu-ds__cell-body {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    max-width: 100%;
+  }
+  .acu-ds__cap {
+    font-family: "Work Sans";
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ac-text-subtle);
+  }
+  .acu-ds__cell--wide {
+    flex: 1;
+  }
+  .acu-ds__cell--field {
+    width: 412px;
+  }
+  .acu-ds__cell--field .acu-ds__cell-body {
+    display: block;
+  }
+  .acu-ds__cell--full {
+    flex: 1;
+  }
+  .acu-ds__cell--full .acu-ds__cell-body {
+    display: block;
+  }
+  .acu-ds__scells.is-rows .acu-ds__cell {
+    width: 360px;
+  }
+  .acu-ds__scells.is-rows .acu-ds__cell-body {
+    display: block;
+  }
+  .acu-ds__scells.is-bar {
+    display: block;
+  }
+  .acu-ds__cell .acu-lib__bar {
+    padding-top: 17px;
+  }
+  .acu-ds__cell .acu-action-bar::before {
+    left: 0;
+    right: 0;
+  }
+  .acu-ds__count-box {
+    width: 104px;
+  }
+  .acu-ds__frame-640 {
+    height: 560px;
+    display: flex;
+    flex-direction: column;
+  }
+  .acu-ds__type-btn {
+    font-family: "Fabrikat";
+    font-size: 18px;
+    line-height: 20px;
+    font-weight: 700;
+    color: var(--ac-text-default);
+  }
+  .acu-ds__matrix-wrap {
+    overflow-x: auto;
+  }
+  .acu-ds__matrix {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 24px 48px;
-    align-items: start;
+    grid-template-columns: 160px repeat(var(--cols), minmax(0, max-content));
+    width: -moz-max-content;
+    width: max-content;
+    min-width: 100%;
+  }
+  .acu-ds__mrow {
+    display: contents;
+  }
+  .acu-ds__mrow > * {
+    padding: 16px 24px 16px 0;
+    border-top: 1px solid var(--ac-border-default);
+  }
+  .acu-ds__mhead > * {
+    padding-top: 0;
+    padding-bottom: 12px;
+    border-top: 0;
+    font-family: "Work Sans";
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ac-text-subtle);
+  }
+  .acu-ds__mlabel {
+    font-family: "Work Sans";
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--ac-text-default);
+    padding-top: 27px;
+  }
+  .acu-ds__mcell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .acu-ds__mcell.is-none {
+    justify-content: center;
+    color: var(--ac-text-subtlest);
+    font-size: 16px;
+    padding-top: 27px;
+  }
+  .acu-ds__mcomp {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+  }
+  .acu-ds__is-hover {
+    pointer-events: none;
   }
   .acu-ds__swatches {
     display: grid;
@@ -19620,10 +19669,9 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     flex-direction: column;
     justify-content: flex-end;
     gap: 4px;
-    width: 152px;
-    height: 96px;
-    padding: 12px;
-    border: 1px solid var(--ac-border-bold);
+    width: 168px;
+    height: 104px;
+    padding: 16px;
     background: var(--ac-elevation-raised);
   }
   .acu-ds__banner {
@@ -19641,7 +19689,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     padding: 16px;
     border-radius: 12px;
     background: var(--ac-elevation-raised);
-    border: 1px solid var(--ac-border-default);
   }
   .acu-ds__do p {
     margin: 0;
@@ -19718,13 +19765,49 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     padding: 24px;
     border-radius: 12px;
     background: var(--ac-elevation-raised);
-    border: 1px solid var(--ac-border-default);
     text-decoration: none;
     color: inherit;
     transition: background-color .15s ease;
   }
   .acu-ds__card:hover {
     background: var(--ac-elevation-raised-hovered);
+  }
+  .acu-ds__pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .acu-ds__page-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--ac-elevation-raised);
+    text-decoration: none;
+    color: var(--ac-text-default);
+    transition: background-color .15s ease;
+  }
+  .acu-ds__page-link:hover {
+    background: var(--ac-elevation-raised-hovered);
+  }
+  .acu-ds__page-link.is-next {
+    align-items: flex-end;
+    text-align: right;
+    grid-column: 2;
+  }
+  .acu-ds__page-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font: 500 15px/20px "Work Sans";
+  }
+  .acu-ds__page-title .ac-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--ac-icon-subtle);
+    flex: none;
   }
   .acu-ds__diagrams {
     display: flex;
@@ -19927,22 +20010,26 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-ds__rows.is-divided i + i {
     border-top: 1px solid var(--ac-border-bold);
   }
+  @media (max-width: 839px) {
+    .acu-ds__srow {
+      grid-template-columns: 1fr;
+    }
+    .acu-ds__slabel {
+      padding-top: 0;
+    }
+    .acu-ds__matrix {
+      grid-template-columns: 120px repeat(var(--cols), minmax(0, max-content));
+    }
+  }
   @media (max-width: 599px) {
-    .acu-ds__stage {
-      padding: 16px;
-    }
-    .acu-ds__stage--flush {
-      padding: 0 16px 16px;
-    }
-    .acu-ds__bars .acu-action-bar::before {
-      left: -16px;
-      right: -16px;
-    }
     .acu-ds__meta {
       grid-template-columns: 1fr;
     }
     .acu-ds__meta dd + dt {
       margin-top: 8px;
+    }
+    .acu-ds__scells.is-rows .acu-ds__cell {
+      width: 100%;
     }
     .acu-ds__screen--tall .acu-ds__pane.is-context {
       flex-basis: 96px;
@@ -19953,6 +20040,12 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     }
     .acu-ds__gap {
       width: 32px;
+    }
+    .acu-ds__pager {
+      grid-template-columns: 1fr;
+    }
+    .acu-ds__page-link.is-next {
+      grid-column: 1;
     }
   }
 }
