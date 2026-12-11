@@ -22,7 +22,7 @@
     ['--acu-spinner-ring', '--ac-border-default', ''],
     ['--acu-spinner-arc', '--ac-icon-subtle', ''],
     ['--acu-toggle-off', '--ac-elevation-sunken', 'Figma color/elevation/sunken'],
-    ['--acu-toggle-on', '--ac-bg-success-bold', 'Figma color/background/success-bold'],
+    ['--acu-toggle-on', '--ac-bg-brand', 'Figma success-bold #3CD2A5 in dark; light: navy #001A3F, same as the checked checkbox'],
     ['--acu-toggle-knob', '--ac-elevation-overlay', 'Figma color/elevation/overlay'],
     ['--acu-banner-icon', '--ac-icon-information', 'light: --ac-bg-information-bold'],
     ['--ac-bg-information', '', 'banner (text: --ac-text-information)'],
