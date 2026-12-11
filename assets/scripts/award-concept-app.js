@@ -42,6 +42,29 @@
     state = {};
   }
 
+  /* ---------- Which Diagnostics is "home": the uplift or the mirror ----------
+   * Opening /diagnostics-uplift/… makes the uplift home; opening /diagnostics/… makes the mirror home.
+   * Every link or redirect to Diagnostics (back arrows on ECU, task and report pages, the drawer and tab bar
+   * item, the vehicle name, redirects after choosing a vehicle) then leads to that version, so the uplift is
+   * never left by accident. */
+  var DIAG_OLD = BASE + 'diagnostics/', DIAG_UP = BASE + 'diagnostics-uplift/';
+  if (!EMBEDDED) {
+    var here = location.pathname;
+    if (here.indexOf(DIAG_UP) === 0) setState({ diagHome: 'uplift' });
+    else if (here.indexOf(DIAG_OLD) === 0) setState({ diagHome: 'mirror' });
+  }
+  function diagUrl(sub) { return (state.diagHome === 'uplift' ? DIAG_UP : DIAG_OLD) + (sub || ''); }
+  // An href to the mirror's Diagnostics, mapped to the home version (null when it is not one)
+  function homeDiagHref(href) {
+    if (state.diagHome !== 'uplift' || !href || href.indexOf(DIAG_OLD) !== 0) return null;
+    var rest = href.slice(DIAG_OLD.length), path = rest.split(/[?#]/)[0];
+    if (path !== '' && path !== 'system-scan/') return null;
+    return DIAG_UP + rest;
+  }
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var to = homeDiagHref(a.getAttribute('href')); if (to) a.setAttribute('href', to);
+  });
+
   /* ---------- Data helpers ---------- */
   var groupsById = {};
   (DATA.groups || []).forEach(function (g) { groupsById[g.id] = g; });
@@ -331,6 +354,9 @@
     t.setAttribute('aria-label', open ? 'Collapse navigation' : 'Expand navigation');
   }
   document.addEventListener('click', function (e) {
+    // links drawn after load (by page scripts) follow the Diagnostics home too
+    var dl = e.target.closest('a[href]'), dto = dl && homeDiagHref(dl.getAttribute('href'));
+    if (dto && !e.defaultPrevented) dl.setAttribute('href', dto);
     if (e.target.closest('[data-ac-nav-toggle]')) { nav.classList.toggle('is-open'); syncNavToggle(); return; }
     if (e.target.closest('[data-ac-nav-close]')) { nav.classList.remove('is-open'); syncNavToggle(); return; }
     var opener = e.target.closest('[data-ac-open]');
@@ -365,7 +391,7 @@
       return;
     }
     // Diagnostics in the menu goes to Quick Connect when no vehicle is active (staging /diagnostics redirect).
-    var navDiag = e.target.closest('.ac-nav__item[href$="diagnostics/"], .ac-bottom-nav__item[href$="diagnostics/"]');
+    var navDiag = e.target.closest('.ac-nav__item[href$="diagnostics/"], .ac-bottom-nav__item[href$="diagnostics/"], .ac-nav__item[href$="diagnostics-uplift/"], .ac-bottom-nav__item[href$="diagnostics-uplift/"]');
     if (navDiag && state.noVehicle) { e.preventDefault(); location.href = BASE + 'quick-connect/'; }
   });
 
@@ -380,7 +406,7 @@
 
   window.AC = {
     data: DATA, base: BASE, assets: ASSETS, esc: esc, icon: icon,
-    get state() { return state; }, setState: setState, resetDemo: resetDemo, embedded: EMBEDDED,
+    get state() { return state; }, setState: setState, resetDemo: resetDemo, embedded: EMBEDDED, diagUrl: diagUrl,
     vehicle: vehicle, startSession: startSession, endSession: endSession, snackbar: snackbar, oops: oops,
     groupsById: groupsById, groupName: groupName, systemsById: systemsById, visibleSystems: visibleSystems, systemsInGroup: systemsInGroup,
     currentEngine: currentEngine, resultFor: resultFor, dtcCounts: dtcCounts, allDtcs: allDtcs,

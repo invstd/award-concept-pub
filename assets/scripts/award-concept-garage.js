@@ -222,7 +222,7 @@
       if (e.target.closest('[data-garage-new]')) {
         var v = vehicles[sel];
         AC.startSession({ source: 'garage', title: v.title, secondary: v.vin ? (v.vrm || '***' + v.vin.slice(-4)) : v.vrm, bothEngines: true });
-        location.href = AC.base + 'diagnostics/system-scan/';
+        location.href = AC.diagUrl('system-scan/');
       }
     });
     garage.querySelector('[data-garage-search]').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); renderList(); });

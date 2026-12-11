@@ -21,7 +21,7 @@
   if (qc) {
     var params = new URLSearchParams(location.search);
     var returnUrl = params.get('returnUrl');
-    if (!AC.state.noVehicle && !returnUrl) { location.replace(AC.base + 'diagnostics/system-scan/'); return; }
+    if (!AC.state.noVehicle && !returnUrl) { location.replace(AC.diagUrl('system-scan/')); return; }
     if (returnUrl === 'tech-data') {
       // Staging reuses Quick Connect for Tech Data: own title, Tech Data active in the menu.
       var tt = document.querySelector('[data-ac-appbar-title]'); if (tt) tt.textContent = 'Technical data';
@@ -235,7 +235,7 @@
       if (e.target.closest('[data-vs-continue]')) {
         var b = brand(), m = b.models.filter(function (x) { return x.id === sel.model; })[0];
         AC.startSession({ source: fromVin ? 'vin' : 'manual', engine: sel.engine || null, title: b.name + ' ' + m.name + ' (' + sel.year + ')' });
-        location.href = AC.base + (new URLSearchParams(location.search).get('returnUrl') === 'tech-data' ? 'tech-data/' : 'diagnostics/system-scan/');
+        location.href = new URLSearchParams(location.search).get('returnUrl') === 'tech-data' ? AC.base + 'tech-data/' : AC.diagUrl('system-scan/');
       }
     });
     vs.querySelector('[data-vs-filter]').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); render(); });

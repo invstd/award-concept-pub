@@ -9,7 +9,7 @@
   var page = document.querySelector('[data-ac-task-page]');
   if (!page) return;
   var task = page.getAttribute('data-ac-task-page');
-  var back = AC.base + 'diagnostics/system-scan/';
+  var back = AC.diagUrl('system-scan/');
 
   /* ---------- High voltage checklist ---------- */
   if (task === 'hv-checklist') {
