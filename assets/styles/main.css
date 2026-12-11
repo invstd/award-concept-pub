@@ -16537,7 +16537,7 @@ html[data-ac-theme="light"] .ac-dark-only {
     }
   }
   @media (min-width: 1200px) {
-    .ac-diag, .acu-ds {
+    .ac-diag {
       --ac-diag-fixed: clamp(320px, (100vw - var(--ac-rail) - 586px) / 2, 412px);
     }
     .ac-diag__tasks {
@@ -17122,7 +17122,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   grid-column: 2;
 }
 @layer components {
-  .ac-appbar, .ac-diag, .ac-garage, .ac-settings, #ac-ecu, .acu-ds {
+  .ac-appbar, .ac-diag, .ac-garage, .ac-settings, #ac-ecu {
     width: 100%;
     max-width: 1480px;
     margin-inline: auto;
@@ -19033,9 +19033,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     }
   }
   @media (min-width: 1200px) {
-    .acu-diag .ac-diag__tasks {
-      padding: 19px 24px 24px;
-    }
     .acu-diag {
       --acu-tasks-pb: 24px;
     }
@@ -19049,7 +19046,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
       display: none;
     }
     .acu-diag__overview-title + .acu-search {
-      margin-top: -4px;
+      margin-top: calc(var(--acu-shell-title-gap) - var(--ac-space-major));
     }
     .acu-diag .ac-diag__scan {
       padding: 16px 0;
@@ -19089,6 +19086,33 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   }
   .ac-appbar--uplift {
     min-height: 69px;
+  }
+  .acu-shell {
+    --acu-shell-pt: 19px;
+    --acu-shell-title-gap: 20px;
+    width: 100%;
+    max-width: 1480px;
+    margin-inline: auto;
+  }
+  @media (min-width: 840px) {
+    .acu-shell > .acu-shell__context {
+      flex: none;
+      width: calc(var(--ac-pane-fixed-max) + 2 * var(--ac-space-major) + 1px);
+      border-right: 1px solid var(--ac-border-default);
+    }
+    .acu-shell > .acu-shell__work {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+  @media (min-width: 1200px) {
+    .acu-shell {
+      --ac-diag-fixed: clamp(320px, (100vw - var(--ac-rail) - 586px) / 2, 412px);
+    }
+    .acu-shell > .acu-shell__context {
+      width: calc(var(--ac-diag-fixed) + 2 * var(--ac-space-major) + 1px);
+      padding-top: var(--acu-shell-pt);
+    }
   }
   .ac-nav--top .ac-nav__panel {
     justify-content: flex-start;
@@ -19299,16 +19323,19 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-ds[data-view="nav"] .acu-ds__doc {
     display: none;
   }
+  @media (max-width: 1199px) {
+    .acu-ds.acu-shell > .acu-ds__nav {
+      border-right: 0;
+      width: auto;
+    }
+  }
   @media (min-width: 1200px) {
     .acu-ds__nav, .acu-ds[data-view="nav"] .acu-ds__nav {
       display: flex;
       flex: none;
-      width: calc(var(--ac-diag-fixed) + 2 * var(--ac-space-major) + 1px);
-      padding-top: 19px;
-      border-right: 1px solid var(--ac-border-default);
     }
     .acu-ds__doc {
-      padding-top: 19px;
+      padding-top: var(--acu-shell-pt);
     }
     .acu-ds[data-view="nav"] .acu-ds__doc {
       display: flex;
@@ -19320,7 +19347,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
       min-height: 26px;
     }
     .acu-ds__nav-head + .acu-search {
-      margin-top: 4px;
+      margin-top: calc(var(--acu-shell-title-gap) - 16px);
     }
   }
   .acu-ds__view {
