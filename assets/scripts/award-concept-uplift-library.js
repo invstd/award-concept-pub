@@ -17,13 +17,15 @@
     report: function (o) { return ACU.btn(Object.assign({ label: 'Generate report', icon: 'reports' }, o || {})); },
     clear: function (o) { return ACU.btn(Object.assign({ label: 'Clear DTCs', icon: 'erase-codes', cls: 'acu-btn--danger-text' }, o || {})); },
     pick: function () { return ACU.btn({ label: 'Scan selection', icon: 'instant-mix', iconOnly: true, cls: 'acu-btn--icon' }); },
-    close: function (sm, o) { return ACU.btn(Object.assign({ label: 'Close search', icon: 'close', iconOnly: true, cls: 'acu-btn--outline ' + (sm ? 'acu-btn--icon-sm' : 'acu-btn--icon') }, o || {})); },
+    close: function (s, o) { return ACU.btn(Object.assign({ label: 'Close search', icon: 'close', iconOnly: true, cls: 'acu-btn--icon' + (s ? ' acu-btn--s' : '') }, o || {})); },
   };
   cells('btn-filled', [[B.scan(), 'Default · 240px'], [B.scan({ label: 'Scan 3 systems', disabled: true }), 'Disabled']]);
   cells('btn-secondary', [[B.report(), 'Default'], [B.report({ disabled: true }), 'Disabled']]);
   cells('btn-danger', [[B.clear(), 'Clear DTCs'], [ACU.btn({ label: 'Cancel', icon: 'x', cls: 'acu-btn--primary-width acu-btn--danger-text' }), 'Cancel scan · 240px'], [B.clear({ disabled: true }), 'Disabled']]);
-  cells('btn-icon', [[B.report({ iconOnly: true, cls: 'acu-btn--icon' }), '42px · below 1200px'], [B.pick(), 'Scan selection · 42px']]);
-  cells('btn-outline', [[B.close(true), '32px · in a title row'], [B.close(false), '42px · beside a field']]);
+  cells('btn-icon', [[B.report({ iconOnly: true, cls: 'acu-btn--icon' }), 'Generate report · below 1200px'], [B.pick(), 'Scan selection'], [B.close(false), 'Close search · beside the field']]);
+  // Sizes apply to every variant: M 42px is the default, S 32px for compact rows (a 26px title row)
+  cells('btn-size-m', [[ACU.btn({ label: 'Scan', variant: 'filled' }), 'Filled'], [B.report(), 'Secondary'], [B.close(false), 'Icon only · 42×42']]);
+  cells('btn-size-s', [[ACU.btn({ label: 'Scan', variant: 'filled', cls: 'acu-btn--s' }), 'Filled'], [B.report({ cls: 'acu-btn--s' }), 'Secondary'], [B.close(true), 'Icon only · 32×32 · search title row']]);
 
   /* Scan control and its menu (shown open, as after a click on the icon button) */
   function scanControl(label) { return '<span class="acu-scan-control">' + B.scan({ label: label }) + B.pick() + '</span>'; }
@@ -110,7 +112,7 @@
     ['Filled', [ACU.btn({ label: 'Scan', variant: 'filled' })], [hover(ACU.btn({ label: 'Scan', variant: 'filled' }), 'bg-brand-hovered'), 'bg-brand-hovered'], null, null, [ACU.btn({ label: 'Scan', variant: 'filled', disabled: true }), 'disabled tokens']],
     ['Secondary', [B.report()], [hover(B.report(), 'elevation-raised-hovered'), 'elevation-raised-hovered'], null, null, [B.report({ disabled: true }), 'disabled tokens']],
     ['Danger text', [B.clear()], [hover(B.clear(), 'elevation-raised-hovered'), 'elevation-raised-hovered'], null, null, [B.clear({ disabled: true }), 'disabled tokens']],
-    ['Outlined icon', [B.close(false)], [hover(B.close(false), 'bg-hovered'), 'bg-hovered'], null, null, [B.close(false, { disabled: true }), 'disabled tokens']],
+    ['Icon only', [B.close(false)], [hover(B.close(false), 'elevation-raised-hovered'), 'elevation-raised-hovered'], null, null, [B.close(false, { disabled: true }), 'disabled tokens']],
   ]);
   var sc = slot('states-chips');
   if (sc) sc.innerHTML = matrix(['Default', 'Hover', 'Disabled', 'Selected', 'Selected · disabled'], [

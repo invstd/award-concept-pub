@@ -17938,23 +17938,16 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-btn--primary-width {
     width: 240px;
   }
+  .acu-btn--s {
+    height: 32px;
+    padding: 0 12px;
+  }
   .acu-btn--icon {
     width: 42px;
     padding: 0;
   }
-  .acu-btn--outline {
-    background: transparent;
-  }
-  .acu-btn--outline:hover:not(:disabled):not([aria-disabled="true"]) {
-    background: var(--ac-bg-hovered);
-  }
-  .acu-btn--outline .ac-icon {
-    color: var(--ac-icon-default);
-  }
-  .acu-btn--icon-sm {
+  .acu-btn--icon.acu-btn--s {
     width: 32px;
-    height: 32px;
-    padding: 0;
   }
   .acu-btn--block {
     width: 100%;
@@ -18899,7 +18892,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     height: 26px;
     margin-bottom: 4px;
   }
-  .acu-search-head .acu-btn--icon-sm {
+  .acu-search-head .acu-btn--s {
     margin-block: -3px;
   }
   .acu-search-row {
