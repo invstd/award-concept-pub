@@ -43,7 +43,6 @@
   /* Chips, badges, tabs */
   cells('chip-filter', [[ACU.chip({ label: 'Group' }), 'Default'], [ACU.chip({ label: 'Group', selected: true }), 'Selected'], [ACU.chip({ label: 'Only errors', disabled: true }), 'Disabled'], [ACU.chip({ label: 'Group', selected: true, disabled: true }), 'Selected · disabled']]);
   cells('chip-select', [[ACU.selectChip({ label: 'Scan order' }), 'Default · opens a menu'], [ACU.selectChip({ label: 'Scan order', disabled: true }), 'Disabled']]);
-  cells('chip-badge', [['<span class="acu-badge">In progress</span>', 'Status']]);
   function count(n, kind) { return '<span class="ac-status"><span class="ac-dtc-count acu-count ac-dtc-count--' + kind + '">' + n + '</span></span>'; }
   cells('chip-count', [[count(2, 'active'), 'Active · 1 digit, 24×24'], [count(12, 'pending'), 'Pending · 2 digits hug'], [count(128, 'stored'), 'Stored · 3 digits']]);
   function box(n, kind, label) { return '<div class="ac-dtc-box acu-count-box ac-dtc-box--' + kind + ' acu-ds__count-box"><span class="ac-headline-s">' + n + '</span><span class="ac-body-s">' + label + '</span></div>'; }

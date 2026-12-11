@@ -18107,19 +18107,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     height: 16px;
     color: var(--ac-icon-brand);
   }
-  .acu-badge {
-    display: inline-flex;
-    align-items: center;
-    height: 16px;
-    padding: 0 5px;
-    border: 1px solid var(--ac-border-information);
-    border-radius: 6px;
-    color: var(--ac-text-information);
-    font-family: "Work Sans";
-    font-size: 12px;
-    line-height: 16px;
-    white-space: nowrap;
-  }
   .acu-search {
     display: flex;
     align-items: center;
