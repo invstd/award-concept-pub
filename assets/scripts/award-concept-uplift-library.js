@@ -48,10 +48,9 @@
   cells('chip-count', [[count(2, 'active'), 'Active · 1 digit, 24×24'], [count(12, 'pending'), 'Pending · 2 digits hug'], [count(128, 'stored'), 'Stored · 3 digits']]);
   function box(n, kind, label) { return '<div class="ac-dtc-box acu-count-box ac-dtc-box--' + kind + ' acu-ds__count-box"><span class="ac-headline-s">' + n + '</span><span class="ac-body-s">' + label + '</span></div>'; }
   cells('chip-count-box', [[box(1, 'active', 'Active'), 'Active'], [box(1, 'pending', 'Pending'), 'Pending'], [box(0, 'stored', 'Stored'), 'Stored']]);
-  cells('chip-tabs', [
-    ['<div class="ac-segmented acu-tabs"><button type="button" class="ac-segmented__opt is-selected">ECU</button><button type="button" class="ac-segmented__opt">DTC</button></div>', 'In a pane'],
-    ['<div class="ac-segmented acu-tabs"><button type="button" class="ac-segmented__opt">Vehicle tasks</button><button type="button" class="ac-segmented__opt is-selected">Systems</button></div>', 'Between panes'],
-  ]);
+  // One component; width is the only option: default hugs its labels, fill (ac-segmented--fill) shares the full width
+  cells('chip-tabs', [['<div class="ac-segmented acu-tabs"><button type="button" class="ac-segmented__opt is-selected">ECU</button><button type="button" class="ac-segmented__opt">DTC</button></div>', 'Default · as wide as its labels · ECU / DTC in the scan pane']]);
+  cells('chip-tabs-fill', [['<div class="ac-segmented ac-segmented--fill acu-tabs"><button type="button" class="ac-segmented__opt">Vehicle tasks</button><button type="button" class="ac-segmented__opt is-selected">Systems</button></div>', 'Fill · tabs share the full width · Vehicle tasks / Systems below 840px', 'acu-ds__cell--full']]);
 
   /* Checkbox, spinner, toggle */
   cells('checkbox', [[ACU.checkbox({}), 'Unchecked'], [ACU.checkbox({ checked: true }), 'Checked'], [ACU.checkbox({ checked: true, disabled: true }), 'Checked · disabled while scanning']]);
