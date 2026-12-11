@@ -159,6 +159,26 @@
   if (dt) dt.innerHTML = '<div class="acu-lib__trow acu-lib__thead"><span>Change</span><span>Prototype</span><span>Figma</span><span>Decision</span></div>' +
     decisions.map(function (d) { return '<div class="acu-lib__trow"><span class="ac-label-m">' + esc(d[0]) + '</span><span class="ac-body-s ac-text-subtle">' + esc(d[1]) + '</span><span class="ac-body-s">' + esc(d[2]) + '</span><span class="ac-body-s" style="color:var(--ac-text-success)">' + esc(d[3]) + '</span></div>'; }).join('');
 
+  /* App bar theme switch (this page only): the same setting as Settings › Appearance, stored in the demo state */
+  var themeSwitch = document.querySelector('[data-acu-theme-switch]');
+  if (themeSwitch) {
+    var paintTheme = function () {
+      var cur = document.documentElement.getAttribute('data-ac-theme') === 'light' ? 'light' : 'dark';
+      themeSwitch.querySelectorAll('[data-theme-set]').forEach(function (b) {
+        var on = b.getAttribute('data-theme-set') === cur;
+        b.classList.toggle('is-selected', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+    themeSwitch.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-theme-set]'); if (!b) return;
+      var v = b.getAttribute('data-theme-set');
+      if (AC.setState) AC.setState({ appearance: v });
+      document.documentElement.setAttribute('data-ac-theme', v);
+      paintTheme();
+    });
+    paintTheme();
+  }
+
   /* Sections: one at a time, picked from the contents (the #id in the address); below 1200px the contents are a mode */
   var ds = document.querySelector('[data-acu-ds]');
   if (!ds) return;
