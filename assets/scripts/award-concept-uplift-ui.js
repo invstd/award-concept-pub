@@ -59,13 +59,13 @@
     '</' + tag + '>';
   }
 
-  // Figma pictogram/scan (96px), gradient from --acu-picto-from to --acu-picto-to
+  // Figma pictogram/scan (96px), gradient from --ac-border-information to --acu-picto-to
   var pictoN = 0;
   function picto() {
     var id = 'acu-picto-' + (++pictoN);
     return '<span class="acu-picto" aria-hidden="true"><svg viewBox="0 0 95.4725 95.4725" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-      '<defs><linearGradient id="' + id + 'a" x1="15.48" y1="8.48" x2="82.48" y2="93.98" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--acu-picto-from)"/><stop offset="1" style="stop-color:var(--acu-picto-to)"/></linearGradient>' +
-      '<linearGradient id="' + id + 'b" x1="26.811" y1="21.4667" x2="57.4755" y2="54.5878" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--acu-picto-from)"/><stop offset="1" style="stop-color:var(--acu-picto-to)"/></linearGradient></defs>' +
+      '<defs><linearGradient id="' + id + 'a" x1="15.48" y1="8.48" x2="82.48" y2="93.98" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--ac-border-information)"/><stop offset="1" style="stop-color:var(--acu-picto-to)"/></linearGradient>' +
+      '<linearGradient id="' + id + 'b" x1="26.811" y1="21.4667" x2="57.4755" y2="54.5878" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--ac-border-information)"/><stop offset="1" style="stop-color:var(--acu-picto-to)"/></linearGradient></defs>' +
       '<path fill-rule="evenodd" clip-rule="evenodd" fill="url(#' + id + 'a)" d="M73.48 38.74C73.48 19.6 57.91 4 38.74 4C19.6 4 4 19.6 4 38.74C4 57.91 19.6 73.48 38.74 73.48C47.02 73.48 54.64 70.57 60.64 65.71L62.44 64.27L89.26 91.09C89.74 91.6 90.61 91.6 91.09 91.09C91.6 90.61 91.6 89.74 91.09 89.26L64.27 62.44L65.71 60.64C70.57 54.64 73.48 47.02 73.48 38.74ZM38.74 70.87C56.5 70.87 70.87 56.5 70.87 38.74C70.87 20.98 56.5 6.64 38.74 6.64C20.98 6.64 6.64 20.98 6.64 38.74C6.64 56.5 20.98 70.87 38.74 70.87Z"/>' +
       '<path fill="url(#' + id + 'b)" d="M37.06 57.43L27.16 40.96H24.64C23.44 40.96 22.48 40.06 22.48 38.95C22.48 37.84 23.44 36.91 24.64 36.91H28.45C29.23 36.91 29.95 37.33 30.34 37.96L36.79 48.67V21.49C36.79 20.56 37.45 19.75 38.41 19.54C39.37 19.3 40.39 19.69 40.87 20.5L50.77 36.97H53.29C54.49 36.97 55.48 37.87 55.48 38.98C55.48 40.09 54.49 40.99 53.29 40.99H49.48C48.7 40.99 47.98 40.6 47.59 39.97L41.14 29.26V56.44C41.14 57.37 40.48 58.18 39.52 58.39C38.2 58.66 37.45 58.09 37.06 57.43Z"/>' +
     '</svg></span>';

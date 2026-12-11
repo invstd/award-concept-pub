@@ -11,30 +11,6 @@
   function cell(html, caption, cls) { return '<div class="acu-ds__cell' + (cls ? ' ' + cls : '') + '"><div class="acu-ds__cell-body">' + html + '</div><span class="acu-ds__cap">' + esc(caption) + '</span></div>'; }
   function cells(name, list) { var s = slot(name); if (s) s.innerHTML = list.map(function (c) { return cell(c[0], c[1], c[2]); }).join(''); }
 
-  /* Tokens: the --acu-* aliases and what they point at */
-  var tokens = [
-    ['--acu-checkbox-border', '--ac-icon-subtle', 'Figma border/input #8BA0BE'],
-    ['--acu-checkbox-fill', '--ac-border-brand', 'Figma border/brand'],
-    ['--acu-checkbox-check', '--ac-text-warning-inverse', 'Figma #001732'],
-    ['--acu-progress-track', '--ac-elevation-overlay', 'Figma raw #102F5E → token #102E5E'],
-    ['--acu-progress-bar', '--ac-bg-brand', ''],
-    ['--acu-skeleton-highlight', '#2662B0', 'Figma autocom/blue/700 (new primitive) · light: --ac-elevation-sunken-hovered (soft neutral)'],
-    ['--acu-scan-stripe', '--ac-text-success', 'light: --ac-bg-success-bold'],
-    ['--acu-picto-from', '--ac-border-information', ''],
-    ['--acu-picto-to', '--ac-border-brand', 'light: --ac-border-success'],
-    ['--acu-spinner-ring', '--ac-border-default', ''],
-    ['--acu-spinner-arc', '--ac-icon-subtle', ''],
-    ['--acu-toggle-off', '--ac-elevation-sunken', 'Figma color/elevation/sunken'],
-    ['--acu-toggle-on', '--ac-bg-brand', 'Figma success-bold #3CD2A5 in dark; light: navy #001A3F, same as the checked checkbox'],
-    ['--acu-toggle-knob', '--ac-elevation-overlay', 'Figma color/elevation/overlay'],
-    ['--acu-banner-icon', '--ac-icon-information', 'light: --ac-bg-information-bold'],
-  ];
-  var tk = slot('tokens');
-  if (tk) tk.innerHTML = tokens.map(function (t) {
-    return '<div class="acu-lib__swatch"><span class="acu-lib__chip" style="background:var(' + t[0] + ')"></span>' +
-      '<span class="flex flex-col"><code>' + t[0] + '</code><span class="ac-body-s ac-text-subtle">' + esc(t[1] + (t[2] ? ' · ' + t[2] : '')) + '</span></span></div>';
-  }).join('');
-
   /* Buttons */
   var B = {
     scan: function (o) { return ACU.btn(Object.assign({ label: 'Scan all systems', variant: 'filled', cls: 'acu-btn--primary-width' }, o || {})); },
