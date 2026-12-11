@@ -18869,6 +18869,12 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     left: 0;
     bottom: 50px;
   }
+  @media (max-width: 599px) {
+    .acu-scan-menu {
+      left: auto;
+      right: 0;
+    }
+  }
   @media (min-width: 600px) {
     .acu-scan-control {
       flex: none;
