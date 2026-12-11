@@ -59,6 +59,7 @@
     item(ACU.selectChip({ label: 'Scan order', disabled: true }), 'select · disabled'),
     item('<span class="acu-badge">In progress</span>', 'badge'),
     item('<span class="ac-status"><span class="ac-dtc-count acu-count ac-dtc-count--active">2</span><span class="ac-dtc-count acu-count ac-dtc-count--pending">12</span><span class="ac-dtc-count acu-count ac-dtc-count--stored">128</span></span>', 'number badge · .acu-count (1 digit 24×24, more digits hug)'),
+    item('<div class="grid grid-cols-3 gap-3" style="width:340px;max-width:100%"><div class="ac-dtc-box acu-count-box ac-dtc-box--active"><span class="ac-headline-s">1</span><span class="ac-body-s">Active</span></div><div class="ac-dtc-box acu-count-box ac-dtc-box--pending"><span class="ac-headline-s">1</span><span class="ac-body-s">Pending</span></div><div class="ac-dtc-box acu-count-box ac-dtc-box--stored"><span class="ac-headline-s">0</span><span class="ac-body-s">Stored</span></div></div>', 'count card · .acu-count-box (Scan complete; no glow)'),
     item('<div class="ac-segmented acu-tabs"><button type="button" class="ac-segmented__opt is-selected">ECU</button><button type="button" class="ac-segmented__opt">DTC</button></div>', 'tabs · .acu-tabs (Work Sans 15/20, medium)'),
     item('<div class="ac-segmented acu-tabs"><a class="ac-segmented__opt" href="#chips">Vehicle tasks</a><a class="ac-segmented__opt is-selected" href="#chips">Systems</a></div>', 'tabs · page'),
   ].join('');

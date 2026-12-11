@@ -407,9 +407,9 @@
       row('Systems with trouble codes', '<span class="ac-text-subtle">' + Object.keys(withCodes).length + '</span>') +
       row('Total trouble codes', '<span class="ac-text-subtle">' + all.length + '</span>') + '</div>' +
       '<div class="grid grid-cols-3 gap-3">' +
-        '<div class="ac-dtc-box ac-dtc-box--active"><span class="ac-headline-s">' + c.ACTIVE + '</span><span class="ac-body-s">Active</span></div>' +
-        '<div class="ac-dtc-box ac-dtc-box--pending"><span class="ac-headline-s">' + c.PENDING + '</span><span class="ac-body-s">Pending</span></div>' +
-        '<div class="ac-dtc-box ac-dtc-box--stored"><span class="ac-headline-s">' + c.STORED + '</span><span class="ac-body-s">Stored</span></div>' +
+        '<div class="ac-dtc-box acu-count-box ac-dtc-box--active"><span class="ac-headline-s">' + c.ACTIVE + '</span><span class="ac-body-s">Active</span></div>' +
+        '<div class="ac-dtc-box acu-count-box ac-dtc-box--pending"><span class="ac-headline-s">' + c.PENDING + '</span><span class="ac-body-s">Pending</span></div>' +
+        '<div class="ac-dtc-box acu-count-box ac-dtc-box--stored"><span class="ac-headline-s">' + c.STORED + '</span><span class="ac-body-s">Stored</span></div>' +
       '</div>' + (failed ? '<p class="ac-body-s ac-text-subtle">*Additional trouble codes may exist in unscanned systems</p>' : '');
     return AC.dialog({ title: 'Scan complete', body: body, actions: [{ id: 'view', label: 'View result', variant: 'filled', block: true }], centerActions: true });
   }

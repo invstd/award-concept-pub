@@ -18034,6 +18034,9 @@ html[data-ac-theme="light"] .ac-app, html[data-ac-theme="light"] .ac-overlay, ht
     box-shadow: none;
     font-variant-numeric: tabular-nums;
   }
+  .acu-count-box.ac-dtc-box {
+    box-shadow: none;
+  }
   .acu-tabs .ac-segmented__opt {
     font-family: "Work Sans";
     font-size: 15px;
