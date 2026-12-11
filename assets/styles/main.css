@@ -19294,9 +19294,13 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     background: var(--ac-bg-selected);
     color: var(--ac-link-default);
   }
-  .acu-ds__link:focus-visible, .acu-ds__card:focus-visible, .acu-ds__page-link:focus-visible {
+  .acu-ds__link:focus-visible, .acu-ds__card:focus-visible {
     outline: 2px solid var(--ac-border-focus);
     outline-offset: -2px;
+  }
+  .acu-ds__page-link:focus-visible {
+    outline: 2px solid var(--ac-border-focus);
+    outline-offset: 4px;
   }
   .acu-ds__nav-empty {
     padding: 0 12px;
@@ -19773,29 +19777,30 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     background: var(--ac-elevation-raised-hovered);
   }
   .acu-ds__pager {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px 32px;
     margin-top: 16px;
   }
   .acu-ds__page-link {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 16px;
-    border-radius: 12px;
-    background: var(--ac-elevation-raised);
+    padding: 4px 0;
     text-decoration: none;
     color: var(--ac-text-default);
-    transition: background-color .15s ease;
+    border-radius: 6px;
   }
   .acu-ds__page-link:hover {
-    background: var(--ac-elevation-raised-hovered);
+    color: var(--ac-link-default);
+  }
+  .acu-ds__page-link:hover .ac-icon {
+    color: var(--ac-link-default);
   }
   .acu-ds__page-link.is-next {
     align-items: flex-end;
     text-align: right;
-    grid-column: 2;
+    margin-left: auto;
   }
   .acu-ds__page-title {
     display: flex;
@@ -19803,11 +19808,17 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     gap: 4px;
     font: 500 15px/20px "Work Sans";
   }
-  .acu-ds__page-title .ac-icon {
+  .acu-ds__page-link .acu-ds__page-title .ac-icon {
     width: 18px;
     height: 18px;
     color: var(--ac-icon-subtle);
     flex: none;
+  }
+  .acu-ds__page-link:not(.is-next) .ac-body-s {
+    padding-left: 22px;
+  }
+  .acu-ds__page-link.is-next .ac-body-s {
+    padding-right: 22px;
   }
   .acu-ds__diagrams {
     display: flex;
@@ -20042,10 +20053,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
       width: 32px;
     }
     .acu-ds__pager {
-      grid-template-columns: 1fr;
-    }
-    .acu-ds__page-link.is-next {
-      grid-column: 1;
+      flex-direction: column;
     }
   }
 }
