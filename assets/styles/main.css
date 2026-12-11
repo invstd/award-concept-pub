@@ -13876,6 +13876,7 @@
   --ac-bg-success-bold: #3CD2A5;
   --ac-bg-information: rgba(35, 200, 250, 0.12);
   --ac-bg-information-bold: #23C8FA;
+  --ac-bg-loading: #2662B0;
   --ac-backdrop: rgba(0, 23, 50, 0.9);
   --ac-border-default: rgba(236, 242, 249, 0.16);
   --ac-border-bold: #6F88AA;
@@ -13950,10 +13951,6 @@
   --ac-chart-4: #FF596C;
   --ac-chart-5: #7D8795;
   --ac-glow: 1;
-  --acu-skeleton-highlight: #2662B0;
-  --acu-scan-stripe: var(--ac-text-success);
-  --acu-picto-to: var(--ac-border-brand);
-  --acu-banner-icon: var(--ac-icon-information);
 }
 [data-theme="light"], [data-ac-theme="light"] .ac-app, [data-ac-theme="light"] .ac-overlay, [data-ac-theme="light"] .ac-bottom-nav {
   --ac-bg-brand: #001A3F;
@@ -13968,6 +13965,7 @@
   --ac-bg-success-bold: #3CD2A5;
   --ac-bg-information: #E4EFFF;
   --ac-bg-information-bold: #134E97;
+  --ac-bg-loading: #CFD5DC;
   --ac-backdrop: rgba(9, 33, 66, 0.49);
   --ac-border-default: rgba(9, 33, 66, 0.14);
   --ac-border-bold: #5E6A7A;
@@ -14029,10 +14027,6 @@
   --ac-chart-3: #649DEB;
   --ac-chart-4: #FF596C;
   --ac-glow: 0;
-  --acu-skeleton-highlight: var(--ac-elevation-sunken-hovered);
-  --acu-scan-stripe: var(--ac-bg-success-bold);
-  --acu-picto-to: var(--ac-border-success);
-  --acu-banner-icon: var(--ac-bg-information-bold);
 }
 .ac-light-only {
   display: none;
@@ -18447,9 +18441,9 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-car__stripe {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, var(--acu-scan-stripe) 40.131%, var(--acu-scan-stripe) 50%, var(--acu-scan-stripe) 60.622%);
+    background: linear-gradient(to top, var(--ac-bg-success-bold) 40.131%, var(--ac-bg-success-bold) 50%, var(--ac-bg-success-bold) 60.622%);
     @supports (color: color-mix(in lab, red, red)) {
-      background: linear-gradient(to top, color-mix(in srgb, var(--acu-scan-stripe) 0%, transparent) 40.131%, color-mix(in srgb, var(--acu-scan-stripe) 90%, transparent) 50%, color-mix(in srgb, var(--acu-scan-stripe) 0%, transparent) 60.622%);
+      background: linear-gradient(to top, color-mix(in srgb, var(--ac-bg-success-bold) 0%, transparent) 40.131%, color-mix(in srgb, var(--ac-bg-success-bold) 90%, transparent) 50%, color-mix(in srgb, var(--ac-bg-success-bold) 0%, transparent) 60.622%);
     }
     transform: translateY(-42.873%);
   }
@@ -18607,7 +18601,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     width: 18px;
     height: 18px;
     flex: none;
-    color: var(--acu-banner-icon);
+    color: var(--ac-icon-information);
   }
   .acu-dtc-empty {
     flex: 1 0 auto;
@@ -18678,7 +18672,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     position: absolute;
     inset: 0;
     border-radius: 6px;
-    background: var(--acu-skeleton-highlight);
+    background: var(--ac-bg-loading);
     opacity: 0;
     animation: acu-skeleton-flash 4.9s linear infinite;
     animation-delay: inherit;
@@ -19692,9 +19686,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     line-height: 16px;
     color: var(--ac-text-subtle);
   }
-  .acu-ds code.acu-ds__tname {
-    color: var(--ac-text-default);
-  }
   .acu-ds__tval {
     display: flex;
     align-items: flex-start;
@@ -19704,13 +19695,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-ds__chip-s {
     width: 24px;
     height: 24px;
-  }
-  .acu-ds__tlabel {
-    display: none;
-    font-family: "Work Sans";
-    font-size: 12px;
-    line-height: 16px;
-    color: var(--ac-text-subtle);
   }
   .acu-ds__swatches {
     display: grid;
@@ -20086,9 +20070,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     }
     .acu-ds__tthead {
       display: none;
-    }
-    .acu-ds__tlabel {
-      display: block;
     }
   }
   @media (max-width: 599px) {
