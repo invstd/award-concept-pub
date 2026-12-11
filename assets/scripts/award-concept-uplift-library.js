@@ -79,6 +79,23 @@
     ['<div class="acu-dtc-live">' + (entry ? '<div class="acu-dtc-list">' + AC.dtcItemHtml(entry) + '</div>' : '') + ACU.skeletons(5) + '</div>', 'Scanning · cards replace skeletons', 'acu-ds__cell--field'],
   ]);
 
+  /* Status chip (C-17): the shared staging renderer for trouble codes, the small chip for other states */
+  cells('status-dtc', ['Active', 'Pending', 'Stored'].map(function (st) { return [AC.statusChip(st), st + (st === 'Active' ? ' · danger' : st === 'Pending' ? ' · warning' : ' · neutral')]; }));
+  cells('status-other', [
+    ['<span class="ac-chip ac-chip--small ac-chip--info">In progress</span>', 'Info · session, VCI Ready'],
+    ['<span class="ac-chip ac-chip--small ac-chip--success">Good</span>', 'Success · Good, Completed'],
+  ]);
+
+  /* DTC card (C-16): one card per status, then default and hover */
+  if (entry) {
+    var withStatus = function (st) { return { dtc: Object.assign({}, entry.dtc, { status: st }), system: entry.system }; };
+    cells('dtc-status', ['Active', 'Pending', 'Stored'].map(function (st) { return [AC.dtcItemHtml(withStatus(st)), st]; }));
+    cells('dtc-state', [
+      [AC.dtcItemHtml(withStatus('Active')), 'Default'],
+      [AC.dtcItemHtml(withStatus('Active')).replace('class="ac-dtc-item ', 'style="background:var(--ac-elevation-raised-hovered)" class="ac-dtc-item '), 'Hover · elevation-raised-hovered'],
+    ]);
+  }
+
   /* Search results (shared renderer AC.functionSearchHtml) */
   cells('search', [
     ['<div class="acu-lib__search-frame ac-scroll acu-search-results">' + AC.functionSearchHtml('brake', []) + '</div>', 'Results for “brake”', 'acu-ds__cell--field'],
