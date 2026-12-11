@@ -95,6 +95,19 @@
       (meta ? '<div class="acu-progress__meta">' + meta + '</div>' : '') + '</div>';
   }
 
+  // × in any search field: empty it and keep focus. A page that does more (Diagnostics also resets its
+  // category filters) handles the click first and calls preventDefault.
+  document.addEventListener('click', function (e) {
+    var x = e.target.closest('.acu-search__clear');
+    if (!x || e.defaultPrevented) return;
+    var input = x.closest('.acu-search').querySelector('input');
+    if (!input || input.readOnly) return;
+    e.preventDefault();
+    input.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.focus();
+  });
+
   window.ACU = {
     btn: btn, chip: chip, selectChip: selectChip, checkbox: checkbox, toggle: toggle, spinner: spinner, systemRow: systemRow,
     picto: picto, banner: banner, dtcEmpty: dtcEmpty, skeletons: skeletons, progress: progress,
