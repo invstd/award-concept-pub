@@ -544,7 +544,8 @@
    * Inside the Canvas (AC.embedded: a fresh demo, nothing saved), ?state= sets the page up in one
    * step of the scan flow and holds it there, so the board can show each step side by side
    * (studio.config.json → canvas.axes.state). Loop animations (spinner, skeleton ripple) keep running.
-   *   initial | selection | preconditions | preparing | scanning | done
+   *   initial | selection | preconditions | preparing | scanning | complete | done
+   * complete = the results with the "Scan complete" dialog open; done = the results after it.
    */
   var frozen = AC.embedded ? new URLSearchParams(location.search).get('state') : null;
   if (frozen === 'selection') {
@@ -558,8 +559,9 @@
     AC.setState({ session: true });
     run = { phase: frozen, order: order, index: doneCount, done: done, t0: Date.now(), last: doneCount ? order[doneCount - 1] : null };
     ui.view = 'dtc'; // same as a live scan: phones open on the DTC tab
-  } else if (frozen === 'done') {
+  } else if (frozen === 'complete' || frozen === 'done') {
     AC.setState({ session: true, scan: { status: 'done', only: null, cleared: false } });
   }
   render();
+  if (frozen === 'complete') scanComplete();
 })();
