@@ -19513,7 +19513,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     width: 412px;
   }
   .acu-ds__scells.is-list .acu-ds__cell-body {
-    display: block;
+    display: flex;
   }
   .acu-ds__inline-link {
     color: var(--ac-link-default);
