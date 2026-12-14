@@ -226,8 +226,8 @@
         var v = vehicles[sel];
         appbar.className = 'ac-appbar' + (UP ? ' ac-appbar--uplift' : '');
         appbar.innerHTML = '<div>' + (UP
-            // uplift: the library's icon-only button (C-05), size S like Details on the right
-            ? ACU.btn({ label: 'Back', icon: 'arrow-back', iconOnly: true, href: GARAGE_URL, cls: 'acu-btn--icon acu-btn--s', attrs: 'data-garage-back' })
+            // uplift: the library's icon-only button (C-05), size M
+            ? ACU.btn({ label: 'Back', icon: 'arrow-back', iconOnly: true, href: GARAGE_URL, cls: 'acu-btn--icon', attrs: 'data-garage-back' })
             : '<a class="ac-icon-btn" href="' + GARAGE_URL + '" aria-label="Back" data-garage-back>' + icon('arrow-back', 'w-5 h-5') + '</a>') + '</div>' +
           '<div class="ac-appbar__center"><span class="ac-appbar__title">' + esc(v.detailTitle) + '</span><span class="ac-appbar__subtitle ac-body-s">' + v.meta.map(esc).join(' · ') + '</span></div>' +
           '<div class="ac-appbar__right">' + (UP
