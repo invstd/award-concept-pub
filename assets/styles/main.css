@@ -20566,6 +20566,9 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     text-align: left;
     color: var(--ac-text-default);
   }
+  .acu-detail-row + .acu-detail-row {
+    border-top: 1px solid var(--ac-border-default);
+  }
   .acu-detail-row__label {
     color: var(--ac-text-subtle);
     flex: none;
