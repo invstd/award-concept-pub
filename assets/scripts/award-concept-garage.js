@@ -192,7 +192,7 @@
     }
     function upVehicle(v) {
       var first = v.index === 0, last = new Date(v.date.getTime() + 18 * 6e4);
-      var vrm = first ? G.firstDetail.meta[0] : (v.vrm || ''), car = document.querySelector('#ac-car-src'), dir = AC.assets + 'images/award-concept/car/';
+      var vrm = first ? G.firstDetail.meta[0] : (v.vrm || ''), dir = AC.assets + 'images/award-concept/car/';
       var rows = [[], [], []];
       if (v.vin) rows[0].push({ label: 'VIN', value: esc(v.vin), action: 'copy', attrs: 'data-copy-vin' });
       rows[0].push({ label: 'Registration number', value: esc(vrm || '–'), action: 'edit', attrs: 'data-edit-vrm' }, { label: 'Mileage (last read)', value: '101010' });
@@ -201,7 +201,8 @@
       rows[2] = [{ label: 'Last seen', value: last.getDate() + ' ' + MONTHS[last.getMonth()] + ' ' + last.getFullYear() + ' - ' + hm(last) }, { label: 'Last worked by', value: esc(G.technician) }];
       return ACU.vehicleCard({
         status: upMileage(v), lastSeen: dm(last) + ', ' + hm(last),
-        car: first ? { dark: dir + 'bmw-3-series-2019-dark.webp', light: dir + 'bmw-3-series-2019-light.webp', alt: v.detailTitle } : { svg: car ? car.innerHTML : '' },
+        // for now every vehicle shows the one car render we have (the demo BMW), in both themes
+        car: { dark: dir + 'bmw-3-series-2019-dark.webp', light: dir + 'bmw-3-series-2019-light.webp', alt: v.detailTitle },
       }) + ACU.detailList(rows);
     }
     function upDetail() {
