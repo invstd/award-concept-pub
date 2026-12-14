@@ -23,10 +23,10 @@
       (o.iconOnly ? ' aria-label="' + esc(o.label) + '"' : '') + attrs(o.attrs) + '>' + inner + '</button>';
   }
 
-  // Filter chip (Group / Only errors). selected shows the check.
+  // Filter chip (Group / Only errors). selected shows the check; o.count adds a number badge (Garage documents).
   function chip(o) {
     return '<button type="button" class="acu-chip' + (o.selected ? ' is-selected' : '') + '"' + (o.disabled ? ' disabled' : '') + attrs(o.attrs) + '>' +
-      (o.selected ? icon('check-simple') : '') + esc(o.label) + '</button>';
+      (o.selected ? icon('check-simple') : '') + esc(o.label) + (o.count != null ? count(o.count, 'stored') : '') + '</button>';
   }
   // Select chip (Scan order ▾)
   function selectChip(o) {
@@ -205,6 +205,83 @@
       (meta ? '<div class="acu-progress__meta">' + meta + '</div>' : '') + '</div>';
   }
 
+  /* ---------- Garage parts (C-09 vehicle card, C-22 – C-25, C-07 field) ---------- */
+
+  // Car image (C-09). o: { dark, light, alt } = the per-theme renders; o.svg = illustration markup for a vehicle
+  // without a render. No sweep: the Garage shows a vehicle at rest.
+  function car(o) {
+    if (!o.dark) return '<div class="acu-car acu-car--illustration">' + (o.svg || '') + '</div>';
+    return '<div class="acu-car"><img class="acu-car__img ac-dark-only" src="' + o.dark + '" alt="' + esc(o.alt || '') + '" decoding="async">' +
+      '<img class="acu-car__img ac-light-only" src="' + o.light + '" alt="' + esc(o.alt || '') + '" decoding="async"></div>';
+  }
+  // Vehicle card at rest (C-09): status row (o.chips left, o.value { icon, text } right), car, "Last seen" footer.
+  // The Diagnostics card (with session row and sweep) is the Nunjucks twin acu.vehicleCard().
+  function vehicleCard(o) {
+    return '<div class="acu-vehicle-card">' +
+      '<div class="acu-vehicle-card__status"><div class="acu-vehicle-card__chips">' + (o.chips || '') + '</div>' +
+        (o.value ? '<span class="acu-vehicle-card__value">' + icon(o.value.icon) + esc(o.value.text) + '</span>' : '') + '</div>' +
+      '<div class="acu-vehicle-card__image">' + car(o.car) + '</div>' +
+      '<div class="acu-vehicle-card__footer"><span class="acu-last-seen">' + icon('history') + '<span>Last seen: ' + esc(o.lastSeen) + '</span></span></div>' +
+    '</div>';
+  }
+
+  // Vehicle list item (C-22). o: { title, subtitle, when, selected, attrs }
+  function vehicleItem(o) {
+    return '<button type="button" class="acu-vehicle-item' + (o.selected ? ' is-selected' : '') + '"' + (o.selected ? ' aria-current="true"' : '') + attrs(o.attrs) + '>' +
+      '<img class="acu-vehicle-item__img" src="' + AC.assets + 'images/award-concept/vehicle-silhouette.svg" alt="" width="40" height="40">' +
+      '<span class="acu-vehicle-item__text"><span class="acu-vehicle-item__title">' + esc(o.title) + '</span><span class="acu-vehicle-item__sub">' + esc(o.subtitle) + '</span></span>' +
+      '<span class="acu-vehicle-item__when">' + esc(o.when) + '</span></button>';
+  }
+
+  // Session card (C-23). o: { title, summary, open, facts [[label, value]], date, events [{ time, icon, name, status }],
+  // actions (html), attrs (on the summary button) }
+  function sessionCard(o) {
+    return '<article class="acu-session-card' + (o.open ? ' is-open' : '') + '">' +
+      '<button type="button" class="acu-session-card__summary" aria-expanded="' + !!o.open + '"' + attrs(o.attrs) + '>' +
+        '<span class="acu-session-card__head"><span class="acu-session-card__title">' + esc(o.title) + '</span><span class="acu-session-card__sub">' + o.summary + '</span></span>' +
+        icon('chevron-down', 'acu-session-card__chevron') + '</button>' +
+      (o.open ? '<div class="acu-session-card__body">' +
+        '<p class="acu-session-card__facts">' + o.facts.map(function (f) { return '<span>' + esc(f[0]) + ' <strong>' + esc(f[1]) + '</strong></span>'; }).join('') + '</p>' +
+        '<p class="acu-session-card__date">' + esc(o.date) + '</p>' +
+        '<ul class="acu-session-card__events">' + o.events.map(function (e) {
+          return '<li class="acu-event"><time class="acu-event__time">' + esc(e.time) + '</time>' + icon(e.icon, 'acu-event__icon') +
+            '<span class="acu-event__name">' + esc(e.name) + '</span>' + statusChip('success', e.status) + '</li>';
+        }).join('') + '</ul>' +
+        '<div class="acu-session-card__actions">' + o.actions + '</div>' +
+      '</div>' : '') + '</article>';
+  }
+
+  // Document card (C-24). o: { kind (chip label), name, date, attrs }
+  function docCard(o) {
+    return '<button type="button" class="acu-doc-card"' + attrs(o.attrs) + '>' +
+      '<span class="acu-doc-card__preview">' + statusChip('neutral', o.kind) + icon('contract') + '</span>' +
+      '<span class="acu-doc-card__text"><span class="acu-doc-card__name">' + esc(o.name) + '</span><span class="acu-doc-card__date">' + esc(o.date) + '</span></span></button>';
+  }
+
+  // Detail list (C-25): label / value rows in groups 24px apart. groups = [[row, …], …];
+  // row: { label, value (html), action: 'edit' (the row is a button) | 'copy' (S icon button before the value), attrs }
+  function detailList(groups) {
+    return '<div class="acu-detail-list">' + groups.map(function (rows) {
+      return '<section class="acu-detail-list__group">' + rows.map(function (r) {
+        var key = '<span class="acu-detail-row__label">' + esc(r.label) + '</span>';
+        if (r.action === 'edit') {
+          return '<button type="button" class="acu-detail-row acu-detail-row--edit"' + attrs(r.attrs) + '>' + key +
+            '<span class="acu-detail-row__value">' + r.value + icon('edit', 'acu-detail-row__edit') + '</span></button>';
+        }
+        return '<div class="acu-detail-row">' + key + '<span class="acu-detail-row__value">' +
+          (r.action === 'copy' ? btn({ label: 'Copy ' + r.label, icon: 'content_copy', iconOnly: true, variant: 'ghost', cls: 'acu-btn--icon acu-btn--s', attrs: r.attrs }) : '') +
+          r.value + '</span></div>';
+      }).join('') + '</section>';
+    }).join('') + '</div>';
+  }
+
+  // Input field (C-07): label, D-34 input, error message under it. o: { label, value, error (message), invalid, attrs }
+  function field(o) {
+    return '<label class="acu-field"><span class="acu-field__label">' + esc(o.label) + '</span>' +
+      '<input class="acu-input"' + (o.value != null ? ' value="' + esc(o.value) + '"' : '') + (o.invalid ? ' aria-invalid="true"' : '') + ' autocomplete="off"' + attrs(o.attrs) + '>' +
+      '<span class="acu-field__error"' + (o.invalid ? '' : ' hidden') + '>' + icon('error') + '<span>' + esc(o.error || '') + '</span></span></label>';
+  }
+
   // × in any search field: empty it and keep focus. A page that does more (Diagnostics also resets its
   // category filters) handles the click first and calls preventDefault.
   document.addEventListener('click', function (e) {
@@ -224,5 +301,6 @@
     statusChip: statusChip, title: title, colHead: colHead, tabs: tabs, menu: menu, scanControl: scanControl,
     count: count, countBox: countBox, status: status,
     filterContext: filterContext, empty: empty, loading: loading, checklist: checklist, checkStatus: checkStatus,
+    car: car, vehicleCard: vehicleCard, vehicleItem: vehicleItem, sessionCard: sessionCard, docCard: docCard, detailList: detailList, field: field,
   };
 })();

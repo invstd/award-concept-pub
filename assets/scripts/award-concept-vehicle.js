@@ -31,7 +31,7 @@
     }
     if (params.get('saved') === '1') {
       history.replaceState(null, '', location.pathname);
-      AC.snackbar('Vehicle session saved', 'View in garage', AC.base + 'garage/');
+      AC.snackbar('Vehicle session saved', 'View in garage', AC.garageUrl());
     }
     var form = qc.querySelector('[data-qc-search]');
     var input = qc.querySelector('[data-qc-input]');
@@ -68,7 +68,7 @@
       AC.dialog({ title: 'Resume recent session?', body: body, wide: true }).then(function (v) {
         if (v === 'resume') unableToResume();
         if (v === 'new') location.href = AC.base + 'vehicle-selection/?vin=1';
-        if (v === 'all') location.href = AC.base + 'garage/';
+        if (v === 'all') location.href = AC.garageUrl();
       });
     }
 

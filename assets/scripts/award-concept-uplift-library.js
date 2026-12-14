@@ -109,6 +109,40 @@
   cells('filter-context', [[ACU.filterContext({ label: fg.short, count: 2, total: 5 }), 'A category is open · the chip clears it']]);
   cells('empty-state', [[ACU.empty({ icon: 'check-outline', title: 'No trouble codes', text: 'No trouble codes were found.', cls: 'py-16' }), 'DTC pane after a scan with no codes', 'acu-ds__cell--field']]);
 
+  /* Field with label (C-07) */
+  var vrmError = 'Enter a valid registration number.';
+  cells('field', [
+    [ACU.field({ label: 'VRM', value: 'ABC123', error: vrmError }), 'Default', 'acu-ds__cell--field'],
+    [ACU.field({ label: 'VRM', value: 'AB1', error: vrmError, invalid: true }), 'Error · message under the field', 'acu-ds__cell--field'],
+  ]);
+
+  /* Garage parts (C-09 at rest, C-22 – C-25), with the Garage demo data */
+  var GD = D.garage, carDir = AC.assets + 'images/award-concept/car/';
+  cells('vehicle-card-garage', [['<div class="acu-lib__card-frame">' + ACU.vehicleCard({ value: { icon: 'road', text: GD.mileage }, lastSeen: '13 Dec, 10:43',
+    car: { dark: carDir + 'bmw-3-series-2019-dark.webp', light: carDir + 'bmw-3-series-2019-light.webp', alt: GD.firstDetail.title } }) + '</div>', 'At rest · mileage instead of the battery, no chips']]);
+  var gv = GD.vehicles;
+  cells('vehicle-item', [
+    [ACU.vehicleItem({ title: gv[1].title, subtitle: 'Vehicle ID missing · ' + gv[1].engine, when: '3 Dec' }), 'Default'],
+    [ACU.vehicleItem({ title: gv[0].title, subtitle: gv[0].vrm + ' · ' + gv[0].engine, when: 'Yesterday', selected: true }), 'Selected · the vehicle open beside the list'],
+  ]);
+  var sessionEvents = GD.events.map(function (e, i) { return { time: '10:' + (41 - i * 4), icon: e.icon, name: e.name, status: 'Finished' }; });
+  function sessionCard(open) {
+    return ACU.sessionCard({ title: 'Session #1', open: open, summary: '<strong>Last activity:</strong> 13 Dec, 10:43 · ' + GD.events.length + ' activities',
+      facts: [['Created:', '13 Dec'], ['Last worked by:', GD.technician]], date: '13 Dec', events: sessionEvents,
+      actions: ACU.btn({ label: 'Delete session', icon: 'trash', iconOnly: true, cls: 'acu-btn--icon' }) + '<span class="acu-session-card__end">' +
+        ACU.btn({ label: 'Generate report', icon: 'reports' }) + ACU.btn({ label: 'Resume session', variant: 'filled' }) + '</span>' });
+  }
+  cells('session-card', [[sessionCard(false), 'Closed'], [sessionCard(true), 'Open · events, then the session’s actions']]);
+  cells('doc-filters', [[[['All', 3, true], ['Reports', 3], ['Photos', 0]].map(function (c) { return ACU.chip({ label: c[0], count: c[1], selected: c[2] }); }).join(' '), 'Filter chips with a number badge']]);
+  cells('doc-card', [
+    [ACU.docCard({ kind: 'Report', name: 'Unknown', date: GD.documents[0].date }), 'Report'],
+    [ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'info'), 'No VIN · banner in place of the list'],
+  ]);
+  cells('detail-list', [[ACU.detailList([
+    [{ label: 'VIN', value: 'WVGZZZCT5SW415379', action: 'copy' }, { label: 'Registration number', value: 'ABC123', action: 'edit' }, { label: 'Mileage (last read)', value: '101010' }],
+    [{ label: 'Brand', value: 'BMW (Demo)' }, { label: 'Model', value: 'A4' }],
+  ]), 'Copy · edit · plain rows, groups 24px apart']]);
+
   /* Loading and check list (C-21), as they sit in their dialogs */
   cells('loading', [['<div class="acu-ds__frame-dialog">' + ACU.loading('Clearing trouble codes ...', 'py-4') + '</div>', 'Clearing trouble codes']]);
   var checks = ACU.checklist([{ icon: 'wifi', label: 'Internet Connection' }, { icon: 'signal', label: 'VCI Link' }, { icon: 'car', label: 'Vehicle selection' }]);

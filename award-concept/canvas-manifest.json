@@ -49,6 +49,12 @@
       "route": "/award-concept/fraud-detection/"
     },
     {
+      "id": "garage-uplift",
+      "label": "Garage",
+      "group": "Vehicle",
+      "route": "/award-concept/garage-uplift/"
+    },
+    {
       "id": "garage",
       "label": "Garage",
       "group": "Start",

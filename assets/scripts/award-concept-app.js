@@ -42,24 +42,31 @@
     state = {};
   }
 
-  /* ---------- Which Diagnostics is "home": the uplift or the mirror ----------
-   * Opening /diagnostics-uplift/… makes the uplift home; opening /diagnostics/… makes the mirror home.
-   * Every link or redirect to Diagnostics (back arrows on ECU, task and report pages, the drawer and tab bar
-   * item, the vehicle name, redirects after choosing a vehicle) then leads to that version, so the uplift is
-   * never left by accident. */
+  /* ---------- Which version is "home": the uplift or the mirror ----------
+   * Pages with an uplift twin: Diagnostics (/diagnostics-uplift/) and Garage (/garage-uplift/). Opening an uplift
+   * page makes the uplift home; opening the mirror's /diagnostics/ or /garage/ makes the mirror home (one setting
+   * for both pairs: the reader picks a version, not a page). Every link or redirect to those pages (back arrows on
+   * ECU, task and report pages, the drawer and tab bar items, the vehicle name, snackbars, redirects after
+   * choosing a vehicle) then leads to that version, so the uplift is never left by accident. */
   var DIAG_OLD = BASE + 'diagnostics/', DIAG_UP = BASE + 'diagnostics-uplift/';
+  var GARAGE_OLD = BASE + 'garage/', GARAGE_UP = BASE + 'garage-uplift/';
   if (!EMBEDDED) {
     var here = location.pathname;
-    if (here.indexOf(DIAG_UP) === 0) setState({ diagHome: 'uplift' });
-    else if (here.indexOf(DIAG_OLD) === 0) setState({ diagHome: 'mirror' });
+    if (here.indexOf(DIAG_UP) === 0 || here.indexOf(GARAGE_UP) === 0) setState({ diagHome: 'uplift' });
+    else if (here.indexOf(DIAG_OLD) === 0 || here.indexOf(GARAGE_OLD) === 0) setState({ diagHome: 'mirror' });
   }
   function diagUrl(sub) { return (state.diagHome === 'uplift' ? DIAG_UP : DIAG_OLD) + (sub || ''); }
-  // An href to the mirror's Diagnostics, mapped to the home version (null when it is not one)
+  function garageUrl(query) { return (state.diagHome === 'uplift' ? GARAGE_UP : GARAGE_OLD) + (query || ''); }
+  // An href to a mirror page that has an uplift twin, mapped to the home version (null when it is not one)
   function homeDiagHref(href) {
-    if (state.diagHome !== 'uplift' || !href || href.indexOf(DIAG_OLD) !== 0) return null;
-    var rest = href.slice(DIAG_OLD.length), path = rest.split(/[?#]/)[0];
-    if (path !== '' && path !== 'system-scan/') return null;
-    return DIAG_UP + rest;
+    if (state.diagHome !== 'uplift' || !href) return null;
+    var pairs = [[DIAG_OLD, DIAG_UP, ['', 'system-scan/']], [GARAGE_OLD, GARAGE_UP, ['']]];
+    for (var i = 0; i < pairs.length; i++) {
+      if (href.indexOf(pairs[i][0]) !== 0) continue;
+      var rest = href.slice(pairs[i][0].length), path = rest.split(/[?#]/)[0];
+      return pairs[i][2].indexOf(path) === -1 ? null : pairs[i][1] + rest;
+    }
+    return null;
   }
   document.querySelectorAll('a[href]').forEach(function (a) {
     var to = homeDiagHref(a.getAttribute('href')); if (to) a.setAttribute('href', to);
@@ -409,7 +416,7 @@
 
   window.AC = {
     data: DATA, base: BASE, assets: ASSETS, esc: esc, icon: icon,
-    get state() { return state; }, setState: setState, resetDemo: resetDemo, embedded: EMBEDDED, diagUrl: diagUrl,
+    get state() { return state; }, setState: setState, resetDemo: resetDemo, embedded: EMBEDDED, diagUrl: diagUrl, garageUrl: garageUrl,
     vehicle: vehicle, startSession: startSession, endSession: endSession, snackbar: snackbar, oops: oops,
     groupsById: groupsById, groupName: groupName, systemsById: systemsById, visibleSystems: visibleSystems, systemsInGroup: systemsInGroup,
     currentEngine: currentEngine, resultFor: resultFor, dtcCounts: dtcCounts, allDtcs: allDtcs,

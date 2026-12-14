@@ -11,15 +11,20 @@
   function daysAgo(n, plusMin) { var d = new Date(Date.now() - n * 864e5); d.setMinutes(d.getMinutes() + (plusMin || 0)); return d; }
   function dm(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
   function hm(d) { return p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+  // Dialogs on the uplift Garage draw their actions with the uplift buttons (AC.dialog uplift flag); words stay staging's
+  var UPLIFT_DIALOGS = !!document.querySelector('[data-acu-garage]');
   function errorDialog(title, message, iconName, label) {
     return AC.dialog({ icon: iconName || 'error', title: title, body: '<p class="ac-body-m">' + esc(message) + '</p>',
-      actions: [{ id: 'ok', label: label || 'OK', variant: 'filled' }], endActions: true });
+      actions: [{ id: 'ok', label: label || 'OK', variant: 'filled' }], endActions: true, uplift: UPLIFT_DIALOGS });
   }
   function notInDemo() { return errorDialog('Not available in demo mode', 'Endpoint not implemented yet. See log for details.', 'warning'); }
 
   /* ======================= Garage ======================= */
   var garage = document.querySelector('[data-ac-garage]');
   if (garage) {
+    // Uplift page (/garage-uplift, data-acu-garage): same state and behaviour, uplift layout and components (D-01)
+    var UP = garage.hasAttribute('data-acu-garage') && !!window.ACU, ACU = window.ACU;
+    var GARAGE_URL = AC.base + (UP ? 'garage-uplift/' : 'garage/');
     var params = new URLSearchParams(location.search);
     var sel = Math.min(+params.get('v') || 0, G.vehicles.length - 1);
     // staging /garage/:vin — on < 840px the list and a vehicle's history are separate screens
@@ -43,10 +48,12 @@
       });
     });
     function setUrl() {
+      if (frozen) return; // Canvas frames keep their ?state=
       var p = new URLSearchParams(); if (onVehicle || sel) p.set('v', sel); if (tab !== 'sessions') p.set('tab', tab);
       history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
     }
     function renderList() {
+      if (UP) { upList(); return; }
       var list = vehicles.filter(function (v) { return !q || (v.title + ' ' + v.subtitle).toLowerCase().indexOf(q) !== -1; });
       var groups = ['Today', 'Yesterday', 'This Week', 'Older'];
       garage.querySelector('[data-garage-list]').innerHTML = groups.map(function (g) {
@@ -118,6 +125,7 @@
       box.querySelector('[data-info-car]').innerHTML = car ? car.innerHTML : '';
     }
     function renderDetail() {
+      if (UP) { upDetail(); return; }
       var v = vehicles[sel], box = garage.querySelector('[data-garage-detail]');
       var xl = xlMq.matches;
       if (xl) renderInfo(garage.querySelector('[data-garage-info]'), v, true);
@@ -138,6 +146,74 @@
               '<span class="ac-gh__change"><strong class="ac-title-l" style="font-size:16px;color:var(--ac-icon-brand)">— km</strong><span class="ac-body-s" style="color:var(--ac-text-subtlest)">since last visit</span></span></div></div>' +
         '</div><div class="ac-gh__body">' + (tab === 'documents' ? documentsTab(v) : sessionCard(v)) + '</div></div></div>';
     }
+    /* ---------- Uplift renderers (C-09, C-22 – C-25) ---------- */
+    var GROUP_LABEL = { 'This Week': 'This week' };
+    var sentence = function (t) { return t.charAt(0) + t.slice(1).toLowerCase(); };
+    function upList() {
+      var list = vehicles.filter(function (v) { return !q || (v.title + ' ' + v.subtitle).toLowerCase().indexOf(q) !== -1; });
+      garage.querySelector('[data-garage-list]').innerHTML = ['Today', 'Yesterday', 'This Week', 'Older'].map(function (g) {
+        var items = list.filter(function (v) { return v.group === g; });
+        if (!items.length) return '';
+        return '<section class="acu-garage__group">' + ACU.title(GROUP_LABEL[g] || g) + '<div class="acu-garage__items">' + items.map(function (v) {
+          return ACU.vehicleItem({ title: v.title, subtitle: v.subtitle, when: v.when, selected: v.index === sel && (onVehicle || !narrowMq.matches),
+            attrs: 'data-garage-vehicle="' + v.index + '"' });
+        }).join('') + '</div></section>';
+      }).join('') || (q
+        ? ACU.empty({ icon: 'search', title: 'No matching vehicles', text: 'Check the spelling or search by plate.', cls: 'acu-garage__empty' })
+        : ACU.empty({ icon: 'garage', title: 'No vehicles yet', text: 'Vehicles appear here after their first session.', cls: 'acu-garage__empty' }));
+    }
+    function upSessions(v) {
+      var created = v.date, last = new Date(created.getTime() + 18 * 6e4);
+      return ACU.sessionCard({
+        title: 'Session #1', open: !!open[v.index], attrs: 'data-garage-toggle',
+        summary: '<strong>Last activity:</strong> ' + dm(last) + ', ' + hm(last) + ' · ' + G.events.length + ' activities',
+        facts: [['Created:', dm(created)], ['Last worked by:', G.technician]], date: dm(created),
+        events: G.events.map(function (e) { return { time: hm(new Date(created.getTime() + e.offset * 6e4)), icon: e.icon, name: e.name, status: 'Finished' }; }),
+        actions: ACU.btn({ label: 'Delete session', icon: 'trash', iconOnly: true, cls: 'acu-btn--icon', attrs: 'data-garage-delete' }) +
+          '<span class="acu-session-card__end">' +
+          ACU.btn({ label: 'Generate report', icon: 'reports', href: AC.base + 'report-generation/?session=' + encodeURIComponent(v.id) + '&v=' + v.index }) +
+          ACU.btn({ label: 'Resume session', variant: 'filled', attrs: 'data-garage-resume' }) + '</span>',
+      });
+    }
+    function upDocuments(v) {
+      if (!v.vin) return ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'info');
+      return '<div class="acu-garage__filters">' + [['All', 3, true], ['Reports', 3], ['Photos', 0]].map(function (c) {
+        return ACU.chip({ label: c[0], count: c[1], selected: c[2], attrs: 'data-doc-filter="' + c[0] + '"' });
+      }).join('') + '</div><div class="acu-garage__docs">' + G.documents.map(function (d) {
+        return ACU.docCard({ kind: 'Report', name: sentence(d.name), date: d.date, attrs: 'data-garage-doc' });
+      }).join('') + '</div>';
+    }
+    function upVehicle(v) {
+      var first = v.index === 0, last = new Date(v.date.getTime() + 18 * 6e4);
+      var vrm = first ? G.firstDetail.meta[0] : (v.vrm || ''), car = document.querySelector('#ac-car-src'), dir = AC.assets + 'images/award-concept/car/';
+      var rows = [[], [], []];
+      if (v.vin) rows[0].push({ label: 'VIN', value: esc(v.vin), action: 'copy', attrs: 'data-copy-vin' });
+      rows[0].push({ label: 'Registration number', value: esc(vrm || '–'), action: 'edit', attrs: 'data-edit-vrm' }, { label: 'Mileage (last read)', value: '101010' });
+      rows[1] = [['Brand', first ? 'BMW (Demo)' : v.make], ['Model', v.model], ['Year model', first ? 2020 : v.year], ['Fuel type', first ? 'Petrol' : v.fuel], ['Engine', first ? 'B58B30M0' : v.engine]]
+        .map(function (r) { return { label: r[0], value: esc(r[1]) }; });
+      rows[2] = [{ label: 'Last seen', value: last.getDate() + ' ' + MONTHS[last.getMonth()] + ' ' + last.getFullYear() + ' - ' + hm(last) }, { label: 'Last worked by', value: esc(G.technician) }];
+      return ACU.vehicleCard({
+        value: { icon: 'road', text: G.mileage }, lastSeen: dm(last) + ', ' + hm(last),
+        car: first ? { dark: dir + 'bmw-3-series-2019-dark.webp', light: dir + 'bmw-3-series-2019-light.webp', alt: v.detailTitle } : { svg: car ? car.innerHTML : '' },
+      }) + ACU.detailList(rows);
+    }
+    function upDetail() {
+      var v = vehicles[sel], docs = tab === 'documents';
+      garage.setAttribute('data-view', tab === 'info' ? 'info' : 'history');
+      garage.querySelector('[data-garage-detail]').innerHTML = '<div class="acu-panels acu-garage__panels">' +
+        '<div class="acu-col acu-garage__history">' +
+          '<div class="acu-garage__head"><div class="acu-garage__heading"><h2 class="acu-title acu-garage__name">' + esc(v.detailTitle) + '</h2>' +
+            '<p class="acu-garage__meta">' + v.meta.map(esc).join(' · ') + '</p></div>' +
+            ACU.btn({ label: 'Vehicle details', cls: 'acu-btn--s acu-garage__details-btn', attrs: 'data-garage-edit' }) + '</div>' +
+          ACU.tabs([{ label: 'Sessions', selected: !docs, attrs: 'data-garage-tab="sessions"' }, { label: 'Documents', selected: docs, attrs: 'data-garage-tab="documents"' }], { fill: true }) +
+          '<div class="acu-col__scroll">' + (docs ? upDocuments(v) : upSessions(v)) + '</div></div>' +
+        '<div class="acu-col acu-garage__vehicle"><div class="acu-col__head acu-garage__vehicle-head">' + ACU.title('Vehicle details') +
+            ACU.btn({ label: 'Close vehicle details', icon: 'close', iconOnly: true, cls: 'acu-btn--icon acu-btn--s acu-garage__close', attrs: 'data-garage-close-info' }) + '</div>' +
+          '<div class="acu-col__scroll">' + upVehicle(v) + '</div></div>' +
+        '</div>' +
+        '<div class="acu-action-bar acu-garage__bar">' + ACU.btn({ label: 'Start new session', variant: 'filled', cls: 'acu-btn--primary', attrs: 'data-garage-new' }) + '</div>';
+    }
+
     // < 840px on a vehicle: app bar = back to the list, vehicle title + details, EDIT (staging garage subroute)
     var appbar = document.querySelector('.ac-appbar'), appbarHtml = appbar ? appbar.innerHTML : '', appbarCls = appbar ? appbar.className : '';
     function syncShell() {
@@ -147,10 +223,13 @@
       if (!appbar) return;
       if (detailOnly) {
         var v = vehicles[sel];
-        appbar.className = 'ac-appbar';
-        appbar.innerHTML = '<div><a class="ac-icon-btn" href="' + AC.base + 'garage/" aria-label="Back" data-garage-back>' + icon('arrow-back', 'w-5 h-5') + '</a></div>' +
+        appbar.className = 'ac-appbar' + (UP ? ' ac-appbar--uplift' : '');
+        appbar.innerHTML = '<div><a class="ac-icon-btn" href="' + GARAGE_URL + '" aria-label="Back" data-garage-back>' + icon('arrow-back', 'w-5 h-5') + '</a></div>' +
           '<div class="ac-appbar__center"><span class="ac-appbar__title">' + esc(v.detailTitle) + '</span><span class="ac-appbar__subtitle ac-body-s">' + v.meta.map(esc).join(' · ') + '</span></div>' +
-          '<div class="ac-appbar__right">' + (v.vin ? '<button type="button" class="ac-btn ac-btn--text" style="padding:0 8px;margin-right:-8px" data-garage-edit>Edit</button>' : '') + '</div>';
+          '<div class="ac-appbar__right">' + (UP
+            // uplift: names what it opens (D-02); hidden while the details are open (they close from their own row)
+            ? (tab === 'info' ? '' : ACU.btn({ label: 'Details', variant: 'ghost', cls: 'acu-btn--s', attrs: 'data-garage-edit' }))
+            : (v.vin ? '<button type="button" class="ac-btn ac-btn--text" style="padding:0 8px;margin-right:-8px" data-garage-edit>Edit</button>' : '')) + '</div>';
       } else if (appbar.className !== appbarCls) {
         appbar.className = appbarCls; appbar.innerHTML = appbarHtml;
       }
@@ -168,10 +247,11 @@
     function editVrm(value, failed) {
       var v = vehicles[sel], current = v.index === 0 ? G.firstDetail.meta[0] : (v.vrm || '');
       value = value == null ? current : value;
-      var body = '<label class="flex flex-col gap-2"><span class="ac-body-s">VRM</span><span class="relative"><input class="ac-input" value="' + esc(value) + '" data-vrm-input autocomplete="off">' +
-        '<span class="ac-login__err-icon hidden" data-vrm-err-icon>' + icon('error', 'w-5 h-5') + '</span></span><span class="ac-body-s hidden" style="color:var(--ac-text-danger)" data-vrm-err>Enter a valid registration number.</span></label>' +
+      var body = (UP ? ACU.field({ label: 'VRM', value: value, error: 'Enter a valid registration number.', attrs: 'data-vrm-input' })
+        : '<label class="flex flex-col gap-2"><span class="ac-body-s">VRM</span><span class="relative"><input class="ac-input" value="' + esc(value) + '" data-vrm-input autocomplete="off">' +
+        '<span class="ac-login__err-icon hidden" data-vrm-err-icon>' + icon('error', 'w-5 h-5') + '</span></span><span class="ac-body-s hidden" style="color:var(--ac-text-danger)" data-vrm-err>Enter a valid registration number.</span></label>') +
         (failed ? '<div class="flex items-center gap-3 p-3 rounded-[6px] ac-body-s" style="background:var(--ac-bg-danger)"><span style="color:var(--ac-icon-danger)">' + icon('error') + '</span>The registration number could not be saved. Please try again.</div>' : '');
-      var p = AC.dialog({ title: 'Edit registration number', body: body, wide: !!failed,
+      var p = AC.dialog({ title: 'Edit registration number', body: body, wide: !!failed, uplift: UP,
         actions: [{ id: 'cancel', label: 'Cancel', variant: 'outlined' }, { id: 'save', label: 'Save & close', variant: 'filled' }], endActions: true });
       var ov = document.getElementById('ac-overlay');
       if (!failed) ov.querySelector('.ac-dialog').style.maxWidth = '366px';
@@ -181,9 +261,14 @@
       var valid = function (s) { return /^[A-Z]{3}\d{2}[A-Z\d]$/.test(s); };
       function sync(touched) {
         var s = inp.value.trim().toUpperCase(), bad = touched && s && !valid(s);
-        inp.classList.toggle('ac-input--danger', !!bad);
-        ov.querySelector('[data-vrm-err]').classList.toggle('hidden', !bad);
-        ov.querySelector('[data-vrm-err-icon]').classList.toggle('hidden', !bad);
+        if (UP) {
+          if (bad) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid');
+          ov.querySelector('.acu-field__error').hidden = !bad;
+        } else {
+          inp.classList.toggle('ac-input--danger', !!bad);
+          ov.querySelector('[data-vrm-err]').classList.toggle('hidden', !bad);
+          ov.querySelector('[data-vrm-err-icon]').classList.toggle('hidden', !bad);
+        }
         save.disabled = !s || !valid(s) || (s === current && !failed);
       }
       inp.addEventListener('input', function () { inp.value = inp.value.toUpperCase(); sync(true); });
@@ -213,7 +298,8 @@
       if (e.target.closest('[data-garage-resume]')) { errorDialog('Unable to resume session', 'The session could not be loaded. Please try again.'); return; }
       if (e.target.closest('[data-garage-delete]')) {
         AC.dialog({ icon: 'error', title: 'Delete session?', body: '<p class="ac-body-m">This session will be removed from the vehicle history.</p>',
-          actions: [{ id: 'cancel', label: 'Cancel', variant: 'text' }, { id: 'delete', label: 'Delete', variant: 'filled' }] })
+          // uplift: Delete destroys data, so it confirms with filled danger (C-05)
+          actions: [{ id: 'cancel', label: 'Cancel', variant: 'text' }, { id: 'delete', label: 'Delete', variant: UP ? 'danger-filled' : 'filled' }], uplift: UP })
           .then(function (a) { if (a === 'delete') notInDemo(); });
         return;
       }
@@ -226,7 +312,29 @@
       }
     });
     garage.querySelector('[data-garage-search]').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); renderList(); });
+
+    /* ---------- Frozen states for the Studio Canvas (uplift only) ----------
+     * Inside the Canvas (AC.embedded), ?state= opens the page in one Garage state so the board can show
+     * them side by side (studio.config.json → canvas.axes.garage). On phones "garage" is the list and
+     * every other state is the vehicle screen.
+     *   garage | documents | no-vin | details | no-render | no-match | edit-error | delete
+     */
+    var frozen = UP && AC.embedded ? new URLSearchParams(location.search).get('state') : null;
+    if (frozen && frozen !== 'garage') {
+      onVehicle = frozen !== 'no-match';
+      if (frozen === 'documents') tab = 'documents';
+      if (frozen === 'no-vin') { sel = 1; tab = 'documents'; }
+      if (frozen === 'details') tab = 'info';
+      if (frozen === 'no-render') { sel = 2; open = {}; open[2] = true; }
+      if (frozen === 'no-match') { q = 'tesla'; garage.querySelector('[data-garage-search]').value = 'Tesla'; }
+    }
     render();
+    if (frozen === 'edit-error') {
+      editVrm('AB1');
+      var bad = document.querySelector('#ac-overlay [data-vrm-input]');
+      if (bad) bad.dispatchEvent(new Event('input')); // shows the message, as after typing
+    }
+    if (frozen === 'delete') { var del = garage.querySelector('[data-garage-delete]'); if (del) del.click(); }
   }
 
   /* ======================= Tech Data ======================= */
@@ -242,7 +350,7 @@
     var rp = new URLSearchParams(location.search);
     var session = rp.get('session'), R = D.report;
     var back = document.querySelector('[data-ac-back]');
-    if (back && session) back.setAttribute('href', AC.base + 'garage/' + (rp.get('v') ? '?v=' + rp.get('v') : ''));
+    if (back && session) back.setAttribute('href', AC.garageUrl(rp.get('v') ? '?v=' + rp.get('v') : ''));
     if (back) back.addEventListener('click', function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } });
     var today = new Date();
     rep.querySelector('input[type="date"]').value = today.getFullYear() + '-' + p2(today.getMonth() + 1) + '-' + p2(today.getDate());
