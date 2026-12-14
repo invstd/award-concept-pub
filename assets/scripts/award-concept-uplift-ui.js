@@ -224,7 +224,7 @@
   // Mileage row (C-09, staging's Garage reading): road icon, reading + when it was read, change since the last visit.
   // o: { value, read, change }
   function mileage(o) {
-    return '<div class="acu-mileage"><span class="acu-mileage__main"><span class="acu-mileage__icon">' + icon('road') + '</span>' +
+    return '<div class="acu-mileage"><span class="acu-mileage__main"><span class="acu-mileage__icon">' + icon('road-centered', 'acu-mileage__glyph') + '</span>' +
       '<span class="acu-mileage__text"><strong class="acu-mileage__value">' + esc(o.value) + '</strong><span class="acu-mileage__note">Last read ' + esc(o.read) + '</span></span></span>' +
       '<span class="acu-mileage__change"><strong class="acu-mileage__value">' + esc(o.change) + '</strong><span class="acu-mileage__note">since last visit</span></span></div>';
   }

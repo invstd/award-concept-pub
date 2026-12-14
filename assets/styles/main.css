@@ -18460,12 +18460,13 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: var(--ac-bg-selected);
+    background: var(--ac-elevation-sunken);
     color: var(--ac-icon-subtle);
   }
-  .acu-mileage__icon .ac-icon {
+  .acu-mileage__glyph {
     width: 16px;
     height: 16px;
+    flex: none;
   }
   .acu-mileage__text, .acu-mileage__change {
     display: flex;
