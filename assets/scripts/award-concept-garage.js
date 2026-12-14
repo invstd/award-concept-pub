@@ -241,7 +241,7 @@
           '<div class="ac-appbar__center"><span class="ac-appbar__title">' + esc(v.detailTitle) + '</span><span class="ac-appbar__subtitle ac-body-s">' + v.meta.map(esc).join(' · ') + '</span></div>' +
           '<div class="ac-appbar__right">' + (UP
             // uplift: names what it opens (D-02); hidden while the details are open (they close from their own row)
-            ? (tab === 'info' ? '' : ACU.btn({ label: 'Details', variant: 'ghost', attrs: 'data-garage-edit' }))
+            ? (tab === 'info' ? '' : ACU.btn({ label: 'Details', attrs: 'data-garage-edit' }))
             : (v.vin ? '<button type="button" class="ac-btn ac-btn--text" style="padding:0 8px;margin-right:-8px" data-garage-edit>Edit</button>' : '')) + '</div>';
       } else if (appbar.className !== appbarCls) {
         appbar.className = appbarCls; appbar.innerHTML = appbarHtml;

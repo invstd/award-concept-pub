@@ -17931,9 +17931,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-btn--danger:hover:not(:disabled):not([aria-disabled="true"]) {
     background: var(--ac-bg-danger-bold-hovered);
   }
-  .acu-btn--ghost {
-    background: transparent;
-  }
   .acu-btn--primary-width {
     width: 240px;
   }
@@ -17958,9 +17955,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   }
   .acu-btn:disabled .ac-icon, .acu-btn[aria-disabled="true"] .ac-icon {
     color: var(--ac-icon-disabled);
-  }
-  .acu-btn--ghost:disabled {
-    background: transparent;
   }
   .acu-btn--filled:disabled, .acu-btn--danger:disabled {
     background: var(--ac-bg-disabled);
@@ -20596,12 +20590,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   }
   .acu-detail-row .acu-btn--s {
     margin-block: -4px;
-  }
-  .acu-detail-row .acu-btn--ghost {
-    border-color: transparent;
-  }
-  .acu-detail-row .acu-btn--ghost:hover:not(:disabled) {
-    background: var(--ac-bg-hovered);
   }
 }
 @layer components {

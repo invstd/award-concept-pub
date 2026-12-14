@@ -11,7 +11,7 @@
 
   function attrs(a) { return a ? ' ' + a : ''; }
 
-  // Button (C-05). variant: 'secondary' (default) | 'filled' | 'danger' (filled red: confirms a destructive action) | 'ghost'
+  // Button (C-05). variant: 'secondary' (default) | 'filled' | 'danger' (filled red: confirms a destructive action)
   function btn(o) {
     var cls = 'acu-btn' + (o.variant && o.variant !== 'secondary' ? ' acu-btn--' + o.variant : '') + (o.cls ? ' ' + o.cls : '');
     var inner = (o.icon ? icon(o.icon) : '') + (o.label && !o.iconOnly ? '<span>' + esc(o.label) + '</span>' : '');
@@ -283,7 +283,7 @@
             '<span class="acu-detail-row__value">' + r.value + icon('edit', 'acu-detail-row__edit') + '</span></button>';
         }
         return '<div class="acu-detail-row">' + key + '<span class="acu-detail-row__value">' +
-          (r.action === 'copy' ? btn({ label: 'Copy ' + r.label, icon: 'content_copy', iconOnly: true, variant: 'ghost', cls: 'acu-btn--icon acu-btn--s', attrs: r.attrs }) : '') +
+          (r.action === 'copy' ? btn({ label: 'Copy ' + r.label, icon: 'content_copy', iconOnly: true, cls: 'acu-btn--icon acu-btn--s', attrs: r.attrs }) : '') +
           r.value + '</span></div>';
       }).join('') + '</section>';
     }).join('') + '</div>';
