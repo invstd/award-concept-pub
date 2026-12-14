@@ -102,11 +102,10 @@
   /* Banner, filter context row, empty state (C-18 – C-20) */
   cells('banner', [
     [ACU.banner('Your trouble codes will be listed here after running a scan'), 'Empty DTC pane · siren icon'],
-    [ACU.banner('Tap on a category to view its sub systems', 'info-outline'), 'Hint · before a scan, in place of the ECU / DTC tabs'],
-    [ACU.banner('Last scan: ' + D.lastScan.label + ' (Systems: 14, DTCs: 5)', 'info-outline'), 'Summary · under the Systems list after a scan'],
+    [ACU.banner('Last scan: ' + D.lastScan.label + ' (Systems: 14, DTCs: 5)', null, 'acu-banner--neutral'), 'Neutral · summary · under the Systems list after a scan'],
   ]);
   cells('banner-states', [
-    [ACU.banner('Tap on a category to view its sub systems', 'info-outline'), 'Information · default · hints and summaries'],
+    [ACU.banner('Your trouble codes will be listed here after running a scan', 'info-outline'), 'Information · default · what a pane will hold, hints'],
     [ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'warning-outline', 'acu-banner--warning'), 'Warning · something stops the task'],
     [ACU.banner('The registration number could not be saved. Please try again.', 'error-outline', 'acu-banner--danger'), 'Error · an action failed'],
     [ACU.banner('Report saved.', 'check-outline', 'acu-banner--success'), 'Success · an action finished'],
