@@ -176,7 +176,8 @@
     '</svg></span>';
   }
 
-  // Banner (C-18): the one style for a one-line message inside a pane. ic = icon name, cls = extra class
+  // Banner (C-18): the one style for a one-line message inside a pane. ic = icon name, cls = extra class.
+  // States: information (default), acu-banner--warning (icon warning), --danger (icon error), --success (icon check-outline).
   function banner(text, ic, cls) {
     return '<div class="acu-banner' + (cls ? ' ' + cls : '') + '">' + icon(ic || 'siren') + '<span>' + esc(text) + '</span></div>';
   }

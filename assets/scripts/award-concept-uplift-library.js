@@ -105,6 +105,12 @@
     [ACU.banner('Tap on a category to view its sub systems', 'info'), 'Hint · before a scan, in place of the ECU / DTC tabs'],
     [ACU.banner('Last scan: ' + D.lastScan.label + ' (Systems: 14, DTCs: 5)', 'info'), 'Summary · under the Systems list after a scan'],
   ]);
+  cells('banner-states', [
+    [ACU.banner('Tap on a category to view its sub systems', 'info'), 'Information · default · hints and summaries'],
+    [ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'warning', 'acu-banner--warning'), 'Warning · something stops the task'],
+    [ACU.banner('The registration number could not be saved. Please try again.', 'error', 'acu-banner--danger'), 'Error · an action failed'],
+    [ACU.banner('Report saved.', 'check-outline', 'acu-banner--success'), 'Success · an action finished'],
+  ]);
   var fg = D.groups[2] || D.groups[0];
   cells('filter-context', [[ACU.filterContext({ label: fg.short, count: 2, total: 5 }), 'A category is open · the chip clears it']]);
   cells('empty-state', [[ACU.empty({ icon: 'check-outline', title: 'No trouble codes', text: 'No trouble codes were found.', cls: 'py-16' }), 'DTC pane after a scan with no codes', 'acu-ds__cell--field']]);
@@ -136,7 +142,7 @@
   cells('doc-filters', [[[['All', 3, true], ['Reports', 3], ['Photos', 0]].map(function (c) { return ACU.chip({ label: c[0], count: c[1], selected: c[2] }); }).join(' '), 'Filter chips with a count · staging’s round badge, brand when selected, inverted otherwise']]);
   cells('doc-card', [
     [ACU.docCard({ kind: 'Report', name: 'Unknown', date: GD.documents[0].date }), 'Report'],
-    [ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'info'), 'No VIN · banner in place of the list'],
+    [ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'warning', 'acu-banner--warning'), 'No VIN · warning banner in place of the list'],
   ]);
   cells('detail-list', [[ACU.detailList([
     [{ label: 'VIN', value: 'WVGZZZCT5SW415379', action: 'copy' }, { label: 'Registration number', value: 'ABC123', action: 'edit' }, { label: 'Mileage (last read)', value: '101010' }],

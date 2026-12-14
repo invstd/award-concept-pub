@@ -18721,6 +18721,27 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     flex: none;
     color: var(--ac-icon-information);
   }
+  .acu-banner--warning {
+    background: var(--ac-bg-warning);
+    color: var(--ac-text-warning);
+  }
+  .acu-banner--warning .ac-icon {
+    color: var(--ac-icon-warning);
+  }
+  .acu-banner--danger {
+    background: var(--ac-bg-danger);
+    color: var(--ac-text-danger);
+  }
+  .acu-banner--danger .ac-icon {
+    color: var(--ac-icon-danger);
+  }
+  .acu-banner--success {
+    background: var(--ac-bg-success);
+    color: var(--ac-text-success);
+  }
+  .acu-banner--success .ac-icon {
+    color: var(--ac-icon-success);
+  }
   .acu-dtc-empty {
     flex: 1 0 auto;
     display: flex;
