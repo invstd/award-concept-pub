@@ -102,14 +102,15 @@
   /* Banner, filter context row, empty state (C-18 – C-20) */
   cells('banner', [
     [ACU.banner('Your trouble codes will be listed here after running a scan'), 'Empty DTC pane · siren icon'],
-    [ACU.banner('Tap on a category to view its sub systems', 'info'), 'Hint · before a scan, in place of the ECU / DTC tabs'],
-    [ACU.banner('Last scan: ' + D.lastScan.label + ' (Systems: 14, DTCs: 5)', 'info'), 'Summary · under the Systems list after a scan'],
+    [ACU.banner('Tap on a category to view its sub systems', 'info-outline'), 'Hint · before a scan, in place of the ECU / DTC tabs'],
+    [ACU.banner('Last scan: ' + D.lastScan.label + ' (Systems: 14, DTCs: 5)', 'info-outline'), 'Summary · under the Systems list after a scan'],
   ]);
   cells('banner-states', [
-    [ACU.banner('Tap on a category to view its sub systems', 'info'), 'Information · default · hints and summaries'],
-    [ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'warning', 'acu-banner--warning'), 'Warning · something stops the task'],
-    [ACU.banner('The registration number could not be saved. Please try again.', 'error', 'acu-banner--danger'), 'Error · an action failed'],
+    [ACU.banner('Tap on a category to view its sub systems', 'info-outline'), 'Information · default · hints and summaries'],
+    [ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'warning-outline', 'acu-banner--warning'), 'Warning · something stops the task'],
+    [ACU.banner('The registration number could not be saved. Please try again.', 'error-outline', 'acu-banner--danger'), 'Error · an action failed'],
     [ACU.banner('Report saved.', 'check-outline', 'acu-banner--success'), 'Success · an action finished'],
+    [ACU.banner('Session ID: ' + D.garage.vehicles[0].id, null, 'acu-banner--neutral'), 'Neutral · no icon · a short technical note (example: a session ID from the demo data)'],
   ]);
   var fg = D.groups[2] || D.groups[0];
   cells('filter-context', [[ACU.filterContext({ label: fg.short, count: 2, total: 5 }), 'A category is open · the chip clears it']]);
@@ -142,7 +143,7 @@
   cells('doc-filters', [[[['All', 3, true], ['Reports', 3], ['Photos', 0]].map(function (c) { return ACU.chip({ label: c[0], count: c[1], selected: c[2] }); }).join(' '), 'Filter chips with a count · staging’s round badge, brand when selected, inverted otherwise']]);
   cells('doc-card', [
     [ACU.docCard({ kind: 'Report', name: 'Unknown', date: GD.documents[0].date }), 'Report'],
-    [ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'warning', 'acu-banner--warning'), 'No VIN · warning banner in place of the list'],
+    [ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'warning-outline', 'acu-banner--warning'), 'No VIN · warning banner in place of the list'],
   ]);
   cells('detail-list', [[ACU.detailList([
     [{ label: 'VIN', value: 'WVGZZZCT5SW415379', action: 'copy' }, { label: 'Registration number', value: 'ABC123', action: 'edit' }, { label: 'Mileage (last read)', value: '101010' }],

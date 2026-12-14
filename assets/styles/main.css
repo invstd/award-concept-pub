@@ -18742,6 +18742,10 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-banner--success .ac-icon {
     color: var(--ac-icon-success);
   }
+  .acu-banner--neutral {
+    background: var(--ac-elevation-sunken);
+    color: var(--ac-text-subtle);
+  }
   .acu-dtc-empty {
     flex: 1 0 auto;
     display: flex;

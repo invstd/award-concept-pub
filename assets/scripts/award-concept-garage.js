@@ -178,7 +178,7 @@
       });
     }
     function upDocuments(v) {
-      if (!v.vin) return ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'warning', 'acu-banner--warning'); // something stops the task: warning
+      if (!v.vin) return ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'warning-outline', 'acu-banner--warning'); // something stops the task: warning
       return '<div class="acu-garage__filters">' + [['All', 3], ['Reports', 3], ['Photos', 0]].map(function (c) {
         return ACU.chip({ label: c[0], count: c[1], selected: c[0] === docFilter, attrs: 'data-doc-filter="' + c[0] + '"' });
       }).join('') + '</div><div class="acu-garage__docs">' + G.documents.map(function (d) {

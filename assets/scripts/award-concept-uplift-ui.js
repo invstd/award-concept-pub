@@ -177,9 +177,14 @@
   }
 
   // Banner (C-18): the one style for a one-line message inside a pane. ic = icon name, cls = extra class.
-  // States: information (default), acu-banner--warning (icon warning), --danger (icon error), --success (icon check-outline).
+  // States: information (default, info-outline), acu-banner--warning (warning-outline), --danger (error-outline),
+  // --success (check-outline), --neutral (no icon: short technical notes, staging's grey info bar colours).
+  // Icons are always outlined: a filled name is swapped for its outline, so the i sits in a circle like the others.
+  var BANNER_OUTLINE = { info: 'info-outline', 'info-filled': 'info-outline', warning: 'warning-outline', error: 'error-outline', check: 'check-outline' };
   function banner(text, ic, cls) {
-    return '<div class="acu-banner' + (cls ? ' ' + cls : '') + '">' + icon(ic || 'siren') + '<span>' + esc(text) + '</span></div>';
+    var neutral = / ?acu-banner--neutral\b/.test(cls || '');
+    ic = BANNER_OUTLINE[ic] || ic || 'siren';
+    return '<div class="acu-banner' + (cls ? ' ' + cls : '') + '">' + (neutral ? '' : icon(ic)) + '<span>' + esc(text) + '</span></div>';
   }
 
   // DTC pane before a scan (Figma 01 / 02)

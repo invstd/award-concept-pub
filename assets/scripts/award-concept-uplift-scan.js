@@ -118,7 +118,7 @@
     dtcHeadEl.innerHTML = ACU.colHead('DTCs' + (scanned() ? ' (' + liveDtcCount() + ')' : ''), sortHtml(!hasScan() || !!run));
     // < 1200: prototype header (hint before a scan, then ECU | DTC + filters or sort)
     if (isSplit()) { headEl.innerHTML = ''; return; }
-    if (!scanned()) { headEl.innerHTML = ACU.banner('Tap on a category to view its sub systems', 'info', 'w-full'); return; }
+    if (!scanned()) { headEl.innerHTML = ACU.banner('Tap on a category to view its sub systems', 'info-outline', 'w-full'); return; }
     var seg = ACU.tabs(['ecu', 'dtc'].map(function (v) {
       return { label: v.toUpperCase(), selected: ui.view === v, attrs: 'data-view="' + v + '"' };
     })); // sentence case (D-26); no divider after the tabs
@@ -173,7 +173,7 @@
     if (hasScan() && !run) {
       var total = AC.allDtcs().length;
       var scannedCount = scanOrderIdsForLast().filter(function (id) { var r = AC.resultFor(id); return r && r.status !== 'FAILED'; }).length;
-      html += ACU.banner('Last scan: ' + D.lastScan.label + ' (Systems: ' + scannedCount + ', DTCs: ' + total + ')', 'info');
+      html += ACU.banner('Last scan: ' + D.lastScan.label + ' (Systems: ' + scannedCount + ', DTCs: ' + total + ')', 'info-outline');
     }
     return html;
   }
