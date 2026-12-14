@@ -20603,8 +20603,8 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     gap: 16px;
     padding: var(--ac-space-major) var(--ac-space-major) 0;
   }
-  .acu-garage__list-title {
-    display: none;
+  .acu-garage__list-title + .acu-search {
+    margin-top: calc(var(--acu-shell-title-gap) - 16px);
   }
   .acu-garage__list > .acu-search {
     flex: none;
@@ -20725,12 +20725,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   @media (min-width: 1200px) {
     .acu-garage {
       --acu-garage-pb: 24px;
-    }
-    .acu-garage__list-title {
-      display: block;
-    }
-    .acu-garage__list-title + .acu-search {
-      margin-top: calc(var(--acu-shell-title-gap) - 16px);
     }
     .acu-garage__work {
       padding: 16px 0;
