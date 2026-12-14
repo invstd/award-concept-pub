@@ -31,6 +31,7 @@
     var onVehicle = params.has('v');
     var narrowMq = window.matchMedia('(max-width: 839px)');
     var xlMq = window.matchMedia('(min-width: 1600px)');
+    var wideMq = window.matchMedia('(min-width: 1200px)'); // uplift: Vehicle details column vs Details tab
     var tab = params.get('tab') || 'sessions';
     var open = { 0: true };
     var docFilter = 'All'; // uplift document filter: All | Reports (Photos shows staging's Oops)
@@ -190,35 +191,44 @@
       var read = new Date(v.date.getTime() + 16 * 6e4);
       return ACU.mileage({ value: G.mileage, read: dm(read) + ' · ' + hm(read), change: '— km' });
     }
-    function upVehicle(v) {
+    // Vehicle card at rest (C-09) and the vehicle's details as a table (C-25)
+    function upCard(v) {
+      var last = new Date(v.date.getTime() + 18 * 6e4), dir = AC.assets + 'images/award-concept/car/';
+      return ACU.vehicleCard({
+        status: upMileage(v), lastSeen: dm(last) + ', ' + hm(last),
+        // for now every vehicle shows the one car render we have (the demo BMW), in both themes
+        car: { dark: dir + 'bmw-3-series-2019-dark.webp', light: dir + 'bmw-3-series-2019-light.webp', alt: v.detailTitle },
+      });
+    }
+    function upTable(v) {
       var first = v.index === 0, last = new Date(v.date.getTime() + 18 * 6e4);
-      var vrm = first ? G.firstDetail.meta[0] : (v.vrm || ''), dir = AC.assets + 'images/award-concept/car/';
+      var vrm = first ? G.firstDetail.meta[0] : (v.vrm || '');
       var rows = [[], [], []];
       if (v.vin) rows[0].push({ label: 'VIN', value: esc(v.vin), action: 'copy', attrs: 'data-copy-vin' });
       rows[0].push({ label: 'Registration number', value: esc(vrm || '–'), action: 'edit', attrs: 'data-edit-vrm' }, { label: 'Mileage (last read)', value: '101010' });
       rows[1] = [['Brand', first ? 'BMW (Demo)' : v.make], ['Model', v.model], ['Year model', first ? 2020 : v.year], ['Fuel type', first ? 'Petrol' : v.fuel], ['Engine', first ? 'B58B30M0' : v.engine]]
         .map(function (r) { return { label: r[0], value: esc(r[1]) }; });
       rows[2] = [{ label: 'Last seen', value: last.getDate() + ' ' + MONTHS[last.getMonth()] + ' ' + last.getFullYear() + ' - ' + hm(last) }, { label: 'Last worked by', value: esc(G.technician) }];
-      return ACU.vehicleCard({
-        status: upMileage(v), lastSeen: dm(last) + ', ' + hm(last),
-        // for now every vehicle shows the one car render we have (the demo BMW), in both themes
-        car: { dark: dir + 'bmw-3-series-2019-dark.webp', light: dir + 'bmw-3-series-2019-light.webp', alt: v.detailTitle },
-      }) + ACU.detailList(rows);
+      return ACU.detailList(rows);
     }
+    /* Work pane.
+     * ≥ 1200: history column (Sessions | Documents) beside the fixed Vehicle details column (card + table).
+     * < 1200: one scrolling column: the vehicle card, then Sessions | Documents | Details (the table). */
     function upDetail() {
-      var v = vehicles[sel], docs = tab === 'documents';
-      garage.setAttribute('data-view', tab === 'info' ? 'info' : 'history');
+      var v = vehicles[sel], wide = wideMq.matches;
+      var t = tab === 'documents' ? 'documents' : tab === 'info' && !wide ? 'info' : 'sessions';
+      var tabs = [{ label: 'Sessions', id: 'sessions' }, { label: 'Documents', id: 'documents' }].concat(wide ? [] : [{ label: 'Details', id: 'info' }])
+        .map(function (x) { return { label: x.label, selected: t === x.id, attrs: 'data-garage-tab="' + x.id + '"' }; });
+      var body = t === 'documents' ? upDocuments(v) : t === 'info' ? upTable(v) : upSessions(v);
+      var head = '<div class="acu-garage__head"><div class="acu-garage__heading"><h2 class="acu-title acu-garage__name">' + esc(v.detailTitle) + '</h2>' +
+        '<p class="acu-garage__meta">' + v.meta.map(esc).join(' · ') + '</p></div></div>';
       garage.querySelector('[data-garage-detail]').innerHTML = '<div class="acu-panels acu-garage__panels">' +
-        '<div class="acu-col acu-garage__history">' +
-          '<div class="acu-garage__head"><div class="acu-garage__heading"><h2 class="acu-title acu-garage__name">' + esc(v.detailTitle) + '</h2>' +
-            '<p class="acu-garage__meta">' + v.meta.map(esc).join(' · ') + '</p></div>' +
-            ACU.btn({ label: 'Vehicle details', cls: 'acu-btn--s acu-garage__details-btn', attrs: 'data-garage-edit' }) + '</div>' +
-          '<div class="acu-garage__mileage">' + upMileage(v) + '</div>' + // below 1200; from 1200 the vehicle card shows it
-          ACU.tabs([{ label: 'Sessions', selected: !docs, attrs: 'data-garage-tab="sessions"' }, { label: 'Documents', selected: docs, attrs: 'data-garage-tab="documents"' }], { fill: true }) +
-          '<div class="acu-col__scroll">' + (docs ? upDocuments(v) : upSessions(v)) + '</div></div>' +
-        '<div class="acu-col acu-garage__vehicle"><div class="acu-col__head acu-garage__vehicle-head">' + ACU.title('Vehicle details') +
-            ACU.btn({ label: 'Close vehicle details', icon: 'close', iconOnly: true, cls: 'acu-btn--icon acu-btn--s acu-garage__close', attrs: 'data-garage-close-info' }) + '</div>' +
-          '<div class="acu-col__scroll">' + upVehicle(v) + '</div></div>' +
+        (wide
+          ? '<div class="acu-col acu-garage__history">' + head + ACU.tabs(tabs, { fill: true }) + '<div class="acu-col__scroll">' + body + '</div></div>' +
+            '<div class="acu-col acu-garage__vehicle"><div class="acu-col__head">' + ACU.title('Vehicle details') + '</div>' +
+              '<div class="acu-col__scroll">' + upCard(v) + upTable(v) + '</div></div>'
+          : '<div class="acu-col acu-garage__history">' + head +
+              '<div class="acu-col__scroll acu-garage__stack">' + upCard(v) + ACU.tabs(tabs, { fill: true }) + '<div class="acu-garage__tab-body">' + body + '</div></div></div>') +
         '</div>' +
         '<div class="acu-action-bar acu-garage__bar">' + ACU.btn({ label: 'Start new session', variant: 'filled', cls: 'acu-btn--primary', attrs: 'data-garage-new' }) + '</div>';
     }
@@ -240,8 +250,7 @@
             : '<a class="ac-icon-btn" href="' + GARAGE_URL + '" aria-label="Back" data-garage-back>' + icon('arrow-back', 'w-5 h-5') + '</a>') + '</div>' +
           '<div class="ac-appbar__center"><span class="ac-appbar__title">' + esc(v.detailTitle) + '</span><span class="ac-appbar__subtitle ac-body-s">' + v.meta.map(esc).join(' · ') + '</span></div>' +
           '<div class="ac-appbar__right">' + (UP
-            // uplift: names what it opens (D-02); hidden while the details are open (they close from their own row)
-            ? (tab === 'info' ? '' : ACU.btn({ label: 'Details', attrs: 'data-garage-edit' }))
+            ? '' // uplift: Details is a tab under the vehicle card (D-09)
             : (v.vin ? '<button type="button" class="ac-btn ac-btn--text" style="padding:0 8px;margin-right:-8px" data-garage-edit>Edit</button>' : '')) + '</div>';
       } else if (appbar.className !== appbarCls) {
         appbar.className = appbarCls; appbar.innerHTML = appbarHtml;
@@ -250,9 +259,9 @@
     function render() { renderList(); renderDetail(); syncShell(); setUrl(); }
     if (appbar) appbar.addEventListener('click', function (e) {
       if (e.target.closest('[data-garage-edit]')) { tab = 'info'; render(); }
-      else if (e.target.closest('[data-garage-back]') && tab === 'info') { e.preventDefault(); tab = 'sessions'; render(); }
+      else if (e.target.closest('[data-garage-back]') && tab === 'info' && !UP) { e.preventDefault(); tab = 'sessions'; render(); }
     });
-    narrowMq.addEventListener('change', render); xlMq.addEventListener('change', render);
+    narrowMq.addEventListener('change', render); xlMq.addEventListener('change', render); if (UP) wideMq.addEventListener('change', render);
     window.addEventListener('popstate', function () {
       var p = new URLSearchParams(location.search);
       onVehicle = p.has('v'); sel = Math.min(+p.get('v') || 0, G.vehicles.length - 1); tab = p.get('tab') || 'sessions'; render();
