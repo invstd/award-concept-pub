@@ -28,7 +28,6 @@
     'instrument-cluster', 'immobilizer-cas', 'airconditioning-ihka', 'tpms-bosch', 'multifunction-zgm', 'multifunction-icm', 'multifunction-lights'];
   var STEP_MS = 650;
   var SKELETON_SLOTS = 9;      // Figma 03: nine skeleton cards fill the DTC pane
-  var SKELETON_STAGGER = 115.15; // ms between cards (2.35% of the 4.9s loop)
 
   var run = null; // { phase: 'preparing'|'scanning', order: [], index, done: {}, timer, t0, last }
   var ui = {
@@ -54,7 +53,7 @@
     return ids;
   }
   // Keeps looping animations (spinner, skeleton ripple) in phase across re-renders.
-  function phaseDelay(offsetMs) { return 'animation-delay:' + Math.round(offsetMs - (Date.now() - (run ? run.t0 : 0))) + 'ms'; }
+  function phaseMs(offsetMs) { return offsetMs - (Date.now() - (run ? run.t0 : 0)); }
 
   /* ---------- Status of a system / group (prototype) ---------- */
   function systemStatus(s) {
@@ -90,21 +89,8 @@
     return { kind: 'none' };
   }
   function isError(st) { return st.kind === 'dtc' || st.kind === 'failed'; }
-  function statusHtml(st) {
-    if (st.kind === 'dtc') {
-      var out = '';
-      if (st.counts.ACTIVE) out += '<span class="ac-dtc-count acu-count ac-dtc-count--active">' + st.counts.ACTIVE + '</span>';
-      if (st.counts.PENDING) out += '<span class="ac-dtc-count acu-count ac-dtc-count--pending">' + st.counts.PENDING + '</span>';
-      if (st.counts.STORED) out += '<span class="ac-dtc-count acu-count ac-dtc-count--stored">' + st.counts.STORED + '</span>';
-      return '<span class="ac-status">' + out + '</span>';
-    }
-    if (st.kind === 'ok') return '<span class="ac-status ac-status--ok">' + icon('check-simple') + '</span>';
-    if (st.kind === 'failed') return '<span class="ac-status ac-status--failed">' + icon('close') + '</span>';
-    if (st.kind === 'waiting') return '<span class="ac-status ac-status--pending">' + icon('timer') + '</span>';
-    if (st.kind === 'running') return '<span class="ac-status ac-status--pending">' + spinnerHtml() + '</span>';
-    return '';
-  }
-  function spinnerHtml() { return '<span class="acu-spinner" style="' + phaseDelay(0) + '" aria-label="Scanning"></span>'; }
+  function statusHtml(st) { return ACU.status(st, { delay: phaseMs(0) }); }
+  function spinnerHtml() { return ACU.spinner({ delay: phaseMs(0) }); }
 
   /* ---------- Headers ---------- */
   var splitMq = window.matchMedia('(min-width: 1200px)');
@@ -119,22 +105,23 @@
   }
   function sortHtml(disabled) {
     return '<div class="acu-menu-anchor ml-auto">' +
-      ACU.selectChip({ label: ui.sort === 'scan' ? 'Scan order' : 'Status', disabled: disabled, attrs: 'data-sort-trigger' }) +
-      '<div class="ac-menu right-0 top-[36px]" data-sort-menu hidden>' +
-        '<button type="button" class="ac-menu__item" data-sort="scan">Scan order' + (ui.sort === 'scan' ? icon('check-simple') : '') + '</button>' +
-        '<button type="button" class="ac-menu__item" data-sort="status">Status' + (ui.sort === 'status' ? icon('check-simple') : '') + '</button>' +
-      '</div></div>';
+      ACU.selectChip({ label: ui.sort === 'scan' ? 'Scan order' : 'Status', disabled: disabled, attrs: 'data-sort-trigger aria-haspopup="menu"' }) +
+      ACU.menu([
+        { label: 'Scan order', selected: ui.sort === 'scan', attrs: 'data-sort="scan"' },
+        { label: 'Status', selected: ui.sort === 'status', attrs: 'data-sort="status"' },
+      ], { cls: 'right-0 top-[36px]', attrs: 'data-sort-menu' }) +
+    '</div>';
   }
   function renderHeads() {
     // ≥ 1200: one title row per column (Figma)
-    sysHeadEl.innerHTML = '<h2 class="acu-title">Systems</h2>' + filterChips();
-    dtcHeadEl.innerHTML = '<h2 class="acu-title">DTCs' + (scanned() ? ' (' + liveDtcCount() + ')' : '') + '</h2>' + sortHtml(!hasScan() || !!run);
+    sysHeadEl.innerHTML = ACU.colHead('Systems', filterChips());
+    dtcHeadEl.innerHTML = ACU.colHead('DTCs' + (scanned() ? ' (' + liveDtcCount() + ')' : ''), sortHtml(!hasScan() || !!run));
     // < 1200: prototype header (hint before a scan, then ECU | DTC + filters or sort)
     if (isSplit()) { headEl.innerHTML = ''; return; }
-    if (!scanned()) { headEl.innerHTML = '<p class="ac-info-bar ac-body-m w-full">Tap on a category to view its sub systems</p>'; return; }
-    var seg = '<div class="ac-segmented acu-tabs">' + ['ecu', 'dtc'].map(function (v) {
-      return '<button type="button" class="ac-segmented__opt' + (ui.view === v ? ' is-selected' : '') + '" data-view="' + v + '">' + v.toUpperCase() + '</button>';
-    }).join('') + '</div>'; // sentence case (D-26); no divider after the tabs
+    if (!scanned()) { headEl.innerHTML = ACU.banner('Tap on a category to view its sub systems', 'info', 'w-full'); return; }
+    var seg = ACU.tabs(['ecu', 'dtc'].map(function (v) {
+      return { label: v.toUpperCase(), selected: ui.view === v, attrs: 'data-view="' + v + '"' };
+    })); // sentence case (D-26); no divider after the tabs
     headEl.innerHTML = seg + (ui.view === 'ecu' ? '<div class="ml-auto">' + filterChips() + '</div>' : sortHtml(!!run));
   }
 
@@ -186,7 +173,7 @@
     if (hasScan() && !run) {
       var total = AC.allDtcs().length;
       var scannedCount = scanOrderIdsForLast().filter(function (id) { var r = AC.resultFor(id); return r && r.status !== 'FAILED'; }).length;
-      html += '<p class="ac-info-bar ac-body-m">Last scan: ' + esc(D.lastScan.label) + ' (Systems: ' + scannedCount + ', DTCs: ' + total + ')</p>';
+      html += ACU.banner('Last scan: ' + D.lastScan.label + ' (Systems: ' + scannedCount + ', DTCs: ' + total + ')', 'info');
     }
     return html;
   }
@@ -220,10 +207,8 @@
       var live = liveEntries();
       var cards = live.length ? '<div class="acu-dtc-list">' + live.map(function (e) { return dtcCard(e, e.fresh ? 'is-new' : ''); }).join('') + '</div>' : '';
       var n = Math.max(2, SKELETON_SLOTS - live.length);
-      var sk = '';
-      for (var i = 0; i < n; i++) sk += '<div class="acu-skeleton" style="' + phaseDelay(i * SKELETON_STAGGER) + '" aria-hidden="true"></div>';
       // one wrapper: 8px between the last DTC card and the first skeleton (same as card to card)
-      return '<div class="acu-dtc-live">' + cards + '<div class="acu-skeleton-list" aria-busy="true" aria-label="Loading trouble codes">' + sk + '</div></div>';
+      return '<div class="acu-dtc-live">' + cards + ACU.skeletons(n, 0, phaseMs(0)) + '</div>';
     }
     var all = AC.allDtcs(), list = all;
     var g = ui.open ? AC.groupsById[ui.open] : null;
@@ -231,12 +216,10 @@
     if (ui.sort === 'status') list = list.slice().sort(function (a, b) { return STATUS_RANK[a.dtc.status] - STATUS_RANK[b.dtc.status]; });
     var html = '';
     if (g) {
-      html += '<div class="flex items-center gap-2"><span class="ac-body-s">Showing:</span>' +
-        ACU.chip({ label: g.short, selected: true, attrs: 'data-clear-highlight' }) +
-        '<span class="ml-auto ac-body-s ac-text-subtle">' + list.length + ' / ' + all.length + '</span></div>';
+      html += ACU.filterContext({ label: g.short, attrs: 'data-clear-highlight', count: list.length, total: all.length });
     }
     if (!list.length) {
-      html += '<div class="ac-empty py-16">' + icon('check-outline', 'w-14 h-14') + '<span class="ac-empty__title">No trouble codes</span><span class="ac-body-m">No trouble codes were found.</span></div>';
+      html += ACU.empty({ icon: 'check-outline', title: 'No trouble codes', text: 'No trouble codes were found.', cls: 'py-16' });
     } else {
       html += '<div class="acu-dtc-list">' + list.map(function (e) { return dtcCard(e); }).join('') + '</div>';
     }
@@ -264,16 +247,7 @@
     // Scan + scan selection (Figma 71311:25795): primary, then the instant-mix icon button with the
     // prototype's All systems / Custom menu (Custom turns on the checkboxes in the Systems list).
     footerEl.innerHTML =
-      '<span class="acu-scan-control">' +
-        ACU.btn({ label: label, variant: 'filled', cls: 'acu-btn--primary', disabled: selecting() && !n, attrs: 'data-start-scan' }) +
-        '<span class="acu-menu-anchor">' +
-          ACU.btn({ label: 'Scan selection', icon: 'instant-mix', iconOnly: true, cls: 'acu-btn--icon', attrs: 'data-filter-trigger aria-haspopup="menu"' }) +
-          '<div class="ac-menu acu-scan-menu" role="menu" data-filter-menu hidden>' +
-            '<button type="button" class="ac-menu__item" role="menuitemradio" aria-checked="' + !selecting() + '" data-mode="all">All systems' + (!selecting() ? icon('check-simple') : '') + '</button>' +
-            '<button type="button" class="ac-menu__item" role="menuitemradio" aria-checked="' + selecting() + '" data-mode="custom">Custom' + (selecting() ? icon('check-simple') : '') + '</button>' +
-          '</div>' +
-        '</span>' +
-      '</span>' +
+      ACU.scanControl({ label: label, disabled: selecting() && !n, custom: selecting() }) +
       '<span class="acu-action-bar__spacer"></span>' +
       '<span class="acu-action-bar__group">' +
         ACU.btn({ label: 'Generate report', icon: 'reports', iconOnly: !split, cls: split ? '' : 'acu-btn--icon', href: AC.base + 'report-generation/', disabled: !done }) +
@@ -312,26 +286,23 @@
   // freezeAt: stop with that row still checking (a frozen Canvas frame, ?state=preconditions).
   function preconditions(freezeAt) {
     var rows = [
-      { ic: 'wifi', label: 'Internet Connection' },
-      { ic: 'signal', label: 'VCI Link' },
-      { ic: 'car', label: 'Vehicle selection' },
-      { ic: 'battery', label: 'Battery Voltage' },
+      { icon: 'wifi', label: 'Internet Connection' },
+      { icon: 'signal', label: 'VCI Link' },
+      { icon: 'car', label: 'Vehicle selection' },
+      { icon: 'battery', label: 'Battery Voltage' },
     ];
-    var body = '<div class="flex flex-col items-center gap-5 pt-2"><span class="ac-spinner ac-spinner--lg"></span><p class="ac-body-m">Preparing to start System Scan ...</p></div>' +
-      '<div class="flex flex-col">' + rows.map(function (r, i) {
-        return '<div class="ac-precondition" data-pre="' + i + '"><span>' + icon(r.ic) + '</span><span class="ac-body-m flex-1">' + r.label + '</span><span class="flex items-center gap-2" data-pre-status></span></div>';
-      }).join('') + '</div>';
-    var p = AC.dialog({ body: body, actions: [{ id: 'cancel', label: 'Cancel', variant: 'text' }], centerActions: true, dismissible: false });
+    var body = ACU.loading('Preparing to start System Scan ...', 'pt-2') + ACU.checklist(rows);
+    var p = AC.dialog({ uplift: true, body: body, actions: [{ id: 'cancel', label: 'Cancel', variant: 'text' }], centerActions: true, dismissible: false });
     var overlay = document.getElementById('ac-overlay');
     var dlg = overlay.querySelector('.ac-dialog'); dlg.style.maxWidth = '366px'; dlg.style.paddingTop = '24px';
     var timers = [], i = 0;
     function tick() {
       var row = overlay.querySelector('[data-pre="' + i + '"] [data-pre-status]');
       if (!row) return;
-      row.innerHTML = '<span class="ac-spinner" style="width:14px;height:14px"></span>';
+      row.innerHTML = ACU.checkStatus('checking');
       if (freezeAt != null && i === freezeAt) return;
       timers.push(setTimeout(function () {
-        row.innerHTML = (i === 0 ? '<span class="ac-body-s" style="color:var(--ac-text-success)">Online</span>' : '') + '<span style="color:var(--ac-icon-brand)">' + icon('check', 'w-5 h-5') + '</span>';
+        row.innerHTML = ACU.checkStatus('done', i === 0 ? 'Online' : '');
         i++;
         if (i < rows.length) tick(); else timers.push(setTimeout(function () { AC.closeOverlay('ok'); }, 350));
       }, 450));
@@ -376,7 +347,7 @@
   function engineMismatch() {
     var e = D.vehicle.engineDetected;
     return AC.dialog({
-      icon: 'warning', title: 'Vehicle selection mismatch', wide: true,
+      uplift: true, icon: 'warning', title: 'Vehicle selection mismatch', wide: true,
       body: '<p class="ac-body-m">Detected engines do not match your vehicle selection. Confirm an engine to update it.</p>' +
         '<label class="flex items-center gap-3 ac-body-l py-2"><input type="radio" class="ac-radio" name="ac-engine" checked> ' + esc(e.name) + ' (Petrol)</label>',
       actions: [{ id: 'cancel', label: 'Cancel', variant: 'text' }, { id: 'confirm', label: 'Confirm', variant: 'filled' }],
@@ -407,11 +378,9 @@
       row('Systems with trouble codes', '<span class="ac-text-subtle">' + Object.keys(withCodes).length + '</span>') +
       row('Total trouble codes', '<span class="ac-text-subtle">' + all.length + '</span>') + '</div>' +
       '<div class="grid grid-cols-3 gap-3">' +
-        '<div class="ac-dtc-box acu-count-box ac-dtc-box--active"><span class="ac-headline-s">' + c.ACTIVE + '</span><span class="ac-body-s">Active</span></div>' +
-        '<div class="ac-dtc-box acu-count-box ac-dtc-box--pending"><span class="ac-headline-s">' + c.PENDING + '</span><span class="ac-body-s">Pending</span></div>' +
-        '<div class="ac-dtc-box acu-count-box ac-dtc-box--stored"><span class="ac-headline-s">' + c.STORED + '</span><span class="ac-body-s">Stored</span></div>' +
+        ACU.countBox(c.ACTIVE, 'active') + ACU.countBox(c.PENDING, 'pending') + ACU.countBox(c.STORED, 'stored') +
       '</div>' + (failed ? '<p class="ac-body-s ac-text-subtle">*Additional trouble codes may exist in unscanned systems</p>' : '');
-    return AC.dialog({ title: 'Scan complete', body: body, actions: [{ id: 'view', label: 'View result', variant: 'filled', block: true }], centerActions: true });
+    return AC.dialog({ uplift: true, title: 'Scan complete', body: body, actions: [{ id: 'view', label: 'View result', variant: 'filled', block: true }], centerActions: true });
   }
   function cancelScan() {
     if (!run) return;
@@ -423,13 +392,13 @@
   }
   function clearDtcs() {
     AC.dialog({
-      title: 'Clear all trouble codes?', wide: true,
+      uplift: true, title: 'Clear all trouble codes?', wide: true,
       body: '<p class="ac-body-m">This will clear all stored and pending DTCs from the vehicle and re-scan the systems afterward.</p>',
       actions: [{ id: 'cancel', label: 'Cancel', variant: 'text' }, { id: 'clear', label: 'Clear', variant: 'danger-filled' }],
     }).then(function (v) {
       if (v !== 'clear') return;
       var only = AC.state.scan && AC.state.scan.only;
-      AC.dialog({ body: '<div class="flex flex-col items-center gap-5 py-4"><span class="ac-spinner ac-spinner--lg"></span><p class="ac-body-m">Clearing trouble codes ...</p></div>', dismissible: false });
+      AC.dialog({ uplift: true, body: ACU.loading('Clearing trouble codes ...', 'py-4'), dismissible: false });
       setTimeout(function () {
         AC.closeOverlay();
         AC.setState({ scan: { status: 'done', only: only, cleared: true } });

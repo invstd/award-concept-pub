@@ -22,20 +22,16 @@
   cells('btn-filled', [[B.scan(), 'Default · 240px'], [B.scan({ label: 'Scan 3 systems', disabled: true }), 'Disabled']]);
   cells('btn-secondary', [[B.report(), 'Default'], [B.report({ disabled: true }), 'Disabled']]);
   cells('btn-danger', [[B.clear(), 'Clear DTCs'], [ACU.btn({ label: 'Cancel', icon: 'x', cls: 'acu-btn--primary-width acu-btn--danger-text' }), 'Cancel scan · 240px'], [B.clear({ disabled: true }), 'Disabled']]);
+  cells('btn-danger-filled', [[ACU.btn({ label: 'Clear', variant: 'danger' }), 'Clear · confirms in “Clear all trouble codes?”'], [ACU.btn({ label: 'Clear', variant: 'danger', disabled: true }), 'Disabled']]);
   cells('btn-icon', [[B.report({ iconOnly: true, cls: 'acu-btn--icon' }), 'Generate report · below 1200px'], [B.pick(), 'Scan selection'], [B.close(false), 'Close search · beside the field']]);
   // Sizes apply to every variant: M 42px is the default, S 32px for compact rows (a 26px title row)
-  cells('btn-size-m', [[ACU.btn({ label: 'Scan', variant: 'filled' }), 'Filled'], [B.report(), 'Secondary'], [B.close(false), 'Icon only · 42×42']]);
-  cells('btn-size-s', [[ACU.btn({ label: 'Scan', variant: 'filled', cls: 'acu-btn--s' }), 'Filled'], [B.report({ cls: 'acu-btn--s' }), 'Secondary'], [B.close(true), 'Icon only · 32×32 · search title row']]);
+  cells('btn-size-m', [[ACU.btn({ label: 'Scan', variant: 'filled' }), 'Filled'], [B.report(), 'Secondary'], [ACU.btn({ label: 'Clear', variant: 'danger' }), 'Filled danger'], [B.close(false), 'Icon only · 42×42']]);
+  cells('btn-size-s', [[ACU.btn({ label: 'Scan', variant: 'filled', cls: 'acu-btn--s' }), 'Filled'], [B.report({ cls: 'acu-btn--s' }), 'Secondary'], [ACU.btn({ label: 'Clear', variant: 'danger', cls: 'acu-btn--s' }), 'Filled danger'], [B.close(true), 'Icon only · 32×32 · search title row']]);
 
   /* Scan control and its menu (shown open, as after a click on the icon button) */
-  function scanControl(label) { return '<span class="acu-scan-control">' + B.scan({ label: label }) + B.pick() + '</span>'; }
+  function scanControl(label) { return ACU.scanControl({ label: label, custom: label !== 'Scan all systems', cls: 'acu-btn--primary-width' }); }
   function scanMenu(custom) {
-    return '<div class="acu-lib__menu-frame"><span class="acu-scan-control">' + B.scan({ label: custom ? 'Scan 3 systems' : 'Scan all systems' }) +
-      '<span class="acu-menu-anchor">' + B.pick() +
-      '<div class="ac-menu acu-scan-menu" role="menu">' +
-        '<button type="button" class="ac-menu__item" role="menuitemradio" aria-checked="' + !custom + '">All systems' + (!custom ? icon('check-simple') : '') + '</button>' +
-        '<button type="button" class="ac-menu__item" role="menuitemradio" aria-checked="' + !!custom + '">Custom' + (custom ? icon('check-simple') : '') + '</button>' +
-      '</div></span></span></div>';
+    return '<div class="acu-lib__menu-frame">' + ACU.scanControl({ label: custom ? 'Scan 3 systems' : 'Scan all systems', custom: custom, open: true, cls: 'acu-btn--primary-width' }) + '</div>';
   }
   cells('scan-control', [[scanControl('Scan all systems'), 'All systems'], [scanControl('Scan 3 systems'), 'Custom · the label follows the selection']]);
   cells('scan-menu', [[scanMenu(false), 'All systems chosen'], [scanMenu(true), 'Custom chosen · checkboxes on']]);
@@ -43,19 +39,19 @@
   /* Chips, badges, tabs */
   cells('chip-filter', [[ACU.chip({ label: 'Group' }), 'Default'], [ACU.chip({ label: 'Group', selected: true }), 'Selected'], [ACU.chip({ label: 'Only errors', disabled: true }), 'Disabled'], [ACU.chip({ label: 'Group', selected: true, disabled: true }), 'Selected · disabled']]);
   cells('chip-select', [[ACU.selectChip({ label: 'Scan order' }), 'Default · opens a menu'], [ACU.selectChip({ label: 'Scan order', disabled: true }), 'Disabled']]);
-  function count(n, kind) { return '<span class="ac-status"><span class="ac-dtc-count acu-count ac-dtc-count--' + kind + '">' + n + '</span></span>'; }
+  function count(n, kind) { var c = {}; c[kind.toUpperCase()] = n; return ACU.status({ kind: 'dtc', counts: c }); }
   cells('chip-count', [[count(2, 'active'), 'Active · 1 digit, 24×24'], [count(12, 'pending'), 'Pending · 2 digits hug'], [count(128, 'stored'), 'Stored · 3 digits']]);
-  function box(n, kind, label) { return '<div class="ac-dtc-box acu-count-box ac-dtc-box--' + kind + ' acu-ds__count-box"><span class="ac-headline-s">' + n + '</span><span class="ac-body-s">' + label + '</span></div>'; }
+  function box(n, kind, label) { return ACU.countBox(n, kind, label, 'acu-ds__count-box'); }
   cells('chip-count-box', [[box(1, 'active', 'Active'), 'Active'], [box(1, 'pending', 'Pending'), 'Pending'], [box(0, 'stored', 'Stored'), 'Stored']]);
   // One component; width is the only option: default hugs its labels, fill (ac-segmented--fill) shares the full width
   cells('chip-tabs', [
-    ['<div class="ac-segmented acu-tabs"><button type="button" class="ac-segmented__opt is-selected">ECU</button><button type="button" class="ac-segmented__opt">DTC</button></div>', 'Default · as wide as its labels · ECU / DTC in the scan pane'],
-    ['<div class="ac-segmented ac-segmented--fill acu-tabs"><button type="button" class="ac-segmented__opt">Vehicle tasks</button><button type="button" class="ac-segmented__opt is-selected">Systems</button></div>', 'Fill · tabs share the container width · Vehicle tasks / Systems below 840px'],
+    [ACU.tabs([{ label: 'ECU', selected: true }, { label: 'DTC' }]), 'Default · as wide as its labels · ECU / DTC in the scan pane'],
+    [ACU.tabs([{ label: 'Vehicle tasks' }, { label: 'Systems', selected: true }], { fill: true }), 'Fill · tabs share the container width · Vehicle tasks / Systems below 840px'],
   ]);
 
   /* Checkbox, spinner, toggle */
   cells('checkbox', [[ACU.checkbox({}), 'Unchecked'], [ACU.checkbox({ checked: true }), 'Checked'], [ACU.checkbox({ checked: true, disabled: true }), 'Checked · disabled while scanning']]);
-  cells('spinner', [[ACU.spinner(), '24px · replaces a row icon']]);
+  cells('spinner', [[ACU.spinner({ size: 'l', label: 'Loading' }), 'L · 32px · loading dialogs'], [ACU.spinner(), 'M · 24px · replaces a row icon'], [ACU.spinner({ size: 's', label: 'Checking' }), 'S · 16px · check rows']]);
   cells('toggle', [[ACU.toggle({ label: 'Demo mode' }), 'Off'], [ACU.toggle({ label: 'Demo mode', checked: true }), 'On'], [ACU.toggle({ label: 'Demo mode', disabled: true }), 'Off · disabled'], [ACU.toggle({ label: 'Demo mode', checked: true, disabled: true }), 'On · disabled']]);
 
   /* System rows */
@@ -65,8 +61,8 @@
   var name = esc(g.name || 'Engine (Petrol)');
   cells('row-category', [[sys('', ACU.systemRow(chev({ icon: g.icon, label: name }))), 'Default'], [sys('is-open', ACU.systemRow(chev({ icon: g.icon, label: name }))), 'Open']]);
   cells('row-selection', [[sys('', ACU.systemRow(chev({ icon: g.icon, label: name, checkbox: ACU.checkbox({}) }))), 'Unchecked'], [sys('', ACU.systemRow(chev({ icon: g.icon, label: name, checkbox: ACU.checkbox({ checked: true }) }))), 'Checked']]);
-  cells('row-scan', [[sys('is-waiting', ACU.systemRow(chev({ icon: g.icon, label: name, status: '<span class="ac-status ac-status--pending">' + icon('timer') + '</span>' }))), 'Waiting'], [sys('is-scanning', ACU.systemRow(chev({ icon: g.icon, label: name, scanning: true, checkbox: ACU.checkbox({ checked: true, disabled: true }) }))), 'Scanning']]);
-  cells('row-result', [[sys('', ACU.systemRow(chev({ icon: g.icon, label: name, status: '<span class="ac-status"><span class="ac-dtc-count acu-count ac-dtc-count--active">2</span><span class="ac-dtc-count acu-count ac-dtc-count--stored">1</span></span>' }))), 'Trouble codes'], [sys('', ACU.systemRow(chev({ icon: g.icon, label: 'Security', status: '<span class="ac-status ac-status--ok">' + icon('check-simple') + '</span>' }))), 'OK']]);
+  cells('row-scan', [[sys('is-waiting', ACU.systemRow(chev({ icon: g.icon, label: name, status: ACU.status({ kind: 'waiting' }) }))), 'Waiting'], [sys('is-scanning', ACU.systemRow(chev({ icon: g.icon, label: name, scanning: true, checkbox: ACU.checkbox({ checked: true, disabled: true }) }))), 'Scanning']]);
+  cells('row-result', [[sys('', ACU.systemRow(chev({ icon: g.icon, label: name, status: ACU.status({ kind: 'dtc', counts: { ACTIVE: 2, STORED: 1 } }) }))), 'Trouble codes'], [sys('', ACU.systemRow(chev({ icon: g.icon, label: 'Security', status: ACU.status({ kind: 'ok' }) }))), 'OK']]);
   cells('row-sub', [['<div class="acu-subsystems">' + ACU.systemRow({ href: '#system-row', icon: g.icon, label: 'B58B30M0', checkbox: ACU.checkbox({ checked: true }) }) + '</div>', 'Inside an open category']]);
 
   /* DTC pane */
@@ -83,8 +79,8 @@
   /* Status chip (C-17): the shared staging renderer for trouble codes, the small chip for other states */
   cells('status-dtc', ['Active', 'Pending', 'Stored'].map(function (st) { return [AC.statusChip(st), st + (st === 'Active' ? ' · danger' : st === 'Pending' ? ' · warning' : ' · neutral')]; }));
   cells('status-other', [
-    ['<span class="ac-chip ac-chip--small ac-chip--info">In progress</span>', 'Info · session, VCI Ready'],
-    ['<span class="ac-chip ac-chip--small ac-chip--success">Good</span>', 'Success · Good, Completed'],
+    [ACU.statusChip('info', 'In progress'), 'Info · session, VCI Ready'],
+    [ACU.statusChip('success', 'Good'), 'Success · Good, Completed'],
   ]);
 
   /* DTC card (C-16): one card per status, then default and hover */
@@ -102,6 +98,26 @@
     ['<div class="acu-lib__search-frame ac-scroll acu-search-results">' + AC.functionSearchHtml('brake', []) + '</div>', 'Results for “brake”', 'acu-ds__cell--field'],
     ['<div class="acu-lib__search-frame acu-search-results">' + AC.functionSearchHtml('zzz', []) + '</div>', 'No matching functions', 'acu-ds__cell--field'],
   ]);
+
+  /* Banner, filter context row, empty state (C-18 – C-20) */
+  cells('banner', [
+    [ACU.banner('Your trouble codes will be listed here after running a scan'), 'Empty DTC pane · siren icon'],
+    [ACU.banner('Tap on a category to view its sub systems', 'info'), 'Hint · before a scan, in place of the ECU / DTC tabs'],
+    [ACU.banner('Last scan: ' + D.lastScan.label + ' (Systems: 14, DTCs: 5)', 'info'), 'Summary · under the Systems list after a scan'],
+  ]);
+  var fg = D.groups[2] || D.groups[0];
+  cells('filter-context', [[ACU.filterContext({ label: fg.short, count: 2, total: 5 }), 'A category is open · the chip clears it']]);
+  cells('empty-state', [[ACU.empty({ icon: 'check-outline', title: 'No trouble codes', text: 'No trouble codes were found.', cls: 'py-16' }), 'DTC pane after a scan with no codes', 'acu-ds__cell--field']]);
+
+  /* Loading and check list (C-21), as they sit in their dialogs */
+  cells('loading', [['<div class="acu-ds__frame-dialog">' + ACU.loading('Clearing trouble codes ...', 'py-4') + '</div>', 'Clearing trouble codes']]);
+  var checks = ACU.checklist([{ icon: 'wifi', label: 'Internet Connection' }, { icon: 'signal', label: 'VCI Link' }, { icon: 'car', label: 'Vehicle selection' }]);
+  var cs = slot('checklist');
+  if (cs) {
+    cells('checklist', [['<div class="acu-ds__frame-dialog">' + ACU.loading('Preparing to start System Scan ...', 'pt-2') + checks + '</div>', 'Preconditions · passed, passed with a value, checking']]);
+    var st = cs.querySelectorAll('[data-pre-status]');
+    st[0].innerHTML = ACU.checkStatus('done', 'Online'); st[1].innerHTML = ACU.checkStatus('done'); st[2].innerHTML = ACU.checkStatus('checking');
+  }
 
   /* Action bar */
   function bar(left, running) {
@@ -128,6 +144,7 @@
   if (sb) sb.innerHTML = matrix(['Default', 'Hover', 'Pressed', 'Focus', 'Disabled'], [
     ['Filled', [ACU.btn({ label: 'Scan', variant: 'filled' })], [hover(ACU.btn({ label: 'Scan', variant: 'filled' }), 'bg-brand-hovered'), 'bg-brand-hovered'], null, null, [ACU.btn({ label: 'Scan', variant: 'filled', disabled: true }), 'disabled tokens']],
     ['Secondary', [B.report()], [hover(B.report(), 'elevation-raised-hovered'), 'elevation-raised-hovered'], null, null, [B.report({ disabled: true }), 'disabled tokens']],
+    ['Filled danger', [ACU.btn({ label: 'Clear', variant: 'danger' })], [hover(ACU.btn({ label: 'Clear', variant: 'danger' }), 'bg-danger-bold-hovered'), 'bg-danger-bold-hovered'], null, null, [ACU.btn({ label: 'Clear', variant: 'danger', disabled: true }), 'disabled tokens']],
     ['Danger text', [B.clear()], [hover(B.clear(), 'elevation-raised-hovered'), 'elevation-raised-hovered'], null, null, [B.clear({ disabled: true }), 'disabled tokens']],
     ['Icon only', [B.close(false)], [hover(B.close(false), 'elevation-raised-hovered'), 'elevation-raised-hovered'], null, null, [B.close(false, { disabled: true }), 'disabled tokens']],
   ]);
