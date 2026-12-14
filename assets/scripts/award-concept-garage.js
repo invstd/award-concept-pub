@@ -304,7 +304,7 @@
         return;
       }
       if (e.target.closest('[data-garage-doc]')) { errorDialog('Report download failed', 'We could not download this report. Please check your connection and try again.', 'error', 'Close'); return; }
-      if ((t = e.target.closest('[data-doc-filter]')) && t.getAttribute('data-doc-filter') === 'Photos') { AC.oops(); return; }
+      if ((t = e.target.closest('[data-doc-filter]')) && t.getAttribute('data-doc-filter') === 'Photos') { AC.oops({ uplift: UP }); return; }
       if (e.target.closest('[data-garage-new]')) {
         var v = vehicles[sel];
         AC.startSession({ source: 'garage', title: v.title, secondary: v.vin ? (v.vrm || '***' + v.vin.slice(-4)) : v.vrm, bothEngines: true });
@@ -317,16 +317,14 @@
      * Inside the Canvas (AC.embedded), ?state= opens the page in one Garage state so the board can show
      * them side by side (studio.config.json → canvas.axes.garage). On phones "garage" is the list and
      * every other state is the vehicle screen.
-     *   garage | documents | no-vin | details | no-render | no-match | edit-error | delete
+     *   garage | documents | no-vin | details | edit-error | delete
      */
     var frozen = UP && AC.embedded ? new URLSearchParams(location.search).get('state') : null;
     if (frozen && frozen !== 'garage') {
-      onVehicle = frozen !== 'no-match';
+      onVehicle = true;
       if (frozen === 'documents') tab = 'documents';
       if (frozen === 'no-vin') { sel = 1; tab = 'documents'; }
       if (frozen === 'details') tab = 'info';
-      if (frozen === 'no-render') { sel = 2; open = {}; open[2] = true; }
-      if (frozen === 'no-match') { q = 'tesla'; garage.querySelector('[data-garage-search]').value = 'Tesla'; }
     }
     render();
     if (frozen === 'edit-error') {

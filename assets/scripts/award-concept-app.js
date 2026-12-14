@@ -200,7 +200,12 @@
     return openOverlay(html, { dismissible: opts.dismissible });
   }
   // Staging's older "modal dialog" style (Oops! Something went wrong.): raised panel, text OK button.
-  function oops() {
+  // opts.uplift: on uplift pages the same words in the standard dialog (radius, uplift buttons), like every other uplift dialog.
+  function oops(opts) {
+    if (opts && opts.uplift) {
+      return dialog({ title: 'Oops! Something went wrong.', body: '<p class="ac-body-m">Please update the app to the latest version to access this feature!</p>',
+        actions: [{ id: 'ok', label: 'OK', variant: 'filled' }], endActions: true, dismissible: false, uplift: true });
+    }
     var html = '<section class="ac-modal" role="dialog" aria-modal="true">' +
       '<h2 class="ac-headline-s px-6 pb-3">Oops! Something went wrong.</h2>' +
       '<p class="ac-body-l px-6" style="color:var(--ac-text-subtlest)">Please update the app to the latest version to access this feature!</p>' +
