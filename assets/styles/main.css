@@ -20687,6 +20687,13 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     .acu-garage__vehicle-head {
       display: flex;
     }
+    .acu-garage__history > .acu-tabs {
+      flex: none;
+      align-self: flex-start;
+    }
+    .acu-garage__history > .acu-tabs .ac-segmented__opt {
+      flex: none;
+    }
   }
 }
 @font-face {
