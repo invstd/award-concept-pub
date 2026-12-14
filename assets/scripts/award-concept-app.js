@@ -188,7 +188,8 @@
     // opts.uplift: actions drawn with the uplift buttons (ACU.btn, C-05); the mirror keeps staging's buttons
     var acu = opts.uplift && window.ACU;
     var actions = (opts.actions || []).map(function (a) {
-      if (acu) return acu.btn({ label: a.label, icon: a.icon, variant: a.variant === 'filled' ? 'filled' : a.variant === 'danger-filled' ? 'danger' : 'secondary', cls: a.block ? 'acu-btn--block' : '', attrs: 'data-ac-action="' + esc(a.id) + '"' });
+      // uplift: Cancel always carries the x icon (C-05), like Cancel scan
+      if (acu) return acu.btn({ label: a.label, icon: a.icon || (a.id === 'cancel' ? 'x' : null), variant: a.variant === 'filled' ? 'filled' : a.variant === 'danger-filled' ? 'danger' : 'secondary', cls: a.block ? 'acu-btn--block' : '', attrs: 'data-ac-action="' + esc(a.id) + '"' });
       var cls = a.variant === 'filled' ? 'ac-btn--filled' : a.variant === 'danger-filled' ? 'ac-btn--danger-filled' : a.variant === 'outlined' ? '' : 'ac-btn--text';
       return '<button type="button" class="ac-btn ' + cls + (a.block ? ' ac-btn--block' : '') + '" data-ac-action="' + esc(a.id) + '">' + esc(a.label) + '</button>';
     }).join('');
