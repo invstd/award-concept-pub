@@ -18743,6 +18743,9 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     color: var(--ac-icon-success);
   }
   .acu-banner--neutral {
+    justify-content: center;
+    padding: 8px 24px;
+    text-align: center;
     background: var(--ac-elevation-sunken);
     color: var(--ac-text-subtle);
   }

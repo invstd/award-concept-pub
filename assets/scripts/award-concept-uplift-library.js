@@ -110,7 +110,7 @@
     [ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'warning-outline', 'acu-banner--warning'), 'Warning · something stops the task'],
     [ACU.banner('The registration number could not be saved. Please try again.', 'error-outline', 'acu-banner--danger'), 'Error · an action failed'],
     [ACU.banner('Report saved.', 'check-outline', 'acu-banner--success'), 'Success · an action finished'],
-    [ACU.banner('Session ID: ' + D.garage.vehicles[0].id, null, 'acu-banner--neutral'), 'Neutral · no icon · a short technical note (example: a session ID from the demo data)'],
+    [ACU.banner('Last scan: ' + D.lastScan.label + ' (Systems: 12, DTCs: 5)', null, 'acu-banner--neutral'), 'Neutral · no icon, centred · a short technical note (staging’s grey info bar)'],
   ]);
   var fg = D.groups[2] || D.groups[0];
   cells('filter-context', [[ACU.filterContext({ label: fg.short, count: 2, total: 5 }), 'A category is open · the chip clears it']]);
