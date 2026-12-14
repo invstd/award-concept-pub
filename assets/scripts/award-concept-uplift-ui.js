@@ -23,10 +23,11 @@
       (o.iconOnly ? ' aria-label="' + esc(o.label) + '"' : '') + attrs(o.attrs) + '>' + inner + '</button>';
   }
 
-  // Filter chip (Group / Only errors). selected shows the check; o.count adds a number badge (Garage documents).
+  // Filter chip (Group / Only errors). selected shows the check; o.count adds staging's round count badge
+  // (ac-badge: brand fill on the selected chip, light fill otherwise; Garage documents).
   function chip(o) {
     return '<button type="button" class="acu-chip' + (o.selected ? ' is-selected' : '') + '"' + (o.disabled ? ' disabled' : '') + attrs(o.attrs) + '>' +
-      (o.selected ? icon('check-simple') : '') + esc(o.label) + (o.count != null ? count(o.count, 'stored') : '') + '</button>';
+      (o.selected ? icon('check-simple') : '') + esc(o.label) + (o.count != null ? '<span class="ac-badge' + (o.selected ? '' : ' ac-badge--light') + '">' + o.count + '</span>' : '') + '</button>';
   }
   // Select chip (Scan order ▾)
   function selectChip(o) {

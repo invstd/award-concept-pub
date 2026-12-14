@@ -133,7 +133,7 @@
         ACU.btn({ label: 'Generate report', icon: 'reports' }) + ACU.btn({ label: 'Resume session', variant: 'filled' }) + '</span>' });
   }
   cells('session-card', [[sessionCard(false), 'Closed'], [sessionCard(true), 'Open · events, then the session’s actions']]);
-  cells('doc-filters', [[[['All', 3, true], ['Reports', 3], ['Photos', 0]].map(function (c) { return ACU.chip({ label: c[0], count: c[1], selected: c[2] }); }).join(' '), 'Filter chips with a number badge']]);
+  cells('doc-filters', [[[['All', 3, true], ['Reports', 3], ['Photos', 0]].map(function (c) { return ACU.chip({ label: c[0], count: c[1], selected: c[2] }); }).join(' '), 'Filter chips with a count · staging’s round badge, brand when selected, inverted otherwise']]);
   cells('doc-card', [
     [ACU.docCard({ kind: 'Report', name: 'Unknown', date: GD.documents[0].date }), 'Report'],
     [ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'info'), 'No VIN · banner in place of the list'],

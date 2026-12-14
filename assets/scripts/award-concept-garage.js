@@ -33,6 +33,7 @@
     var xlMq = window.matchMedia('(min-width: 1600px)');
     var tab = params.get('tab') || 'sessions';
     var open = { 0: true };
+    var docFilter = 'All'; // uplift document filter: All | Reports (Photos shows staging's Oops)
     var q = '';
     var vehicles = G.vehicles.map(function (v, i) {
       var masked = v.vin ? '***' + v.vin.slice(-4) : null;
@@ -177,8 +178,8 @@
     }
     function upDocuments(v) {
       if (!v.vin) return ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'info');
-      return '<div class="acu-garage__filters">' + [['All', 3, true], ['Reports', 3], ['Photos', 0]].map(function (c) {
-        return ACU.chip({ label: c[0], count: c[1], selected: c[2], attrs: 'data-doc-filter="' + c[0] + '"' });
+      return '<div class="acu-garage__filters">' + [['All', 3], ['Reports', 3], ['Photos', 0]].map(function (c) {
+        return ACU.chip({ label: c[0], count: c[1], selected: c[0] === docFilter, attrs: 'data-doc-filter="' + c[0] + '"' });
       }).join('') + '</div><div class="acu-garage__docs">' + G.documents.map(function (d) {
         return ACU.docCard({ kind: 'Report', name: sentence(d.name), date: d.date, attrs: 'data-garage-doc' });
       }).join('') + '</div>';
@@ -285,7 +286,7 @@
     garage.addEventListener('click', function (e) {
       var t;
       if ((t = e.target.closest('[data-garage-vehicle]'))) {
-        sel = +t.getAttribute('data-garage-vehicle'); tab = 'sessions'; open = {}; if (sel === 0) open[0] = true;
+        sel = +t.getAttribute('data-garage-vehicle'); tab = 'sessions'; docFilter = 'All'; open = {}; if (sel === 0) open[0] = true;
         if (narrowMq.matches && !onVehicle) history.pushState(null, '', location.pathname + '?v=' + sel);
         onVehicle = true; render(); return;
       }
@@ -304,7 +305,12 @@
         return;
       }
       if (e.target.closest('[data-garage-doc]')) { errorDialog('Report download failed', 'We could not download this report. Please check your connection and try again.', 'error', 'Close'); return; }
-      if ((t = e.target.closest('[data-doc-filter]')) && t.getAttribute('data-doc-filter') === 'Photos') { AC.oops({ uplift: UP }); return; }
+      if ((t = e.target.closest('[data-doc-filter]'))) {
+        var f = t.getAttribute('data-doc-filter');
+        if (f === 'Photos') { AC.oops({ uplift: UP }); return; }
+        if (UP && f !== docFilter) { docFilter = f; renderDetail(); } // every demo document is a report, so both show the same list
+        return;
+      }
       if (e.target.closest('[data-garage-new]')) {
         var v = vehicles[sel];
         AC.startSession({ source: 'garage', title: v.title, secondary: v.vin ? (v.vrm || '***' + v.vin.slice(-4)) : v.vrm, bothEngines: true });

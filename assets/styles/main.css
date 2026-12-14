@@ -20608,9 +20608,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     flex-wrap: wrap;
     gap: 8px;
   }
-  .acu-garage__filters .acu-count {
-    margin-right: -6px;
-  }
   .acu-garage__docs {
     display: flex;
     flex-direction: column;
