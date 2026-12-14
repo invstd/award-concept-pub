@@ -118,8 +118,8 @@
 
   /* Garage parts (C-09 at rest, C-22 – C-25), with the Garage demo data */
   var GD = D.garage, carDir = AC.assets + 'images/award-concept/car/';
-  cells('vehicle-card-garage', [['<div class="acu-lib__card-frame">' + ACU.vehicleCard({ value: { icon: 'road', text: GD.mileage }, lastSeen: '13 Dec, 10:43',
-    car: { dark: carDir + 'bmw-3-series-2019-dark.webp', light: carDir + 'bmw-3-series-2019-light.webp', alt: GD.firstDetail.title } }) + '</div>', 'At rest · mileage instead of the battery, no chips']]);
+  cells('vehicle-card-garage', [['<div class="acu-lib__card-frame">' + ACU.vehicleCard({ status: ACU.mileage({ value: GD.mileage, read: '13 Dec · 10:41', change: '— km' }), lastSeen: '13 Dec, 10:43',
+    car: { dark: carDir + 'bmw-3-series-2019-dark.webp', light: carDir + 'bmw-3-series-2019-light.webp', alt: GD.firstDetail.title } }) + '</div>', 'At rest · mileage row in place of chips and battery']]);
   var gv = GD.vehicles;
   cells('vehicle-item', [
     [ACU.vehicleItem({ title: gv[1].title, subtitle: 'Vehicle ID missing · ' + gv[1].engine, when: '3 Dec' }), 'Default'],

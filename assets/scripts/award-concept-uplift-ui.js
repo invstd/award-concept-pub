@@ -215,12 +215,19 @@
     return '<div class="acu-car"><img class="acu-car__img ac-dark-only" src="' + o.dark + '" alt="' + esc(o.alt || '') + '" decoding="async">' +
       '<img class="acu-car__img ac-light-only" src="' + o.light + '" alt="' + esc(o.alt || '') + '" decoding="async"></div>';
   }
-  // Vehicle card at rest (C-09): status row (o.chips left, o.value { icon, text } right), car, "Last seen" footer.
-  // The Diagnostics card (with session row and sweep) is the Nunjucks twin acu.vehicleCard().
+  // Mileage row (C-09, staging's Garage reading): road icon, reading + when it was read, change since the last visit.
+  // o: { value, read, change }
+  function mileage(o) {
+    return '<div class="acu-mileage"><span class="acu-mileage__main"><span class="acu-mileage__icon">' + icon('road') + '</span>' +
+      '<span class="acu-mileage__text"><strong class="acu-mileage__value">' + esc(o.value) + '</strong><span class="acu-mileage__note">Last read ' + esc(o.read) + '</span></span></span>' +
+      '<span class="acu-mileage__change"><strong class="acu-mileage__value">' + esc(o.change) + '</strong><span class="acu-mileage__note">since last visit</span></span></div>';
+  }
+  // Vehicle card at rest (C-09): status row (o.status html, e.g. the mileage row; or o.chips left, o.value { icon, text } right),
+  // car, "Last seen" footer. The Diagnostics card (with session row and sweep) is the Nunjucks twin acu.vehicleCard().
   function vehicleCard(o) {
     return '<div class="acu-vehicle-card">' +
-      '<div class="acu-vehicle-card__status"><div class="acu-vehicle-card__chips">' + (o.chips || '') + '</div>' +
-        (o.value ? '<span class="acu-vehicle-card__value">' + icon(o.value.icon) + esc(o.value.text) + '</span>' : '') + '</div>' +
+      '<div class="acu-vehicle-card__status">' + (o.status || ('<div class="acu-vehicle-card__chips">' + (o.chips || '') + '</div>' +
+        (o.value ? '<span class="acu-vehicle-card__value">' + icon(o.value.icon) + esc(o.value.text) + '</span>' : ''))) + '</div>' +
       '<div class="acu-vehicle-card__image">' + car(o.car) + '</div>' +
       '<div class="acu-vehicle-card__footer"><span class="acu-last-seen">' + icon('history') + '<span>Last seen: ' + esc(o.lastSeen) + '</span></span></div>' +
     '</div>';
@@ -302,6 +309,6 @@
     statusChip: statusChip, title: title, colHead: colHead, tabs: tabs, menu: menu, scanControl: scanControl,
     count: count, countBox: countBox, status: status,
     filterContext: filterContext, empty: empty, loading: loading, checklist: checklist, checkStatus: checkStatus,
-    car: car, vehicleCard: vehicleCard, vehicleItem: vehicleItem, sessionCard: sessionCard, docCard: docCard, detailList: detailList, field: field,
+    car: car, mileage: mileage, vehicleCard: vehicleCard, vehicleItem: vehicleItem, sessionCard: sessionCard, docCard: docCard, detailList: detailList, field: field,
   };
 })();

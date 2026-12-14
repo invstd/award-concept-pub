@@ -184,6 +184,11 @@
         return ACU.docCard({ kind: 'Report', name: sentence(d.name), date: d.date, attrs: 'data-garage-doc' });
       }).join('') + '</div>';
     }
+    // Staging's mileage reading: read 16 min after the session start, no earlier visit to compare with in the demo
+    function upMileage(v) {
+      var read = new Date(v.date.getTime() + 16 * 6e4);
+      return ACU.mileage({ value: G.mileage, read: dm(read) + ' · ' + hm(read), change: '— km' });
+    }
     function upVehicle(v) {
       var first = v.index === 0, last = new Date(v.date.getTime() + 18 * 6e4);
       var vrm = first ? G.firstDetail.meta[0] : (v.vrm || ''), car = document.querySelector('#ac-car-src'), dir = AC.assets + 'images/award-concept/car/';
@@ -194,7 +199,7 @@
         .map(function (r) { return { label: r[0], value: esc(r[1]) }; });
       rows[2] = [{ label: 'Last seen', value: last.getDate() + ' ' + MONTHS[last.getMonth()] + ' ' + last.getFullYear() + ' - ' + hm(last) }, { label: 'Last worked by', value: esc(G.technician) }];
       return ACU.vehicleCard({
-        value: { icon: 'road', text: G.mileage }, lastSeen: dm(last) + ', ' + hm(last),
+        status: upMileage(v), lastSeen: dm(last) + ', ' + hm(last),
         car: first ? { dark: dir + 'bmw-3-series-2019-dark.webp', light: dir + 'bmw-3-series-2019-light.webp', alt: v.detailTitle } : { svg: car ? car.innerHTML : '' },
       }) + ACU.detailList(rows);
     }
@@ -206,6 +211,7 @@
           '<div class="acu-garage__head"><div class="acu-garage__heading"><h2 class="acu-title acu-garage__name">' + esc(v.detailTitle) + '</h2>' +
             '<p class="acu-garage__meta">' + v.meta.map(esc).join(' · ') + '</p></div>' +
             ACU.btn({ label: 'Vehicle details', cls: 'acu-btn--s acu-garage__details-btn', attrs: 'data-garage-edit' }) + '</div>' +
+          '<div class="acu-garage__mileage">' + upMileage(v) + '</div>' + // below 1200; from 1200 the vehicle card shows it
           ACU.tabs([{ label: 'Sessions', selected: !docs, attrs: 'data-garage-tab="sessions"' }, { label: 'Documents', selected: docs, attrs: 'data-garage-tab="documents"' }], { fill: true }) +
           '<div class="acu-col__scroll">' + (docs ? upDocuments(v) : upSessions(v)) + '</div></div>' +
         '<div class="acu-col acu-garage__vehicle"><div class="acu-col__head acu-garage__vehicle-head">' + ACU.title('Vehicle details') +

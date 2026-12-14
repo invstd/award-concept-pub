@@ -18445,6 +18445,62 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     gap: 6px;
     margin-left: auto;
   }
+  .acu-mileage {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+  }
+  .acu-mileage__main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .acu-mileage__icon {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ac-bg-selected);
+    color: var(--ac-icon-subtle);
+  }
+  .acu-mileage__icon .ac-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .acu-mileage__text, .acu-mileage__change {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .acu-mileage__change {
+    align-items: flex-end;
+    text-align: right;
+    flex: none;
+  }
+  .acu-mileage__value {
+    font-family: "Fabrikat";
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 700;
+    color: var(--ac-text-default);
+    white-space: nowrap;
+  }
+  .acu-mileage__change .acu-mileage__value {
+    color: var(--ac-text-brand);
+  }
+  .acu-mileage__note {
+    font-family: "Work Sans";
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ac-text-subtle);
+    white-space: nowrap;
+  }
   .acu-vehicle-card__battery .ac-icon, .acu-vehicle-card__value .ac-icon {
     width: 20px;
     height: 20px;
@@ -20603,6 +20659,9 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-garage__details-btn {
     flex: none;
   }
+  .acu-garage__mileage {
+    flex: none;
+  }
   .acu-garage__history > .acu-tabs {
     flex: none;
   }
@@ -20675,7 +20734,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     .acu-garage__panels {
       padding: 0 24px;
     }
-    .acu-garage__details-btn, .acu-garage__close {
+    .acu-garage__details-btn, .acu-garage__close, .acu-garage__mileage {
       display: none;
     }
     .acu-garage__vehicle, .acu-garage[data-view] .acu-garage__vehicle {
