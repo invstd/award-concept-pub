@@ -312,7 +312,7 @@
       if (e.target.closest('[data-garage-delete]')) {
         AC.dialog({ icon: 'error', title: 'Delete session?', body: '<p class="ac-body-m">This session will be removed from the vehicle history.</p>',
           // uplift: Delete destroys data, so it confirms with filled danger (C-05)
-          actions: [{ id: 'cancel', label: 'Cancel', variant: 'text' }, { id: 'delete', label: 'Delete', variant: UP ? 'danger-filled' : 'filled' }], uplift: UP })
+          actions: [{ id: 'cancel', label: 'Cancel', variant: 'text', icon: 'x' }, { id: 'delete', label: 'Delete', variant: UP ? 'danger-filled' : 'filled', icon: 'trash' }], uplift: UP })
           .then(function (a) { if (a === 'delete') notInDemo(); });
         return;
       }
