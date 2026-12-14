@@ -17877,6 +17877,10 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     color: var(--ac-text-default);
     white-space: nowrap;
   }
+  .acu-title--s {
+    font-size: 17px;
+    line-height: 24px;
+  }
   .acu-btn {
     display: inline-flex;
     align-items: center;

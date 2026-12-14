@@ -59,8 +59,8 @@
   // kind: info | success | danger | warning | neutral. Nunjucks twin: acu.statusChip()
   function statusChip(kind, label) { return '<span class="ac-chip ac-chip--small ac-chip--' + kind + '">' + esc(label) + '</span>'; }
 
-  // Section title (C-02). The Nunjucks twin is acu.title().
-  function title(text) { return '<h2 class="acu-title">' + text + '</h2>'; }
+  // Section title (C-02). cls 'acu-title--s' = Title S for a group inside a list. The Nunjucks twin is acu.title().
+  function title(text, cls) { return '<h2 class="acu-title' + (cls ? ' ' + cls : '') + '">' + text + '</h2>'; }
   // Column title row (C-14): title, then the column's controls (chips, sort) on the right
   function colHead(text, controls) { return title(text) + (controls || ''); }
 

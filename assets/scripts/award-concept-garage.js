@@ -155,7 +155,7 @@
       garage.querySelector('[data-garage-list]').innerHTML = ['Today', 'Yesterday', 'This Week', 'Older'].map(function (g) {
         var items = list.filter(function (v) { return v.group === g; });
         if (!items.length) return '';
-        return '<section class="acu-garage__group">' + ACU.title(GROUP_LABEL[g] || g) + '<div class="acu-garage__items">' + items.map(function (v) {
+        return '<section class="acu-garage__group">' + ACU.title(GROUP_LABEL[g] || g, 'acu-title--s') + '<div class="acu-garage__items">' + items.map(function (v) {
           return ACU.vehicleItem({ title: v.title, subtitle: v.subtitle, when: v.when, selected: v.index === sel && (onVehicle || !narrowMq.matches),
             attrs: 'data-garage-vehicle="' + v.index + '"' });
         }).join('') + '</div></section>';
