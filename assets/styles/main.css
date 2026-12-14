@@ -18981,9 +18981,6 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
       right: 12px;
       bottom: 12px;
     }
-    body:has(.ac-bottom-nav--uplift) .acu-diag .ac-diag__scan {
-      padding-bottom: 86px;
-    }
   }
   .acu-diag {
     --acu-tasks-pb: 98px;
@@ -19179,6 +19176,11 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     width: 100%;
     max-width: 1480px;
     margin-inline: auto;
+  }
+  @media (max-width: 599px) {
+    body:has(.ac-bottom-nav--uplift) .acu-shell > .acu-shell__work:has(> .acu-action-bar) {
+      padding-bottom: 86px;
+    }
   }
   @media (min-width: 840px) {
     .acu-shell > .acu-shell__context {

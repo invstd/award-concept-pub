@@ -220,7 +220,8 @@
     function syncShell() {
       var narrow = narrowMq.matches, detailOnly = narrow && onVehicle;
       garage.classList.toggle('is-on-vehicle', onVehicle);
-      var bn = document.querySelector('.ac-bottom-nav'); if (bn) bn.hidden = detailOnly;
+      // uplift keeps the tab bar on the vehicle screen (C-03); the mirror hides it, as staging does
+      var bn = document.querySelector('.ac-bottom-nav'); if (bn) bn.hidden = detailOnly && !UP;
       if (!appbar) return;
       if (detailOnly) {
         var v = vehicles[sel];
