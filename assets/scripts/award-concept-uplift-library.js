@@ -123,7 +123,7 @@
   var gv = GD.vehicles;
   cells('vehicle-item', [
     [ACU.vehicleItem({ title: gv[1].title, subtitle: 'Vehicle ID missing · ' + gv[1].engine, when: '3 Dec' }), 'Default'],
-    [ACU.vehicleItem({ title: gv[0].title, subtitle: gv[0].vrm + ' · ' + gv[0].engine, when: 'Yesterday', selected: true }), 'Selected · the vehicle open beside the list'],
+    [ACU.vehicleItem({ title: gv[0].title, subtitle: gv[0].vrm + ' · ' + gv[0].engine, selected: true }), 'Selected · under Today / Yesterday, no date (the title says it)'],
   ]);
   var sessionEvents = GD.events.map(function (e, i) { return { time: '10:' + (41 - i * 4), icon: e.icon, name: e.name, status: 'Finished' }; });
   function sessionCard(open) {

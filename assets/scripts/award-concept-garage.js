@@ -156,7 +156,8 @@
         var items = list.filter(function (v) { return v.group === g; });
         if (!items.length) return '';
         return '<section class="acu-garage__group">' + ACU.title(GROUP_LABEL[g] || g, 'acu-title--s') + '<div class="acu-garage__items">' + items.map(function (v) {
-          return ACU.vehicleItem({ title: v.title, subtitle: v.subtitle, when: v.when, selected: v.index === sel && (onVehicle || !narrowMq.matches),
+          // Today / Yesterday: the group title is the date, so the item doesn't repeat it
+          return ACU.vehicleItem({ title: v.title, subtitle: v.subtitle, when: g === 'Today' || g === 'Yesterday' ? '' : v.when, selected: v.index === sel && (onVehicle || !narrowMq.matches),
             attrs: 'data-garage-vehicle="' + v.index + '"' });
         }).join('') + '</div></section>';
       }).join('') || (q

@@ -233,12 +233,12 @@
     '</div>';
   }
 
-  // Vehicle list item (C-22). o: { title, subtitle, when, selected, attrs }
+  // Vehicle list item (C-22). o: { title, subtitle, when (left out when the group title already says it), selected, attrs }
   function vehicleItem(o) {
     return '<button type="button" class="acu-vehicle-item' + (o.selected ? ' is-selected' : '') + '"' + (o.selected ? ' aria-current="true"' : '') + attrs(o.attrs) + '>' +
       '<img class="acu-vehicle-item__img" src="' + AC.assets + 'images/award-concept/vehicle-silhouette.svg" alt="" width="40" height="40">' +
       '<span class="acu-vehicle-item__text"><span class="acu-vehicle-item__title">' + esc(o.title) + '</span><span class="acu-vehicle-item__sub">' + esc(o.subtitle) + '</span></span>' +
-      '<span class="acu-vehicle-item__when">' + esc(o.when) + '</span></button>';
+      (o.when ? '<span class="acu-vehicle-item__when">' + esc(o.when) + '</span>' : '') + '</button>';
   }
 
   // Session card (C-23). o: { title, summary, open, facts [[label, value]], date, events [{ time, icon, name, status }],
