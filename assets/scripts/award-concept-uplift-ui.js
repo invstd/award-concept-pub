@@ -289,11 +289,11 @@
     }).join('') + '</div>';
   }
 
-  // Input field (C-07): label, D-34 input, error message under it. o: { label, value, error (message), invalid, attrs }
+  // Input field (C-07): label, D-34 input, error message under it (red text, no icon). o: { label, value, error (message), invalid, attrs }
   function field(o) {
     return '<label class="acu-field"><span class="acu-field__label">' + esc(o.label) + '</span>' +
       '<input class="acu-input"' + (o.value != null ? ' value="' + esc(o.value) + '"' : '') + (o.invalid ? ' aria-invalid="true"' : '') + ' autocomplete="off"' + attrs(o.attrs) + '>' +
-      '<span class="acu-field__error"' + (o.invalid ? '' : ' hidden') + '>' + icon('error') + '<span>' + esc(o.error || '') + '</span></span></label>';
+      '<span class="acu-field__error"' + (o.invalid ? '' : ' hidden') + '>' + esc(o.error || '') + '</span></label>';
   }
 
   // × in any search field: empty it and keep focus. A page that does more (Diagnostics also resets its

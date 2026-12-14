@@ -183,6 +183,8 @@
   // actions: [{ id, label, variant: 'text'|'filled'|'danger-filled'|'outlined', block }]
   function dialog(opts) {
     var ic = opts.icon ? DIALOG_ICONS[opts.icon] : null;
+    // uplift dialogs use outlined icons, like the banners (C-18); the mirror keeps staging's filled ones
+    if (ic && opts.uplift) ic = { name: { warning: 'warning-outline', error: 'error-outline', 'info-filled': 'info-outline' }[ic.name] || ic.name, color: ic.color };
     // opts.uplift: actions drawn with the uplift buttons (ACU.btn, C-05); the mirror keeps staging's buttons
     var acu = opts.uplift && window.ACU;
     var actions = (opts.actions || []).map(function (a) {
