@@ -198,7 +198,8 @@
         (opts.title ? '<header class="ac-dialog__header">' + (ic ? '<span style="color:' + ic.color + '">' + icon(ic.name, 'w-6 h-6') + '</span>' : '') +
           '<h2 class="ac-headline-s">' + esc(opts.title) + '</h2></header>' : '') +
         '<div class="ac-dialog__body">' + (opts.body || '') + '</div>' +
-        (actions ? '<footer class="ac-dialog__actions' + (opts.centerActions ? ' ac-dialog__actions--center' : opts.endActions ? ' ac-dialog__actions--end' : '') + '">' + actions + '</footer>' : '') +
+        // uplift: with two or more actions the row is always split, Cancel on the left, the action on the right (C-05)
+        (actions ? '<footer class="ac-dialog__actions' + (opts.centerActions ? ' ac-dialog__actions--center' : opts.endActions && !(acu && (opts.actions || []).length > 1) ? ' ac-dialog__actions--end' : '') + '">' + actions + '</footer>' : '') +
       '</section>';
     return openOverlay(html, { dismissible: opts.dismissible });
   }
