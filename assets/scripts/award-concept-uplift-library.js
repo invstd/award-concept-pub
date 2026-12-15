@@ -180,18 +180,27 @@
     }).join('') + '</div>';
   }
   function hover(html, token) { return html.replace(/class="(acu-(?:btn|chip)[^"]*)"/, 'class="$1 acu-ds__is-hover" style="background:var(--ac-' + token + ')"'); }
+  // Pressed: the hover look with the ripple held halfway; Focus: the ring (C-04)
+  function pressed(html, token) {
+    return hover(html, token).replace('acu-ds__is-hover"', 'acu-ds__is-hover acu-ripple-pos"')
+      .replace(/<\/(button|a)>$/, '<span class="acu-ripple" aria-hidden="true"><span class="acu-ripple__wave acu-ds__ripple-still"></span></span></$1>');
+  }
+  function focus(html) { return html.replace(/class="(acu-(?:btn|chip)[^"]*)"/, 'class="$1 acu-ds__is-focus"'); }
+  function row(label, make, token, disabledHtml) {
+    return [label, [make()], [hover(make(), token), token], [pressed(make(), token), token + ' + ripple'], [focus(make()), 'border-focus'], [disabledHtml, 'disabled tokens']];
+  }
   var sb = slot('states-buttons');
   if (sb) sb.innerHTML = matrix(['Default', 'Hover', 'Pressed', 'Focus', 'Disabled'], [
-    ['Filled', [ACU.btn({ label: 'Scan', variant: 'filled' })], [hover(ACU.btn({ label: 'Scan', variant: 'filled' }), 'bg-brand-hovered'), 'bg-brand-hovered'], null, null, [ACU.btn({ label: 'Scan', variant: 'filled', disabled: true }), 'disabled tokens']],
-    ['Secondary', [B.report()], [hover(B.report(), 'elevation-raised-hovered'), 'elevation-raised-hovered'], null, null, [B.report({ disabled: true }), 'disabled tokens']],
-    ['Filled danger', [ACU.btn({ label: 'Clear', variant: 'danger' })], [hover(ACU.btn({ label: 'Clear', variant: 'danger' }), 'bg-danger-bold-hovered'), 'bg-danger-bold-hovered'], null, null, [ACU.btn({ label: 'Clear', variant: 'danger', disabled: true }), 'disabled tokens']],
-    ['Danger text', [B.clear()], [hover(B.clear(), 'elevation-raised-hovered'), 'elevation-raised-hovered'], null, null, [B.clear({ disabled: true }), 'disabled tokens']],
-    ['Icon only', [B.close(false)], [hover(B.close(false), 'elevation-raised-hovered'), 'elevation-raised-hovered'], null, null, [B.close(false, { disabled: true }), 'disabled tokens']],
+    row('Filled', function () { return ACU.btn({ label: 'Scan', variant: 'filled' }); }, 'bg-brand-hovered', ACU.btn({ label: 'Scan', variant: 'filled', disabled: true })),
+    row('Secondary', function () { return B.report(); }, 'elevation-raised-hovered', B.report({ disabled: true })),
+    row('Filled danger', function () { return ACU.btn({ label: 'Clear', variant: 'danger' }); }, 'bg-danger-bold-hovered', ACU.btn({ label: 'Clear', variant: 'danger', disabled: true })),
+    row('Danger text', function () { return B.clear(); }, 'elevation-raised-hovered', B.clear({ disabled: true })),
+    row('Icon only', function () { return B.close(false); }, 'elevation-raised-hovered', B.close(false, { disabled: true })),
   ]);
   var sc = slot('states-chips');
-  if (sc) sc.innerHTML = matrix(['Default', 'Hover', 'Disabled', 'Selected', 'Selected · disabled'], [
-    ['Filter chip', [ACU.chip({ label: 'Group' })], [hover(ACU.chip({ label: 'Group' }), 'bg-hovered'), 'bg-hovered'], [ACU.chip({ label: 'Group', disabled: true }), 'disabled tokens'], [ACU.chip({ label: 'Group', selected: true }), 'bg-selected'], [ACU.chip({ label: 'Group', selected: true, disabled: true }), 'keeps selected fill']],
-    ['Select chip', [ACU.selectChip({ label: 'Scan order' })], [hover(ACU.selectChip({ label: 'Scan order' }), 'bg-hovered'), 'bg-hovered'], [ACU.selectChip({ label: 'Scan order', disabled: true }), 'disabled tokens'], null, null],
+  if (sc) sc.innerHTML = matrix(['Default', 'Hover', 'Pressed', 'Focus', 'Disabled', 'Selected', 'Selected · disabled'], [
+    ['Filter chip', [ACU.chip({ label: 'Group' })], [hover(ACU.chip({ label: 'Group' }), 'bg-hovered'), 'bg-hovered'], [pressed(ACU.chip({ label: 'Group' }), 'bg-hovered'), 'bg-hovered + ripple'], [focus(ACU.chip({ label: 'Group' })), 'border-focus'], [ACU.chip({ label: 'Group', disabled: true }), 'disabled tokens'], [ACU.chip({ label: 'Group', selected: true }), 'bg-selected'], [ACU.chip({ label: 'Group', selected: true, disabled: true }), 'keeps selected fill']],
+    ['Select chip', [ACU.selectChip({ label: 'Scan order' })], [hover(ACU.selectChip({ label: 'Scan order' }), 'bg-hovered'), 'bg-hovered'], [pressed(ACU.selectChip({ label: 'Scan order' }), 'bg-hovered'), 'bg-hovered + ripple'], [focus(ACU.selectChip({ label: 'Scan order' })), 'border-focus'], [ACU.selectChip({ label: 'Scan order', disabled: true }), 'disabled tokens'], null, null],
   ]);
 
   /* Figma vs prototype, decided (D-05, 2026-12-08) */

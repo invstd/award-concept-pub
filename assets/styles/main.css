@@ -17907,7 +17907,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     flex: none;
     color: var(--ac-icon-subtle);
   }
-  .acu-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  .acu-btn:is(:hover, :active):not(:disabled):not([aria-disabled="true"]) {
     background: var(--ac-elevation-raised-hovered);
   }
   .acu-btn--filled {
@@ -17916,7 +17916,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     color: var(--ac-text-on-brand);
     font-weight: 900;
   }
-  .acu-btn--filled:hover:not(:disabled):not([aria-disabled="true"]) {
+  .acu-btn--filled:is(:hover, :active):not(:disabled):not([aria-disabled="true"]) {
     background: var(--ac-bg-brand-hovered);
   }
   .acu-btn--danger {
@@ -17928,7 +17928,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-btn--danger .ac-icon {
     color: var(--ac-icon-inverse);
   }
-  .acu-btn--danger:hover:not(:disabled):not([aria-disabled="true"]) {
+  .acu-btn--danger:is(:hover, :active):not(:disabled):not([aria-disabled="true"]) {
     background: var(--ac-bg-danger-bold-hovered);
   }
   .acu-btn--primary-width {
@@ -17983,7 +17983,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     line-height: 20px;
     white-space: nowrap;
   }
-  button.acu-chip:hover:not(:disabled) {
+  button.acu-chip:is(:hover, :active):not(:disabled) {
     background: var(--ac-bg-hovered);
   }
   .acu-chip .ac-icon {
@@ -18155,7 +18155,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     border-radius: 6px;
     color: var(--ac-icon-subtle);
   }
-  .acu-search__clear:hover {
+  .acu-search__clear:is(:hover, :active) {
     color: var(--ac-icon-default);
     background: var(--ac-bg-hovered);
   }
@@ -18320,7 +18320,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     text-decoration: none;
     cursor: pointer;
   }
-  .acu-system-row:hover {
+  .acu-system-row:is(:hover, :active) {
     background: var(--ac-elevation-raised-hovered);
   }
   .acu-system-row__icon {
@@ -18666,7 +18666,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     text-decoration: none;
     transition: background-color .15s ease;
   }
-  .acu-tile:hover {
+  .acu-tile:is(:hover, :active) {
     background: var(--ac-elevation-raised-hovered);
   }
   .acu-tile .ac-icon {
@@ -18948,6 +18948,55 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     display: flex;
     gap: 8px;
     flex: none;
+  }
+  .acu-btn:focus-visible, .acu-chip:focus-visible, .acu-checkbox:focus-visible, .acu-search__clear:focus-visible, .ac-nav--top .ac-nav__toggle:focus-visible {
+    outline: 2px solid var(--ac-border-focus);
+    outline-offset: 2px;
+  }
+  .acu-system-row:focus-visible, .acu-tile:focus-visible, .acu-session:focus-visible, .acu-vehicle-item:focus-visible, .acu-session-card__summary:focus-visible, .acu-doc-card:focus-visible, .acu-tabs .ac-segmented__opt:focus-visible, .acu-shell .ac-dtc-item:focus-visible, .acu-shell .ac-fn-item:focus-visible, .acu-shell .ac-menu__item:focus-visible, .ac-nav--top .ac-nav__item:focus-visible, .ac-bottom-nav--uplift .ac-bottom-nav__item:focus-visible {
+    outline: 2px solid var(--ac-border-focus);
+    outline-offset: -2px;
+  }
+  .acu-shell .ac-dtc-item:active, .acu-shell .ac-fn-item:active {
+    background: var(--ac-elevation-raised-hovered);
+  }
+  .acu-shell .ac-menu__item:active, .acu-tabs .ac-segmented__opt:active:not(.is-selected), .ac-nav--top .ac-nav__item:active {
+    background: var(--ac-bg-hovered);
+  }
+  .acu-ripple-pos {
+    position: relative;
+  }
+  .acu-ripple {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .acu-ripple__wave {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--acu-ripple-d);
+    height: var(--acu-ripple-d);
+    border-radius: 50%;
+    background: var(--ac-bg-pressed);
+    transform: translate(-50%, -50%) scale(0);
+    animation: acu-ripple .45s ease-out forwards;
+  }
+  @keyframes acu-ripple {
+    60% {
+      opacity: 1;
+    }
+    to {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .acu-ripple {
+      display: none;
+    }
   }
   .acu-filter-context {
     display: flex;
@@ -19285,7 +19334,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     background: var(--ac-elevation-raised);
     color: var(--ac-icon-subtle);
   }
-  .ac-nav--top .ac-nav__toggle:hover {
+  .ac-nav--top .ac-nav__toggle:is(:hover, :active) {
     background: var(--ac-bg-hovered);
   }
   .ac-nav--top .ac-nav__logo .ac-nav__logo-compact {
@@ -19827,6 +19876,15 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-ds__is-hover {
     pointer-events: none;
   }
+  .acu-ds__is-focus {
+    outline: 2px solid var(--ac-border-focus);
+    outline-offset: 2px;
+  }
+  .acu-ds__ripple-still {
+    --acu-ripple-d: 160px;
+    animation: none;
+    transform: translate(-50%, -50%) scale(.55);
+  }
   .acu-ds__layers {
     display: flex;
     align-items: stretch;
@@ -20312,7 +20370,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     text-align: left;
     transition: background-color .15s ease;
   }
-  .acu-vehicle-item:hover {
+  .acu-vehicle-item:is(:hover, :active) {
     background: var(--ac-elevation-raised-hovered);
   }
   .acu-vehicle-item.is-selected {
@@ -20369,7 +20427,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     color: var(--ac-text-default);
     transition: background-color .15s ease;
   }
-  .acu-session-card__summary:hover {
+  .acu-session-card__summary:is(:hover, :active) {
     background: var(--ac-elevation-raised-hovered);
   }
   .acu-session-card__head {
@@ -20498,7 +20556,7 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     text-align: left;
     transition: background-color .15s ease;
   }
-  .acu-doc-card:hover {
+  .acu-doc-card:is(:hover, :active) {
     background: var(--ac-elevation-raised-hovered);
   }
   .acu-doc-card__preview {

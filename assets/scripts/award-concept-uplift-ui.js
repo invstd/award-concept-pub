@@ -295,6 +295,26 @@
       '<span class="acu-field__error"' + (o.invalid ? '' : ' hidden') + '>' + esc(o.error || '') + '</span></label>';
   }
 
+  // Pressed (C-04): a ripple grows from the centre of the pressed part, on top of its hover look. One listener for
+  // every uplift part that has a hover state; shared ac- parts only inside the pane shell or the uplift drawer and tab bar.
+  var RIPPLE = '.acu-btn, button.acu-chip, .acu-search__clear, .acu-system-row, .acu-tile, .acu-vehicle-item, .acu-session-card__summary, .acu-doc-card, ' +
+    '.acu-tabs .ac-segmented__opt, .acu-shell .ac-dtc-item, .acu-shell .ac-fn-item, .acu-shell .ac-menu__item, ' +
+    '.ac-nav--top .ac-nav__item, .ac-nav--top .ac-nav__toggle, .ac-bottom-nav--uplift .ac-bottom-nav__item';
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || (reduced && reduced.matches)) return;
+    var el = e.target.closest && e.target.closest(RIPPLE);
+    if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true' || el.closest('.is-disabled, [inert]')) return;
+    if (getComputedStyle(el).position === 'static') el.classList.add('acu-ripple-pos');
+    var r = el.getBoundingClientRect();
+    var box = document.createElement('span'); box.className = 'acu-ripple'; box.setAttribute('aria-hidden', 'true');
+    var wave = document.createElement('span'); wave.className = 'acu-ripple__wave';
+    wave.style.setProperty('--acu-ripple-d', Math.ceil(Math.sqrt(r.width * r.width + r.height * r.height)) + 'px'); // reaches every corner
+    box.appendChild(wave); el.appendChild(box);
+    wave.addEventListener('animationend', function () { box.remove(); });
+    setTimeout(function () { box.remove(); }, 1000); // a part hidden mid-press never ends its animation
+  });
+
   // × in any search field: empty it and keep focus. A page that does more (Diagnostics also resets its
   // category filters) handles the click first and calls preventDefault.
   document.addEventListener('click', function (e) {
