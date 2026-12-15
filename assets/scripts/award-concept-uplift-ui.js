@@ -149,7 +149,7 @@
   function checkStatus(state, note) {
     if (state === 'checking') return spinner({ size: 's', label: 'Checking' });
     return (note ? '<span class="ac-body-s" style="color:var(--ac-text-success)">' + esc(note) + '</span>' : '') +
-      '<span style="color:var(--ac-icon-brand)">' + icon('check', 'w-5 h-5') + '</span>';
+      '<span style="color:var(--ac-icon-success)">' + icon('check', 'w-5 h-5') + '</span>'; // a passed check is a success (C-21)
   }
 
   // System row. o: { tag:'button'|'div', href (→ a), label (html), icon, iconHtml, checkbox (html), status (html), chevron, scanning, attrs }

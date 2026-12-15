@@ -19012,15 +19012,12 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     align-items: center;
     gap: 20px;
   }
-  .acu-ds__frame-dialog {
+  .acu-ds__dialog {
     width: 366px;
     max-width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 24px;
-    border-radius: 12px;
-    background: var(--ac-elevation-overlay);
+  }
+  .acu-ds__dialog .ac-dialog {
+    max-width: none;
   }
   .acu-menu-anchor {
     position: relative;

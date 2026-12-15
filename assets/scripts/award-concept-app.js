@@ -181,15 +181,18 @@
     info: { name: 'info-filled', color: 'var(--ac-icon-accent)' },
   };
   // actions: [{ id, label, variant: 'text'|'filled'|'danger-filled'|'outlined', block, icon (uplift only) }]
-  function dialog(opts) {
+  // dialogHtml builds the dialog, dialog() opens it; the design system draws its dialog examples with dialogHtml
+  function dialog(opts) { return openOverlay(dialogHtml(opts), { dismissible: opts.dismissible }); }
+  function dialogHtml(opts) {
     var ic = opts.icon ? DIALOG_ICONS[opts.icon] : null;
     // uplift dialogs use outlined icons, like the banners (C-18); the mirror keeps staging's filled ones
     if (ic && opts.uplift) ic = { name: { warning: 'warning-outline', error: 'error-outline', 'info-filled': 'info-outline' }[ic.name] || ic.name, color: ic.color };
     // opts.uplift: actions drawn with the uplift buttons (ACU.btn, C-05); the mirror keeps staging's buttons
     var acu = opts.uplift && window.ACU;
+    var single = (opts.actions || []).length === 1;
     var actions = (opts.actions || []).map(function (a) {
-      // uplift: Cancel always carries the x icon (C-05), like Cancel scan
-      if (acu) return acu.btn({ label: a.label, icon: a.icon || (a.id === 'cancel' ? 'x' : null), variant: a.variant === 'filled' ? 'filled' : a.variant === 'danger-filled' ? 'danger' : 'secondary', cls: a.block ? 'acu-btn--block' : '', attrs: 'data-ac-action="' + esc(a.id) + '"' });
+      // uplift: Cancel always carries the x icon (C-05), like Cancel scan; a dialog's only button is full width
+      if (acu) return acu.btn({ label: a.label, icon: a.icon || (a.id === 'cancel' ? 'x' : null), variant: a.variant === 'filled' ? 'filled' : a.variant === 'danger-filled' ? 'danger' : 'secondary', cls: a.block || single ? 'acu-btn--block' : '', attrs: 'data-ac-action="' + esc(a.id) + '"' });
       var cls = a.variant === 'filled' ? 'ac-btn--filled' : a.variant === 'danger-filled' ? 'ac-btn--danger-filled' : a.variant === 'outlined' ? '' : 'ac-btn--text';
       return '<button type="button" class="ac-btn ' + cls + (a.block ? ' ac-btn--block' : '') + '" data-ac-action="' + esc(a.id) + '">' + esc(a.label) + '</button>';
     }).join('');
@@ -201,7 +204,7 @@
         // uplift: with two or more actions the row is always split, Cancel on the left, the action on the right (C-05)
         (actions ? '<footer class="ac-dialog__actions' + (opts.centerActions ? ' ac-dialog__actions--center' : opts.endActions && !(acu && (opts.actions || []).length > 1) ? ' ac-dialog__actions--end' : '') + '">' + actions + '</footer>' : '') +
       '</section>';
-    return openOverlay(html, { dismissible: opts.dismissible });
+    return html;
   }
   // Staging's older "modal dialog" style (Oops! Something went wrong.): raised panel, text OK button.
   // opts.uplift: on uplift pages the same words in the standard dialog (radius, uplift buttons), like every other uplift dialog.
@@ -430,6 +433,6 @@
     groupsById: groupsById, groupName: groupName, systemsById: systemsById, visibleSystems: visibleSystems, systemsInGroup: systemsInGroup,
     currentEngine: currentEngine, resultFor: resultFor, dtcCounts: dtcCounts, allDtcs: allDtcs,
     formatDate: formatDate, vehicleSecondary: vehicleSecondary,
-    dialog: dialog, sheet: sheet, closeOverlay: closeOverlay, preconditionsMet: preconditionsMet, runTask: runTask, dtcItemHtml: dtcItemHtml, functionSearchHtml: functionSearchHtml, dtcDetail: dtcDetail, statusChip: statusChip,
+    dialog: dialog, dialogHtml: dialogHtml, sheet: sheet, closeOverlay: closeOverlay, preconditionsMet: preconditionsMet, runTask: runTask, dtcItemHtml: dtcItemHtml, functionSearchHtml: functionSearchHtml, dtcDetail: dtcDetail, statusChip: statusChip,
   };
 })();

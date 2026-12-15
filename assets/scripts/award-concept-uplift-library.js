@@ -155,11 +155,14 @@
   ]), 'Copy · edit · plain rows, groups 24px apart']]);
 
   /* Loading and check list (C-21), as they sit in their dialogs */
-  cells('loading', [['<div class="acu-ds__frame-dialog">' + ACU.loading('Clearing trouble codes ...', 'py-4') + '</div>', 'Clearing trouble codes']]);
+  // drawn by AC.dialogHtml, the code the screens open their dialogs with (366px, as the preconditions dialog)
+  function dsDialog(opts) { return '<div class="acu-ds__dialog">' + AC.dialogHtml(Object.assign({ uplift: true }, opts)) + '</div>'; }
+  cells('loading', [[dsDialog({ body: ACU.loading('Clearing trouble codes ...', 'py-4') }), 'Clearing trouble codes · no button']]);
   var checks = ACU.checklist([{ icon: 'wifi', label: 'Internet Connection' }, { icon: 'signal', label: 'VCI Link' }, { icon: 'car', label: 'Vehicle selection' }]);
   var cs = slot('checklist');
   if (cs) {
-    cells('checklist', [['<div class="acu-ds__frame-dialog">' + ACU.loading('Preparing to start System Scan ...', 'pt-2') + checks + '</div>', 'Preconditions · passed, passed with a value, checking']]);
+    cells('checklist', [[dsDialog({ body: ACU.loading('Preparing to start System Scan ...', 'pt-2') + checks, actions: [{ id: 'cancel', label: 'Cancel', variant: 'text' }], centerActions: true }),
+      'Preconditions · passed (success), passed with a value, checking · its only button, Cancel, is full width']]);
     var st = cs.querySelectorAll('[data-pre-status]');
     st[0].innerHTML = ACU.checkStatus('done', 'Online'); st[1].innerHTML = ACU.checkStatus('done'); st[2].innerHTML = ACU.checkStatus('checking');
   }
