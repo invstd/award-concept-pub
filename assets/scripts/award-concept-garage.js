@@ -185,7 +185,7 @@
     function upDocuments(v) {
       if (!v.vin) return ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'warning-outline', 'acu-banner--warning'); // something stops the task: warning
       return '<div class="acu-garage__filters">' + [['All', 3], ['Reports', 3], ['Photos', 0]].map(function (c) {
-        return ACU.chip({ label: c[0], count: c[1], selected: c[0] === docFilter, attrs: 'data-doc-filter="' + c[0] + '"' });
+        return ACU.chip({ label: c[0], count: c[1], selected: c[0] === docFilter, disabled: c[0] === 'Photos', attrs: 'data-doc-filter="' + c[0] + '"' });
       }).join('') + '</div><div class="acu-garage__docs">' + G.documents.map(function (d) {
         return ACU.docCard({ kind: 'Report', name: sentence(d.name), date: d.date, attrs: 'data-garage-doc' });
       }).join('') + '</div>';
@@ -331,7 +331,7 @@
       if (e.target.closest('[data-garage-doc]')) { errorDialog('Report download failed', 'We could not download this report. Please check your connection and try again.', 'error', 'Close'); return; }
       if ((t = e.target.closest('[data-doc-filter]'))) {
         var f = t.getAttribute('data-doc-filter');
-        if (f === 'Photos') { AC.oops({ uplift: UP }); return; }
+        if (f === 'Photos') { AC.oops({ uplift: UP }); return; } // mirror only: uplift draws Photos disabled for now
         if (UP && f !== docFilter) { docFilter = f; renderDetail(); } // every demo document is a report, so both show the same list
         return;
       }

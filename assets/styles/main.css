@@ -18083,6 +18083,10 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-chip:disabled .ac-icon {
     color: var(--ac-icon-disabled);
   }
+  .acu-chip:disabled .ac-badge {
+    background: var(--ac-bg-disabled);
+    color: var(--ac-text-disabled);
+  }
   .acu-chip--select {
     gap: 3px;
     padding: 0 6px 0 13px;
