@@ -136,9 +136,14 @@
     return ACU.sessionCard({ title: 'Session #1', open: open, summary: '<strong>Last activity:</strong> 13 Dec, 10:43 · ' + GD.events.length + ' activities',
       facts: [['Created:', '13 Dec'], ['Last worked by:', GD.technician]], date: '13 Dec', events: sessionEvents,
       actions: ACU.btn({ label: 'Delete session', icon: 'trash', iconOnly: true, cls: 'acu-btn--icon' }) + '<span class="acu-session-card__end">' +
-        ACU.btn({ label: 'Generate report', icon: 'reports' }) + ACU.btn({ label: 'Resume session', variant: 'filled' }) + '</span>' });
+        ACU.btn({ label: 'Generate report', icon: 'reports', cls: 'acu-session-card__report', attrs: 'aria-label="Generate report"' }) + ACU.btn({ label: 'Resume session', variant: 'filled' }) + '</span>' });
   }
-  cells('session-card', [[sessionCard(false), 'Closed'], [sessionCard(true), 'Open · events, then the session’s actions']]);
+  // Desktop width: the card as wide as in the Garage at 1440px; the narrow one as at 1200px (Generate report icon only)
+  cells('session-card', [
+    [sessionCard(false), 'Closed · 1440px', 'acu-ds__cell--session'],
+    [sessionCard(true), 'Open · events, then the session’s actions in one row · 1440px', 'acu-ds__cell--session'],
+    [sessionCard(true), 'Narrower than 440px (1200px) · Generate report icon only', 'acu-ds__cell--session-narrow'],
+  ]);
   cells('doc-filters', [[[['All', 3, true], ['Reports', 3], ['Photos', 0]].map(function (c) { return ACU.chip({ label: c[0], count: c[1], selected: c[2] }); }).join(' '), 'Filter chips with a count · staging’s round badge, brand when selected, inverted otherwise']]);
   cells('doc-card', [
     [ACU.docCard({ kind: 'Report', name: 'Unknown', date: GD.documents[0].date }), 'Report'],

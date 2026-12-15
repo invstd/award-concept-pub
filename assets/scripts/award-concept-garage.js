@@ -177,8 +177,8 @@
         events: G.events.map(function (e) { return { time: hm(new Date(created.getTime() + e.offset * 6e4)), icon: e.icon, name: e.name, status: 'Finished' }; }),
         actions: ACU.btn({ label: 'Delete session', icon: 'trash', iconOnly: true, cls: 'acu-btn--icon', attrs: 'data-garage-delete' }) +
           '<span class="acu-session-card__end">' +
-          // below 1200px Generate report is icon only, as in the Diagnostics action bar (C-05)
-          ACU.btn({ label: 'Generate report', icon: 'reports', iconOnly: !wideMq.matches, cls: wideMq.matches ? '' : 'acu-btn--icon', href: AC.base + 'report-generation/?session=' + encodeURIComponent(v.id) + '&v=' + v.index }) +
+          // Generate report turns icon only below 1200px and in a card narrower than one row needs (CSS, C-23)
+          ACU.btn({ label: 'Generate report', icon: 'reports', cls: 'acu-session-card__report', attrs: 'aria-label="Generate report"', href: AC.base + 'report-generation/?session=' + encodeURIComponent(v.id) + '&v=' + v.index }) +
           ACU.btn({ label: 'Resume session', variant: 'filled', attrs: 'data-garage-resume' }) + '</span>',
       });
     }

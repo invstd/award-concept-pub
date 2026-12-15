@@ -19756,6 +19756,21 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   .acu-ds__scells.is-list .acu-ds__cell {
     width: 412px;
   }
+  .acu-ds__scells.is-list .acu-ds__cell.acu-ds__cell--session {
+    width: 465px;
+  }
+  .acu-ds__scells.is-list .acu-ds__cell.acu-ds__cell--session-narrow {
+    width: 359px;
+  }
+  @media (max-width: 1199px) {
+    .acu-ds__cell--session .acu-session-card__report {
+      width: auto;
+      padding: 0 20px;
+    }
+    .acu-ds__cell--session .acu-session-card__report > span {
+      display: inline;
+    }
+  }
   .acu-ds__scells.is-list .acu-ds__cell-body {
     display: flex;
   }
@@ -20412,9 +20427,11 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     flex: none;
   }
   .acu-session-card {
+    width: 100%;
     border-radius: 6px;
     background: var(--ac-elevation-raised);
     overflow: hidden;
+    container-type: inline-size;
   }
   .acu-session-card__summary {
     display: flex;
@@ -20539,10 +20556,27 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   }
   .acu-session-card__end {
     display: flex;
-    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 8px;
     min-width: 0;
+  }
+  @media (max-width: 1199px) {
+    .acu-session-card__report {
+      width: 42px;
+      padding: 0;
+    }
+    .acu-session-card__report > span {
+      display: none;
+    }
+  }
+  @container (max-width: 439px) {
+    .acu-session-card__report {
+      width: 42px;
+      padding: 0;
+    }
+    .acu-session-card__report > span {
+      display: none;
+    }
   }
   .acu-doc-card {
     display: grid;
