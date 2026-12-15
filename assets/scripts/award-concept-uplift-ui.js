@@ -274,17 +274,16 @@
 
   // Detail list (C-25): label / value rows in groups 24px apart. groups = [[row, …], …];
   // row: { label, value (html), action: 'edit' (the row is a button) | 'copy' (S icon button before the value), attrs }
+  // A table: label | value (left-aligned) | action. Every action is an S icon-only button in the third column
+  // (copy, edit); a row without one keeps the column empty, so values line up.
+  var DETAIL_ACTIONS = { copy: { icon: 'content_copy', verb: 'Copy' }, edit: { icon: 'edit', verb: 'Edit' } };
   function detailList(groups) {
     return '<div class="acu-detail-list">' + groups.map(function (rows) {
       return '<section class="acu-detail-list__group">' + rows.map(function (r) {
-        var key = '<span class="acu-detail-row__label">' + esc(r.label) + '</span>';
-        if (r.action === 'edit') {
-          return '<button type="button" class="acu-detail-row acu-detail-row--edit"' + attrs(r.attrs) + '>' + key +
-            '<span class="acu-detail-row__value">' + r.value + icon('edit', 'acu-detail-row__edit') + '</span></button>';
-        }
-        return '<div class="acu-detail-row">' + key + '<span class="acu-detail-row__value">' +
-          (r.action === 'copy' ? btn({ label: 'Copy ' + r.label, icon: 'content_copy', iconOnly: true, cls: 'acu-btn--icon acu-btn--s', attrs: r.attrs }) : '') +
-          r.value + '</span></div>';
+        var a = DETAIL_ACTIONS[r.action];
+        return '<div class="acu-detail-row"><span class="acu-detail-row__label">' + esc(r.label) + '</span>' +
+          '<span class="acu-detail-row__value">' + r.value + '</span>' +
+          '<span class="acu-detail-row__action">' + (a ? btn({ label: a.verb + ' ' + (/^[A-Z0-9]+$/.test(r.label) ? r.label : r.label.charAt(0).toLowerCase() + r.label.slice(1)), icon: a.icon, iconOnly: true, cls: 'acu-btn--icon acu-btn--s', attrs: r.attrs }) : '') + '</span></div>';
       }).join('') + '</section>';
     }).join('') + '</div>';
   }

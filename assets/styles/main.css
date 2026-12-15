@@ -20544,12 +20544,14 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     gap: 24px;
   }
   .acu-detail-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 32px;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    -moz-column-gap: 12px;
+         column-gap: 12px;
     width: 100%;
     min-height: 48px;
+    padding-block: 8px;
     font-family: "Work Sans";
     font-size: 14px;
     line-height: 21px;
@@ -20562,29 +20564,15 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   }
   .acu-detail-row__label {
     color: var(--ac-text-subtle);
-    flex: none;
+    min-width: 0;
   }
   .acu-detail-row__value {
-    display: flex;
-    align-items: center;
-    gap: 4px;
     min-width: 0;
-    text-align: right;
     overflow-wrap: anywhere;
   }
-  .acu-detail-row__edit {
-    width: 18px;
-    height: 18px;
-    flex: none;
-    color: var(--ac-icon-subtle);
-    margin-left: 4px;
-    transition: color .15s ease;
-  }
-  .acu-detail-row--edit:hover .acu-detail-row__edit {
-    color: var(--ac-icon-brand);
-  }
-  .acu-detail-row .acu-btn--s {
-    margin-block: -4px;
+  .acu-detail-row__action {
+    display: flex;
+    justify-content: flex-end;
   }
 }
 @layer components {
