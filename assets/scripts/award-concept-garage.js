@@ -39,13 +39,16 @@
     var vehicles = G.vehicles.map(function (v, i) {
       var masked = v.vin ? '***' + v.vin.slice(-4) : null;
       var date = daysAgo(v.daysAgo);
+      // uplift: one vehicle, one set of facts in the list, the history title and the details table. The mirror keeps
+      // staging's demo, where the first session opens the demo BMW's details under an Audi list item.
+      var plate = v.vrm || masked || 'Vehicle ID missing';
       return Object.assign({}, v, {
         index: i, date: date,
-        subtitle: (v.vin ? (v.vrm || masked) : 'Vehicle ID missing') + ' · ' + v.engine,
+        subtitle: (UP ? plate : v.vin ? (v.vrm || masked) : 'Vehicle ID missing') + ' · ' + v.engine,
         when: v.daysAgo === 1 ? 'Yesterday' : dm(date),
         group: v.daysAgo === 0 ? 'Today' : v.daysAgo === 1 ? 'Yesterday' : v.daysAgo <= 7 ? 'This Week' : 'Older',
-        detailTitle: i === 0 ? G.firstDetail.title : v.title,
-        meta: i === 0 ? G.firstDetail.meta : [v.vrm, v.engine].filter(Boolean),
+        detailTitle: i === 0 && !UP ? G.firstDetail.title : v.title,
+        meta: UP ? [plate, v.engine] : i === 0 ? G.firstDetail.meta : [v.vrm, v.engine].filter(Boolean),
         fuel: /TDI|Diesel/.test(v.engine) ? 'Diesel' : 'Petrol',
       });
     });
@@ -201,12 +204,11 @@
       });
     }
     function upTable(v) {
-      var first = v.index === 0, last = new Date(v.date.getTime() + 18 * 6e4);
-      var vrm = first ? G.firstDetail.meta[0] : (v.vrm || '');
+      var last = new Date(v.date.getTime() + 18 * 6e4), vrm = v.vrm || '';
       var rows = [[], [], []];
       if (v.vin) rows[0].push({ label: 'VIN', value: esc(v.vin), action: 'copy', attrs: 'data-copy-vin' });
       rows[0].push({ label: 'Registration number', value: esc(vrm || '–'), action: 'edit', attrs: 'data-edit-vrm' }, { label: 'Mileage (last read)', value: '101010' });
-      rows[1] = [['Brand', first ? 'BMW (Demo)' : v.make], ['Model', v.model], ['Year model', first ? 2020 : v.year], ['Fuel type', first ? 'Petrol' : v.fuel], ['Engine', first ? 'B58B30M0' : v.engine]]
+      rows[1] = [['Brand', v.make], ['Model', v.model], ['Year model', v.year], ['Fuel type', v.fuel], ['Engine', v.engine]]
         .map(function (r) { return { label: r[0], value: esc(r[1]) }; });
       rows[2] = [{ label: 'Last seen', value: last.getDate() + ' ' + MONTHS[last.getMonth()] + ' ' + last.getFullYear() + ' - ' + hm(last) }, { label: 'Last worked by', value: esc(G.technician) }];
       return ACU.detailList(rows);
@@ -267,7 +269,7 @@
       onVehicle = p.has('v'); sel = Math.min(+p.get('v') || 0, G.vehicles.length - 1); tab = p.get('tab') || 'sessions'; render();
     });
     function editVrm(value, failed) {
-      var v = vehicles[sel], current = v.index === 0 ? G.firstDetail.meta[0] : (v.vrm || '');
+      var v = vehicles[sel], current = v.index === 0 && !UP ? G.firstDetail.meta[0] : (v.vrm || '');
       value = value == null ? current : value;
       var body = (UP ? ACU.field({ label: 'VRM', value: value, error: 'Enter a valid registration number.', attrs: 'data-vrm-input' })
         : '<label class="flex flex-col gap-2"><span class="ac-body-s">VRM</span><span class="relative"><input class="ac-input" value="' + esc(value) + '" data-vrm-input autocomplete="off">' +
