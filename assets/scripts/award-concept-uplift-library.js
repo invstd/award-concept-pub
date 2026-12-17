@@ -144,7 +144,7 @@
     [sessionCard(true), 'Open · events, then the session’s actions in one row · 1440px', 'acu-ds__cell--session'],
     [sessionCard(true), 'Narrower than 440px (1200px) · Generate report icon only', 'acu-ds__cell--session-narrow'],
   ]);
-  cells('doc-filters', [[[['All', 3, true], ['Reports', 3], ['Photos', 0]].map(function (c) { return ACU.chip({ label: c[0], count: c[1], selected: c[2] }); }).join(' '), 'Filter chips with a count · staging’s round badge, brand when selected, inverted otherwise']]);
+  cells('doc-filters', [[[['All', 3, true], ['Reports', 3], ['Photos', 0, false, true]].map(function (c) { return ACU.chip({ label: c[0], count: c[1], selected: c[2], disabled: c[3] }); }).join(' '), 'Filter chips with a count · staging’s round badge, brand when selected, inverted otherwise · Photos disabled for now, badge in disabled colours']]);
   cells('doc-card', [
     [ACU.docCard({ kind: 'Report', name: 'Unknown', date: GD.documents[0].date }), 'Report'],
     [ACU.banner('Reports cannot be loaded because this vehicle has no VIN.', 'warning-outline', 'acu-banner--warning'), 'No VIN · warning banner in place of the list'],
