@@ -164,7 +164,7 @@
     '</' + tag + '>';
   }
 
-  // Figma pictogram/scan (96px), gradient from --ac-border-information to --ac-border-success
+  // Figma pictogram/scan, drawn at 80px (C-11), gradient from --ac-border-information to --ac-border-success
   var pictoN = 0;
   function picto() {
     var id = 'acu-picto-' + (++pictoN);

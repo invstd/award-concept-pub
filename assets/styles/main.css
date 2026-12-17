@@ -18765,8 +18765,8 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
     color: var(--ac-text-default);
   }
   .acu-picto {
-    width: 96px;
-    height: 96px;
+    width: 80px;
+    height: 80px;
     flex: none;
   }
   .acu-picto svg {
@@ -19052,6 +19052,24 @@ html.ac-no-vehicle .ac-appbar--novehicle-title .ac-appbar__center--wide {
   @media (max-width: 599px) {
     .acu-action-bar__spacer {
       display: none;
+    }
+  }
+  @media (max-width: 599px) {
+    .acu-action-bar.is-running {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 16px;
+    }
+    .acu-action-bar.is-running .acu-progress {
+      flex: none;
+    }
+    .acu-action-bar.is-running .acu-progress__meta {
+      position: static;
+      margin-top: 8px;
+    }
+    .acu-action-bar.is-running .acu-btn--primary {
+      flex: none;
+      width: 100%;
     }
   }
 }
